@@ -16,7 +16,7 @@
     usage: largeorder.py [--ledger DIR] [--N 0,1,2,3,4] [--tex FILE] [--fit-tex FILE]
     --fit-tex: the ratios of beta and eta_phi2 to their leading estimates are fitted, for N = 0..4, with
     c0 (1 + d1/k + d2/k^2) from k = 6 on, each of the last three orders is predicted from the lower ones, and the
-    numbers the text quotes are written as macros (paper/generated/largeorder-fit.tex).
+    numbers the text quotes are written as macros (papers/ten-loop/generated/largeorder-fit.tex).
     Reads the coefficients through coefficients.py; --tex writes the paper's table (a ruledtabular block, N = 1).
 
     This program was designed and developed by the author(s),
@@ -150,7 +150,7 @@ def fit_tex(rep, path):
     pb1 = [abs(x) for (n, f), v in rep.items() if f == "beta" and n == 1 for k, x in v["pred"].items() if k >= 9]
     pp = [abs(x) for v in phi for k, x in v["pred"].items() if k >= 9]
     L = ["% generated/largeorder-fit.tex -- the subleading fit of the large-order ratios (Sec. III C), N = 0..4.",
-         "% WRITTEN BY series/largeorder.py --fit-tex (make -C ../series): do not edit by hand.",
+         "% WRITTEN BY series/largeorder.py --fit-tex (make -C series): do not edit by hand.",
          "%% ratio_k = c0 (1 + d1/k + d2/k^2) fitted to k = %d..kmax; predictions: each of the last orders from the lower ones." % KMIN,
          "\\newcommand*{\\lofitkmin}{%d}" % KMIN,
          "\\newcommand*{\\lofitkmaxbeta}{%d}\\newcommand*{\\lofitkmaxphi}{%d}" % (max(v["kmax"] for v in beta), max(v["kmax"] for v in phi)),
@@ -188,7 +188,7 @@ def main(argv):
     if tex:
         rb, re_, r2 = rows[1] if 1 in rows else rows[ns[0]]
         L = ["% generated/largeorder.tex -- body of Table tab:largeorder: coefficient / leading large-order estimate at N = 1.",
-             "% WRITTEN BY series/largeorder.py (make -C ../series): do not edit by hand.",
+             "% WRITTEN BY series/largeorder.py (make -C series): do not edit by hand.",
              "\\begin{ruledtabular}", "\\begin{tabular}{lrrr}",
              "$k$ & $\\beta$ & $\\eta$ & $\\eta_{\\phi^2}$ \\\\", "\\hline"]
         for k in sorted(set(rb) | set(re_) | set(r2)):

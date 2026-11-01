@@ -2,7 +2,7 @@
 %
 % Build with `make` (two-column PRD layout, main.pdf) or `make onecolumn`
 % (single-column draft, main-onecolumn.pdf). REVTeX 4.2 is bundled in ./tex/.
-% The numbers in generated/ come from the ledger through `make -C ../series`.
+% The numbers in generated/ come from the ledger through `make -C ../../series`.
 %
 % Layout switch: main-onecolumn.tex defines \PaperColumns before inputting this file.
 \providecommand\PaperColumns{twocolumn}
@@ -45,7 +45,7 @@
 \newcommand{\ubar}{\ensuremath{\bar u}}
 \newcommand{\Rbar}{\ensuremath{\bar R}}
 
-% Reproducibility checks (ids of ../checks/README.md, listed in Table tab:checks, Appendix app:reproducibility):
+% Reproducibility checks (ids of ../../checks/README.md, listed in Table tab:checks, Appendix app:reproducibility):
 % \check{G2} prints [check G2] and \checks{G1,G2} prints [checks G1, G2], in small type, each id linked to its row of
 % the table (\checkid{G2} there). \check replaces the math accent of that name, which the paper does not use.
 \makeatletter
@@ -58,7 +58,7 @@
 \newcommand*{\checkid}[1]{\hypertarget{check.#1}{#1}}
 \makeatother
 
-% Numbers from the ledger (values, errors, class counts, coefficients at N=1), written by `make -C ../series`.
+% Numbers from the ledger (values, errors, class counts, coefficients at N=1), written by `make -C ../../series`.
 \input{generated/values}
 \input{generated/largeorder-fit}% Sec. III C: the subleading fit of the large-order ratios (series/largeorder.py)
 \input{generated/newpoly}% Tables tab:newpoly, tab:newpolynu and the large-N numbers of Sec. II E (series/polynomials.py)

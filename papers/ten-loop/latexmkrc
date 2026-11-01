@@ -1,7 +1,7 @@
-# latexmkrc -- make the bundled REVTeX 4.2 (./tex/) visible to pdflatex and bibtex.
+# latexmkrc -- make the bundled REVTeX 4.2 (../tex/) visible to pdflatex and bibtex.
 # Works with old latexmk versions too (no ensure_path).
-$ENV{'TEXINPUTS'} = './tex//:' . (defined $ENV{'TEXINPUTS'} ? $ENV{'TEXINPUTS'} : '');
-$ENV{'BSTINPUTS'} = './tex//:' . (defined $ENV{'BSTINPUTS'} ? $ENV{'BSTINPUTS'} : '');
+$ENV{'TEXINPUTS'} = '../tex//:' . (defined $ENV{'TEXINPUTS'} ? $ENV{'TEXINPUTS'} : '');
+$ENV{'BSTINPUTS'} = '../tex//:' . (defined $ENV{'BSTINPUTS'} ? $ENV{'BSTINPUTS'} : '');
 $pdf_mode = 1;
 $pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
 $bibtex_use = 2;

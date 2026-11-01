@@ -32,7 +32,7 @@ first runs, of the validation and production stages, and eight replicas).
 Inputs: results/checks/fourloop/fourloop-sums.tsv (per run of 14 October 2026: role, seed, order sum and error,
 samples, reference, node) and fourloop-classes.tsv (per run and class at N = 1: n, contribution and its error, kurtosis,
 largest weight over the mean, largest and rms round-off scale over the per-sample standard deviation), extracted from
-the 18 run files, which are kept whole in the ledger's run archive; paper/sections/results.tex.
+the 18 run files, which are kept whole in the ledger's run archive; papers/ten-loop/sections/results.tex.
 What runs: (b) for H4, every class over the ten runs: the inverse-variance mean of its contribution, the chi^2 about
 it (9 dof), the largest single-sample round-off scale; the class with a sunset subgraph (two vertices joined by three
 lines), from its Nickel index; (c) when ledger-archive/ is present, every field of the two tables against the archived

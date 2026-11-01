@@ -31,7 +31,7 @@ for C after the pruning), H = |G2| - |1VR or generalized tadpole|; and the ledge
 every order with data.
 
 Inputs: integrator/data/lists/gamma4_L*.txt, gamma2_L*.txt (Nickel lists; gamma4_L10.txt.xz is xz-compressed),
-paper/sections/appendices.tex (the table rows), ledger/orders.json (classes per order).
+papers/ten-loop/sections/appendices.tex (the table rows), ledger/orders.json (classes per order).
 What runs: every list is read; a graph is 1VR when its internal graph has a cut vertex (articulation point), decided
 here from the Nickel index itself, since the six- and seven-loop lists (Phi4tools' files) carry no 1VR flag; on the
 lists that carry one the test is checked against the flag on every graph. A generalized tadpole is a two-point graph
@@ -133,7 +133,7 @@ def table_rows(tex):
 
 def main():
     lists = os.path.join(ROOT, "integrator", "data", "lists")
-    tab = table_rows(os.path.join(ROOT, "paper", "sections", "appendices.tex"))
+    tab = table_rows(os.path.join(ROOT, "papers", "ten-loop", "sections", "appendices.tex"))
     ledger = json.load(open(os.path.join(os.environ.get("REBAR_LEDGER") or os.path.join(ROOT, "ledger"), "orders.json")))["orders"]
     bad = []; checked = 0
     for L, row in sorted(tab.items()):

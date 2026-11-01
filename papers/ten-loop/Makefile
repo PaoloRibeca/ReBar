@@ -1,4 +1,4 @@
-# Makefile -- build the paper with the bundled REVTeX 4.2 (./tex/)
+# Makefile -- build the paper with the bundled REVTeX 4.2 (../tex/)
 #   make            two-column PRD layout   -> main.pdf
 #   make onecolumn  single-column draft     -> main-onecolumn.pdf
 #   make all        both
@@ -6,10 +6,10 @@
 #   make clean      remove auxiliary files (keeps the PDFs)
 #   make distclean  remove auxiliary files and PDFs
 #
-# The numbers of the paper are in generated/*.tex, written by `make -C ../series` from the ledger.
+# The numbers of the paper are in generated/*.tex, written by `make -C ../../series` from the ledger.
 
-export TEXINPUTS := ./tex//:$(TEXINPUTS)
-export BSTINPUTS := ./tex//:$(BSTINPUTS)
+export TEXINPUTS := ../tex//:$(TEXINPUTS)
+export BSTINPUTS := ../tex//:$(BSTINPUTS)
 
 LATEXMK := latexmk -pdf -r latexmkrc
 SOURCES := main.tex references.bib $(wildcard sections/*.tex) $(wildcard generated/*.tex) $(wildcard tex/*)

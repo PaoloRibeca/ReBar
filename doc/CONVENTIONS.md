@@ -1,8 +1,8 @@
 # Conventions and normalisations
 
 The conventions behind ReBar's integrals, per-order sums and series. The paper states the same, with references, in
-Sec. II A and Appendix A ([`paper/sections/methods.tex`](../paper/sections/methods.tex),
-[`paper/sections/appendices.tex`](../paper/sections/appendices.tex)); a change to one should be made to the other.
+Sec. II A and Appendix A ([`papers/ten-loop/sections/methods.tex`](../papers/ten-loop/sections/methods.tex),
+[`papers/ten-loop/sections/appendices.tex`](../papers/ten-loop/sections/appendices.tex)); a change to one should be made to the other.
 
 ## Model and scheme
 

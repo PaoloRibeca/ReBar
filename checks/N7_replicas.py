@@ -31,7 +31,7 @@ of the variance of each order give chi^2/dof between 0.93 and 1.20.
 
 Inputs: results/checks/replicas/sums.tsv (order sum and error of each of the 48 replicas of 18 October 2026) and
 classes.tsv (per replica and class at N = 1: n, contribution and its error), extracted from the 48 run files, which
-are kept whole in the ledger's run archive; paper/sections/results.tex.
+are kept whole in the ledger's run archive; papers/ten-loop/sections/results.tex.
 What runs, per order: (a) the chi^2 of the eight order sums about their inverse-variance mean (7 dof), summed over
 the six orders; (b) for every class sampled in all eight replicas, the chi^2 of its eight contributions about their
 inverse-variance mean (7 dof), summed; (c) the classes sorted by the variance of their pooled contribution, largest

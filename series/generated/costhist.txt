@@ -38,4 +38,4 @@ c9                 9.797               97.74
 c10                975.1               287.6
 measured T(1e-5) [GPU h]: b2 0.00065  b3 0.0066  b4 0.037  b5 0.15  b6 0.52  b7 1.6  b8 4.6  b9 11  b10 32  c2 0.00068  c3 0.0070  c4 0.12  c5 0.70  c6 3.2  c7 12  c8 38  c9 98  c10 288  h2 0.000059  h3 0.041  h4 0.038  h5 1.3  h6 1.5  h7 6.6  h8 17  h9 40  h10 88
 growth per loop from L = 7: {'b': 2.7, 'h': 2.37, 'c': 2.87}  kappa vs measured, max deviation 11%
-wrote paper/generated/costhist.tex
+wrote papers/ten-loop/generated/costhist.tex

@@ -5,7 +5,7 @@ the per-order sums $B_L$, $H_L$, $C_L$, the coefficients of $\beta$, $\eta$, $\e
 numbers. Design and rules: [`../doc/LEDGER.md`](../doc/LEDGER.md). Python ≥ 3.6, standard library only; bash for the
 driver.
 
-    make -C series              # generated/coefficients.{json,txt}, generated/checks.{json,txt}, ../paper/generated/*.tex
+    make -C series              # generated/coefficients.{json,txt}, generated/checks.{json,txt}, ../papers/ten-loop/generated/*.tex
     make -C series check        # self-tests (about 20 s; the eight-loop reproduction reads the run archive)
     make -C series status       # the orders of the ledger
     python3 series/rebar-merge.py RUN.json                       # fold a run into the ledger
@@ -18,7 +18,7 @@ driver.
 | `rebar-refine.sh` | picks an order and a fresh seed, runs the integrator on the order's whole list for a time budget, merges; continues an interrupted run |
 | `coefficients.py` | per-order sums as polynomials in $N$ and at $N = 0$–4; the Callan–Symanzik relations; $\beta$, $\eta$, $\eta_{\phi^2}$, $\nu$ in $\bar u$ at $N = 0$–4 with errors, and their numerator polynomials; comparison with Phi4tools |
 | `checks.py` | large-order ratio test of $\beta$; `--sumrules` runs the zero-dimensional sum rules of `graphs/tools` on the orders' lists |
-| `tables.py` | writes `../paper/generated/values.tex` (macros), `newsums.tex`, `validation.tex` |
+| `tables.py` | writes `../papers/ten-loop/generated/values.tex` (macros), `newsums.tex`, `validation.tex` |
 | `largeorder.py` | the large-order test: every coefficient against its leading large-order estimate, the subleading fit and the prediction of each new coefficient from the lower orders (`largeorder.tex`, `largeorder-fit.tex`) |
 | `costfig.py` | the measured costs: Table tab:cost, this work's row of the effort table, Figs. 1 and 2 and the cost numbers of the text (`costhist.tex`) |
 | `routeb.py` | route B: the RG functions from the intermediate-scheme vertex functions through the $Z$ factors, against Phi4tools and route A (`routes.tex`) |
@@ -95,7 +95,7 @@ them on the GAU lists of the ledger's orders.
 
 ## The paper's numbers
 
-`tables.py` writes `../paper/generated/values.tex` with one macro per number (contract in its header: `\valBeight`,
+`tables.py` writes `../papers/ten-loop/generated/values.tex` with one macro per number (contract in its header: `\valBeight`,
 `\relHeight`, `\nclCseven`, `\ncontribBeight`, `\samplesHeight`, …, `\etaEight`, `\betaNine`, `\nuEight`, … with
 `Nzero`–`Nfour` variants, `\ratioEight`, `\rawratioEight`, `\ledgerDate`; every name is defined, `---` when absent), and
 the table bodies `newsums.tex` (new and improved sums, with the scatter of the contributions of every order that has

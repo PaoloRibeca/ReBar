@@ -1,1 +1,1 @@
-wrote ../paper/generated/routes.tex
+wrote papers/ten-loop/generated/routes.tex

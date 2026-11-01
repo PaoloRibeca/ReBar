@@ -145,4 +145,4 @@ N = 3   a = 0.120906190
   GZJ98  ustar 1.390(4)  nu 0.7073(35)  eta 0.0355(25)  omega 0.782(13)
   MC     nu 0.71164(10)  eta 0.03784(5)  omega 0.759(2)
   CB     nu 0.71168(41)  eta 0.03787(13)
-wrote ../paper/generated/exponents.tex
+wrote papers/ten-loop/generated/exponents.tex

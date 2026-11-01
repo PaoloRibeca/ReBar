@@ -28,15 +28,15 @@ Claim (paper, Sec. II E "New orders" and Sec. III C "Two independent routes"): t
 Phi4tools' published coefficients through the eighth order from its per-graph values; the route-B runs at eight
 vertices agree with Phi4tools' sums, and the ninth- and tenth-order coefficients of beta, eta, eta_phi2 and nu that
 route B gives from the runs at eight to ten vertices agree with those of route A; every number of Table tab:routes and of
-the text about route B (paper/generated/routes.tex) is regenerated from the stored runs and the ledger.
+the text about route B (papers/ten-loop/generated/routes.tex) is regenerated from the stored runs and the ledger.
 
 Inputs: series/routeb.py, results/checks/phi4tools/routeb-sums.json, the six runs of results/checks/routeb/runs/
 (18 October 2026: int4 at 7 and 8 loops, int2 and int2d at 8 and 9) and the three of results/checks/routeb10/runs/
 (19 October 2026: int4 at 9 loops, int2 and int2d at 10, each merged from its shards), the ledger (through
-series/coefficients.py), paper/generated/routes.tex.
+series/coefficients.py), papers/ten-loop/generated/routes.tex.
 What runs:
   (a) routeb.py --validate at N = 0..4: route B from Phi4tools' sums against Phi4tools' coefficients, k <= 8;
-  (b) routeb.py --tex into a temporary directory, against paper/generated/routes.tex byte for byte;
+  (b) routeb.py --tex into a temporary directory, against papers/ten-loop/generated/routes.tex byte for byte;
   (c) every difference z of the table, in units of the combined uncertainty.
 PASS: (a) worst |z| < 3; (b) identical, and \\input by the paper; (c) the 11 differences (three eight-vertex sums, four
 coefficients at each of the two orders), every |z| < 3.
@@ -88,7 +88,7 @@ def main():
                     [os.path.join("sections", x) for x in sorted(os.listdir(os.path.join(C.PAPER, "sections")))])
     inp = re.search(r"\\input\{generated/routes(\.tex)?\}", srcs) is not None
     okb = new == old and inp
-    print("(b) paper/generated/routes.tex regenerated from the %d stored runs and the ledger: %s; \\input by the paper: %s"
+    print("(b) papers/ten-loop/generated/routes.tex regenerated from the %d stored runs and the ledger: %s; \\input by the paper: %s"
           % (len(runs), "byte-identical" if new == old else "DIFFERS", "yes" if inp else "NO"))
     # (c)
     zs = []

@@ -18,7 +18,7 @@ out=arxiv; pkg=$out/ReBar-paper
 rm -rf "$pkg" "$pkg.tar.gz"; mkdir -p "$pkg/sections" "$pkg/generated"
 cp main.tex main.bbl references.bib "$pkg/"
 cp sections/*.tex "$pkg/sections/"; cp generated/*.tex "$pkg/generated/"
-cp tex/*.cls tex/*.rtx tex/*.sty tex/*.bst "$pkg/"
+cp ../tex/*.cls ../tex/*.rtx ../tex/*.sty ../tex/*.bst "$pkg/"
 # The abstract for the submission form: the text between \begin{abstract} and \end{abstract}, with the generated
 # macros (\newcommand{\name}{value}, with or without *) replaced by their values, joined into one paragraph.
 gawk '

@@ -1,7 +1,7 @@
 # Makefile -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
 # Regenerates what is derived from the ledger: the per-order sums and RG coefficients (generated/coefficients.*),
-# the large-order test (generated/checks.*) and the paper's fragments (../paper/generated/values.tex, newsums.tex,
+# the large-order test (generated/checks.*) and the paper's fragments (../papers/ten-loop/generated/values.tex, newsums.tex,
 # validation.tex); 'make check' runs the self-tests (Phi4tools round trip, reproduction of the eight-loop numbers,
 # pooling, merge rules and idempotency).
 #
@@ -24,7 +24,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-#   make             generated/coefficients.{json,txt}, generated/checks.{json,txt}, ../paper/generated/*.tex
+#   make             generated/coefficients.{json,txt}, generated/checks.{json,txt}, ../papers/ten-loop/generated/*.tex
 #   make check       self-tests (about 20 s; the exact pooling test uses ../integrator/bin/rebar_cpu if it exists)
 #   make status      the orders of the ledger
 #   make rebuild     recompute the order statistics of ../ledger/orders.json (format 3: from the stats)
@@ -55,14 +55,14 @@ generated/checks.json: generated/coefficients.json checks.py $(LIB)
 
 generated/polynomials.json: $(LEDGER) polynomials.py coefficients.py tables.py $(LIB) ../integrator/tools/refs.py
 	@mkdir -p generated
-	$(PY) polynomials.py --tex ../paper/generated/newpoly.tex --json $@ --tsv generated/polynomials.tsv > generated/polynomials.txt
+	$(PY) polynomials.py --tex ../papers/ten-loop/generated/newpoly.tex --json $@ --tsv generated/polynomials.tsv > generated/polynomials.txt
 
 paper: generated/coefficients.json generated/checks.json generated/polynomials.json tables.py largeorder.py costfig.py routeb.py resum.py $(LIB)
 	$(PY) tables.py
-	$(PY) largeorder.py --N 0,1,2,3,4 --tex ../paper/generated/largeorder.tex --fit-tex ../paper/generated/largeorder-fit.tex > generated/largeorder.txt
+	$(PY) largeorder.py --N 0,1,2,3,4 --tex ../papers/ten-loop/generated/largeorder.tex --fit-tex ../papers/ten-loop/generated/largeorder-fit.tex > generated/largeorder.txt
 	$(PY) costfig.py > generated/costhist.txt
-	$(PY) resum.py --tex ../paper/generated/exponents.tex > generated/resum.txt
-	$(PY) routeb.py --tex ../paper/generated/routes.tex $(ROUTEB_RUNS) > generated/routes.txt
+	$(PY) resum.py --tex ../papers/ten-loop/generated/exponents.tex > generated/resum.txt
+	$(PY) routeb.py --tex ../papers/ten-loop/generated/routes.tex $(ROUTEB_RUNS) > generated/routes.txt
 
 check:
 	$(PY) tests.py

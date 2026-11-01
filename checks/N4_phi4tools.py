@@ -29,7 +29,7 @@ through the Callan-Symanzik relations (integrator/tools/refs.py), within the com
 
 Inputs: the pooled classes (series/rebar_ledger.py iter_classes) and orders.json for b3-b7, h3-h7, c3-c7;
 integrator/tools/refs.py (through
-series/rebar_ledger.py references()); paper/generated/validation.tex (the table body).
+series/rebar_ledger.py references()); papers/ten-loop/generated/validation.tex (the table body).
 What runs: every order sum is recomputed from its pooled classes, the pull z = (sum - ref)/sqrt(err^2 + ref_err^2)
 is formed, and the 15 pulls are summarised (mean, standard deviation, chi^2 = sum z^2 and its p-value, signs).
 The same pulls at N = 0, 2, 3, 4 are printed (informational: the classes are the same, so they are correlated with

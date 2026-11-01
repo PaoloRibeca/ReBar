@@ -53,7 +53,7 @@ N = 4: ratio of each coefficient of gN^k to its leading large-order estimate
   9     1.5438     0.8772     1.1804
   10     1.5312     0.9122     1.1873
   11     1.5251                      
-wrote ../paper/generated/largeorder.tex
+wrote papers/ten-loop/generated/largeorder.tex
 subleading fit ratio = c0 (1 + d1/k + d2/k^2), k = 6..kmax; predicted/computed - 1 for the last orders
   N=0 beta     c0 1.3550  d1 -4.336  d2 +15.730  max residual 1.9e-04   k=10: -7.3e-05  k=11: +4.5e-04
   N=0 eta_phi2 c0 1.2349  d1 -4.877  d2 +15.743  max residual 2.8e-04   k=10: -6.7e-04
@@ -65,4 +65,4 @@ subleading fit ratio = c0 (1 + d1/k + d2/k^2), k = 6..kmax; predicted/computed -
   N=3 eta_phi2 c0 1.3783  d1 -3.971  d2 +14.763  max residual 1.5e-03   k=10: -2.6e-03
   N=4 beta     c0 1.7504  d1 -2.979  d2 +17.230  max residual 4.2e-04   k=10: +1.7e-04  k=11: +1.2e-03
   N=4 eta_phi2 c0 1.4442  d1 -3.096  d2 +13.092  max residual 2.9e-03   k=10: -4.5e-03
-wrote ../paper/generated/largeorder-fit.tex
+wrote papers/ten-loop/generated/largeorder-fit.tex

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # tables.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
-# Writes the paper's generated fragments from the ledger: paper/generated/values.tex (the LaTeX macros the text
+# Writes the paper's generated fragments from the ledger: papers/ten-loop/generated/values.tex (the LaTeX macros the text
 # uses: per-order values, errors, class counts, contributions and samples; coefficients at N = 1 and N = 0..4;
 # large-order ratios; the ledger date), newsums.tex (the table of new and improved per-order sums) and
 # validation.tex (orders 2-7 against exact values and Phi4tools).
@@ -27,7 +27,7 @@
 """tables.py -- paper fragments from the ledger.
 
 usage: tables.py [--coefficients FILE] [--checks FILE] [--out DIR]
-       (defaults: generated/coefficients.json, generated/checks.json, ../paper/generated)
+       (defaults: generated/coefficients.json, generated/checks.json, ../papers/ten-loop/generated)
 
 Macro contract (every name is always defined; "---" when the value is absent).  Per order X in B7 B8 B9 B10 H7 H8 H9
 H10 C7 C8 C9 C10 (digits spelled out: \\valBeight, \\valHten, \\valCnine): \\valX value(error), \\relX relative error,
@@ -92,7 +92,7 @@ def latest_run_date(orders):
 
 def values_tex(orders, coef, chk):
     L = ["% generated/values.tex -- numbers of the paper, as LaTeX macros. WRITTEN BY series/tables.py",
-         "% (make -C ../series) from the ledger (ledger/orders.json) and series/generated/*.json: do not edit by hand.",
+         "% (make -C series) from the ledger (ledger/orders.json) and series/generated/*.json: do not edit by hand.",
          "%"] + ["% " + x for x in __doc__.split("\n\n")[2].replace("\\\\", "\\").split("\n")] + [
          "%", "\\newcommand{\\ledgerDate}{%s}" % latest_run_date(orders), "%"]
     for o in ORDERS:
@@ -407,7 +407,7 @@ def newsums_tex(orders):
             thousands(e["classes"]) if has else ABSENT, ref_cell(kind, L, ref[:2] if ref else None), val,
             prov("$%s$" % sci(e["rel_err"]), p) if has else ABSENT, tf_cell(e) if has else ABSENT, sc, chi))
     out = ["% generated/newsums.tex -- body of Table tab:newsums (new and improved per-order sums at N=1).",
-           "% WRITTEN BY series/tables.py (make -C ../series) from ledger/orders.json: do not edit by hand.",
+           "% WRITTEN BY series/tables.py (make -C series) from ledger/orders.json: do not edit by hand.",
            "% Previous: values derived from Phi4tools through the Callan-Symanzik relations (integrator/tools/refs.py).",
            "\\begin{ruledtabular}", "\\begin{tabular}{llrrllllll}",
            "Sum & Enters & Graphs & Classes & Previous & This work & $\\delta X/|X|$ & Cost [Tf] & $\\delta X_{\\rm s}/|X|$ & $\\chi^2/{\\rm dof}$ \\\\",
@@ -418,7 +418,7 @@ def newsums_tex(orders):
 
 def validation_tex(orders):
     out = ["% generated/validation.tex -- body of Table tab:validation (per-order sums at N=1 against the references).",
-           "% WRITTEN BY series/tables.py (make -C ../series) from ledger/orders.json: do not edit by hand.",
+           "% WRITTEN BY series/tables.py (make -C series) from ledger/orders.json: do not edit by hand.",
            "% This work: all contributions of the ledger pooled class by class. Reference: exact (L = 2) or derived from",
            "% Phi4tools through the Callan-Symanzik relations (integrator/tools/refs.py); z = pull.",
            "\\begin{ruledtabular}", "\\begin{tabular}{lrlrlllr}",
@@ -444,7 +444,7 @@ def validation_tex(orders):
 
 def main(argv):
     gen = os.path.join(RL.HERE, "generated")
-    cf, ck, outd = os.path.join(gen, "coefficients.json"), os.path.join(gen, "checks.json"), os.path.join(RL.ROOT, "paper", "generated")
+    cf, ck, outd = os.path.join(gen, "coefficients.json"), os.path.join(gen, "checks.json"), os.path.join(RL.ROOT, "papers", "ten-loop", "generated")
     it = iter(argv[1:])
     for a in it:
         if a == "--coefficients":

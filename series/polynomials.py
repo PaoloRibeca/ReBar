@@ -58,7 +58,7 @@
     compared with the N^(L-1) coefficient of every order of the ledger, with its error (large_n_tests).
 
     usage: polynomials.py [--ledger DIR] [--source best|ledger|refs] [--tex FILE] [--json FILE] [--tsv FILE] [--quiet]
-      --tex    paper/generated/newpoly.tex: the bodies of Tables tab:newpoly and tab:newpolynu (macros \\newpolybetaeta,
+      --tex    papers/ten-loop/generated/newpoly.tex: the bodies of Tables tab:newpoly and tab:newpolynu (macros \\newpolybetaeta,
                \\newpolyphinu) and the numbers of the large-N test that the text quotes (\\largeN...)
       --json   the polynomials, their errors and their full covariance, the per-order sums and the large-N test
                (format: results/coefficients/2026-10-18/README.md)

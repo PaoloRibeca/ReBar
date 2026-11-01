@@ -24,15 +24,15 @@
 """S2 -- every number in the paper's generated tables is regenerated from the ledger.
 
 Claim (paper, Appendix "Reproducibility"; series/README.md "The paper's numbers"): the macros and table bodies that
-the paper inputs from paper/generated/ (values.tex, newsums.tex, validation.tex, largeorder.tex, largeorder-fit.tex, costhist.tex, exponents.tex, newpoly.tex) are written by
+the paper inputs from papers/ten-loop/generated/ (values.tex, newsums.tex, validation.tex, largeorder.tex, largeorder-fit.tex, costhist.tex, exponents.tex, newpoly.tex) are written by
 series/ from the ledger and nothing else, so that regenerating them reproduces them exactly.
 
 Inputs: the ledger (orders.json and the per-class statistics, read through series/rebar_ledger.py),
-integrator/tools/refs.py; series/coefficients.py, checks.py, tables.py, largeorder.py, costfig.py, resum.py, polynomials.py; paper/generated/*.tex
-(as distributed); paper/sections/*.tex and paper/main.tex.
+integrator/tools/refs.py; series/coefficients.py, checks.py, tables.py, largeorder.py, costfig.py, resum.py, polynomials.py; papers/ten-loop/generated/*.tex
+(as distributed); papers/ten-loop/sections/*.tex and papers/ten-loop/main.tex.
 What runs: the chain of `make -C series` (coefficients.py --json, checks.py --json, tables.py, largeorder.py
 --tex, costfig.py --tex, resum.py --tex, polynomials.py --tex), into a temporary directory, without touching the repository.
-PASS: the regenerated .tex files are byte-identical to paper/generated/, and every one of them is \\input by
+PASS: the regenerated .tex files are byte-identical to papers/ten-loop/generated/, and every one of them is \\input by
 the paper.  Informational: series/generated/*.json and the snapshot results/coefficients/<date>/ against the
 regenerated JSON (numbers to 1e-12 relative; the propagated errors are sums whose order follows a set's iteration
 order, so their last bits can change between runs).
@@ -98,7 +98,7 @@ def main():
             new, old = open(os.path.join(d, t), "rb").read(), open(os.path.join(C.PAPER, "generated", t), "rb").read()
             inp = re.search(r"\\input\{generated/%s(\.tex)?\}" % re.escape(t[:-4]), sources) is not None
             nnum = len(re.findall(rb"-?\d+\.\d+", new))
-            print("  paper/generated/%-15s %6d bytes, %4d decimal numbers: %s; \\input by the paper: %s"
+            print("  papers/ten-loop/generated/%-15s %6d bytes, %4d decimal numbers: %s; \\input by the paper: %s"
                   % (t, len(old), nnum, "byte-identical" if new == old else "DIFFERENT", "yes" if inp else "NO"))
             same.append(new == old)
             used.append(inp)

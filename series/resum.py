@@ -39,7 +39,7 @@
     usage: resum.py [--json FILE] [--ledger DIR] [--N 0,1,2,3] [--draws D] [--seed S] [--tex FILE]
     --json: the coefficients (default generated/coefficients.json, written by coefficients.py); --ledger recomputes
     them from a ledger instead (slow); --draws 0 skips the statistical errors; --tex writes the body of Table
-    tab:exponents and the macros of the text (paper/generated/exponents.tex).
+    tab:exponents and the macros of the text (papers/ten-loop/generated/exponents.tex).
     Deterministic: the same coefficients and the same seed give the same output, byte for byte.
 
     This program was designed and developed by the author(s),
@@ -558,7 +558,7 @@ def ratio(x):
 
 
 def tex_text(table, Ns, ndraw, seed):
-    """paper/generated/exponents.tex: \\exprows (the body of Table tab:exponents) and the numbers of the text"""
+    """papers/ten-loop/generated/exponents.tex: \\exprows (the body of Table tab:exponents) and the numbers of the text"""
     F = {"ustar": "Ustar", "nu": "Nu", "eta": "Eta", "omega": "Omega"}
     RW = {"a": "A", "b": "B", "c": "C", "d": "D", "d10": "Dten"}
     L = ["% generated/exponents.tex -- body of Table tab:exponents and the resummed numbers of the text, N = 0..3.",

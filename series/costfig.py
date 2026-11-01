@@ -23,7 +23,7 @@
     \\costratios{kind}, \\costgrowthrange, \\costTsevenmin/max, \\costmatchbsix, \\costkappadev).
 
     usage: costfig.py [--ledger DIR] [--tex FILE] [--min-loops L]
-    Default output: ../paper/generated/costhist.tex.
+    Default output: ../papers/ten-loop/generated/costhist.tex.
 
     This program was designed and developed by the author(s),
     with the assistance of the following AI tool(s):
@@ -171,7 +171,7 @@ def histogram(kappas):
 
 
 def main(argv):
-    ledger = RL.LEDGER; tex = os.path.join(ROOT, "paper", "generated", "costhist.tex"); minL = 6
+    ledger = RL.LEDGER; tex = os.path.join(ROOT, "papers", "ten-loop", "generated", "costhist.tex"); minL = 6
     it = iter(argv)
     for x in it:
         if x == "--ledger": ledger = next(it)
@@ -180,7 +180,7 @@ def main(argv):
         else: raise SystemExit(__doc__)
     orders = RL.load_orders(ledger)["orders"]
     L = ["% generated/costhist.tex -- Fig. fig:costhist: histograms of log10 kappa_i, the per-graph Neyman cost weights.",
-         "% WRITTEN BY series/costfig.py (make -C ../series): do not edit by hand.",
+         "% WRITTEN BY series/costfig.py (make -C series): do not edit by hand.",
          "% \\costhist<B|C|H>: the \\addplot bodies of one panel (step histograms, per cent of the order's graphs per quarter decade, colours colL<L> defined by the paper, legend entries included);",
          "% \\costN{order}, \\costmedian{order}, \\costsum{order}, \\costT{order}, \\costninety{order}: the numbers quoted in the text;",
          "% \\costcurves: the \\addplot bodies of Fig. fig:cost (CPU hours of the class build, GPU hours of the sampling at 1e-5, per order), \\costcpu{order}.", ""]

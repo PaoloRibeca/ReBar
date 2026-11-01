@@ -26,7 +26,7 @@ to produce the results described in [J. Stat. Mech. (2006) P02007](https://doi.o
 ([doi:10.5281/zenodo.23750242](https://doi.org/10.5281/zenodo.23750242)). The known orders, through seven loops, have
 been recomputed on GPUs and compared with Phi4tools; the ninth and tenth orders of all three functions, and the
 eleventh of $\beta$, are in. **The paper is [arXiv:2610.39307](https://arxiv.org/abs/2610.39307)** (its build from
-these sources: [PDF](paper/main.pdf)).
+these sources: [PDF](papers/ten-loop/main.pdf)).
 
 ## Results so far
 
@@ -53,7 +53,7 @@ it confirm them (checks N7 and N5). The paper's Supplemental Material is this re
 with their covariance (`series/generated/`).
 The pooled per-graph statistics behind every number are in [`ledger/`](ledger/), the reports of the runs in
 [`results/`](results/README.md), and the paper that presents them is [arXiv:2610.39307](https://arxiv.org/abs/2610.39307)
-([PDF](paper/main.pdf)). Normalisations are in [`doc/CONVENTIONS.md`](doc/CONVENTIONS.md).
+([PDF](papers/ten-loop/main.pdf)). Normalisations are in [`doc/CONVENTIONS.md`](doc/CONVENTIONS.md).
 
 ## How it works
 
@@ -84,7 +84,7 @@ The pooled per-graph statistics behind every number are in [`ledger/`](ledger/),
 | [`ledger/`](ledger/) | The pooled Monte Carlo statistics of every graph class. `orders.json` holds the per-order sums, errors and status, and a manifest entry for every run. `<kind><L>/weights-*.tsv` holds the weight polynomials as exact fractions, `<kind><L>/stats-*.tsv` the per-class statistics merged over all the runs, whose size does not grow with their number, and `seeds.json` every seed used. The runs themselves are archived outside git, as received (`ledger-archive/`, to be deposited on Zenodo), and the ledger is rebuilt from them bit for bit ([`doc/LEDGER.md`](doc/LEDGER.md)) |
 | [`results/`](results/README.md) | What the computing campaigns produced besides the per-class statistics: dated snapshots of the series and tables that `make -C series` derives from the ledger (`coefficients/`), and the reference data and inputs of the checks (`checks/`). The campaigns' reports, logs and environment records are kept outside the public repository |
 | [`checks/`](checks/) | The reproducibility checks: one script per claim of the paper (G1–G5 graphs, I1–I4 integrands, N1–N8 numerics, S1–S5 series), run by `make -C checks` |
-| `paper/` | The sources of [the paper](https://arxiv.org/abs/2610.39307) and its [PDF](paper/main.pdf); its numbers are generated from the ledger and its claims cite their checks |
+| `papers/` | The papers, one directory each with the REVTeX 4.2 bundle they share in `papers/tex/`: `papers/ten-loop/` holds the sources of [the paper](https://arxiv.org/abs/2610.39307) and its [PDF](papers/ten-loop/main.pdf); its numbers are generated from the ledger and its claims cite their checks |
 | [`releases/`](releases/README.md), [`tools/`](tools/) | The versioning and packaging of the binary releases, and the scripts that build and publish them |
 | [`doc/`](doc/) | [`CONVENTIONS.md`](doc/CONVENTIONS.md) (normalisations and relations), [`LEDGER.md`](doc/LEDGER.md) (the ledger: format, pooling, validation, refinement) and `logo/` (the banner and the icon) |
 
@@ -177,6 +177,6 @@ graph lists, the ledger, the results and the generated tables) and the documenta
 Creative Commons Attribution 4.0 International licence ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); the
 paper is under the licence of its preprint,
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) ([`LICENSE-DATA.md`](LICENSE-DATA.md)).
-Third-party files keep their own licences: REVTeX in `paper/tex/` is under the LPPL 1.3c, and the files taken from
+Third-party files keep their own licences: REVTeX in `papers/tex/` is under the LPPL 1.3c, and the files taken from
 [Phi4tools](https://arxiv.org/abs/2311.12576) (in `integrator/data/lists/` and `results/checks/phi4tools/`) are under its MIT licence, whose notice is
 next to them (`LICENSE-Phi4tools.txt`).

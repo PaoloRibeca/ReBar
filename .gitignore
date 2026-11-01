@@ -13,7 +13,7 @@ results-*.tar.gz
 run_all.log
 # rendered documentation
 *.pdf
-!/paper/main.pdf
+!/papers/*/main.pdf
 # the archive of the merged runs (format 3: kept outside git, deposited on Zenodo by batch)
 /ledger-archive/
 # release archives and their payload directories (releases/CURRENT and MANIFEST stay tracked)

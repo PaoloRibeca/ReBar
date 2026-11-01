@@ -30,7 +30,7 @@ d = 3, ubar = (N+8) g/(48 pi)): the N^L terms vanish, as the limits N -> infinit
     beta -> -ubar + ubar^2,   eta -> 0,   eta_phi2 -> -ubar,   nu -> 1/(2 - ubar)
 (the bubble chains) require, and the N^(L-1) terms agree with the 1/N terms of the RG functions; in the polynomials
 of Eq. series-form, p_beta,k has degree k-2 (k >= 3), p_eta,k and p_eta_phi2,k (k >= 2) degree k-1, and
-[N^k] p_nu,k = 2^-(k+1) exactly.  The text quotes the numbers of paper/generated/newpoly.tex (\\largeN...).
+[N^k] p_nu,k = 2^-(k+1) exactly.  The text quotes the numbers of papers/ten-loop/generated/newpoly.tex (\\largeN...).
 
 The 1/N terms are computed by series/polynomials.py (large_n; the derivation is in its header): Z from the
 sigma-exchange self-energy, Gamma^(4)(0) and Gamma^(2,1)(0;0) from the effective potential at order 1/N, with the
@@ -40,7 +40,7 @@ relations, the two leading coefficients of the polynomials p_X,k fix exactly the
 
 Inputs: integrator/tools/refs.py (Phi4tools' published polynomials, in exact arithmetic), the ledger (every class:
 weight polynomial, pooled value and error), series/coefficients.py and series/polynomials.py,
-paper/generated/newpoly.tex.
+papers/ten-loop/generated/newpoly.tex.
 What runs:
   (a) the 1/N coefficients against the leading coefficients of Phi4tools' polynomials, beta k = 3..8, eta k = 2..8,
       nu k = 1..8, whose degrees and exact N^k coefficients of nu (2^-(k+1)) must be as predicted;
@@ -52,7 +52,7 @@ What runs:
   (d) the polynomials of series/polynomials.py: their degrees, [N^k] p_nu,k = 2^-(k+1) exactly with zero propagated
       variance, [N] p_eta_phi2,1 = -1, and their 1/N coefficients against the expansion (pulls; informational, they
       combine the sums of (c));
-  (e) the macros \\largeN... of paper/generated/newpoly.tex against the numbers recomputed here.
+  (e) the macros \\largeN... of papers/ten-loop/generated/newpoly.tex against the numbers recomputed here.
 PASS: (a) to 1e-8 relative, degrees and exact coefficients as predicted; (b) to 1e-12; (c) every class of degree at
 most L-1, every |pull| < 3.5 and the chi^2 probability above 1e-3; (d) exactly; (e) every macro reproduced.
 """
@@ -112,7 +112,7 @@ def main():
                 got[m.group(1)] = m.group(2)
     bad = [k for k in want if got.get(k) != want[k]]
     oke = not bad
-    print("(e) paper/generated/newpoly.tex: %s  %s" % (", ".join("\\%s = %s%s" % (k, want[k], "" if got.get(k) == want[k] else
+    print("(e) papers/ten-loop/generated/newpoly.tex: %s  %s" % (", ".join("\\%s = %s%s" % (k, want[k], "" if got.get(k) == want[k] else
                                                                   " (file: %s)" % got.get(k)) for k in want), "OK" if oke else "FAIL"))
     ok = oka and okb and okc and d["exact"] and oke
     C.verdict("S5", ok, "1/N expansion = Phi4tools' leading coefficients to %.0e; N^L absent from every class; N^(L-1) of "

@@ -237,7 +237,7 @@ SCALE = {"beta": 1.0, "eta": 1e3, "eta_phi2": 1.0, "nu": 1e2}
 
 
 def write_tex(path, runs):
-    """paper/generated/routes.tex: the body of Table tab:routes and the numbers the text quotes, at N = 1.  Route B
+    """papers/ten-loop/generated/routes.tex: the body of Table tab:routes and the numbers the text quotes, at N = 1.  Route B
     takes Phi4tools' sums below eight vertices and the runs from eight vertices on (to ten, for the tenth order); the
     variant with Phi4tools' sums at eight vertices too is quoted in the text, at the ninth order"""
     import coefficients as CO

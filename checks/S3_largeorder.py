@@ -31,7 +31,7 @@ the ratios quoted for beta at k = 7 onwards, 0.81-0.86 for eta_phi2 from k = 6 o
 same orders.
 
 Inputs: series/largeorder.py (the estimate, after R. Guida's ribeta.asymptotics.m of 2003-04), the coefficients
-of series/coefficients.py (from the ledger and refs.py), paper/generated/largeorder.tex, paper/sections/results.tex.
+of series/coefficients.py (from the ledger and refs.py), papers/ten-loop/generated/largeorder.tex, papers/ten-loop/sections/results.tex.
 What runs:
   (a) the constants: 48 pi/(9 A) with largeorder.py's A against the quoted a = 0.147774232 (and series/checks.py's
       a = 0.14777422, to 1e-7);
@@ -99,7 +99,7 @@ def main():
             cells += 1
             if got.get((f, k)) != v:
                 bad.append("%s k=%d: table %s, recomputed %s" % (f, k, v, got.get((f, k))))
-    print("(c) N = 1, k = 3-9: %d cells of paper/generated/largeorder.tex, %d differ from the ratios recomputed from the coefficients"
+    print("(c) N = 1, k = 3-9: %d cells of papers/ten-loop/generated/largeorder.tex, %d differ from the ratios recomputed from the coefficients"
           % (cells, len(bad)))
     for k in sorted({k for _, k in got}):
         print("      k=%d  beta %s  eta %s  eta_phi2 %s" % (k, got.get(("beta", k)), got.get(("eta", k)), got.get(("eta_phi2", k))))

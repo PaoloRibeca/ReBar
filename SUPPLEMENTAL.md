@@ -2,7 +2,7 @@
 
 This repository is the Supplemental Material of the paper *Ten-loop fixed-dimension renormalization-group
 functions of the three-dimensional O(N) model from distributed GPU-accelerated parametric integration* (P. Ribeca;
-[arXiv:2610.39307](https://arxiv.org/abs/2610.39307), [PDF](paper/main.pdf)). This file says where each item listed in the paper's appendix "Data and code
+[arXiv:2610.39307](https://arxiv.org/abs/2610.39307), [PDF](papers/ten-loop/main.pdf)). This file says where each item listed in the paper's appendix "Data and code
 availability" is. Everything here is regenerated from the ledger by `make -C series`, and check S2 verifies that
 the paper's numbers are what the ledger gives ([`checks/`](checks/README.md)).
 
@@ -14,11 +14,11 @@ the paper's numbers are what the ledger gives ([`checks/`](checks/README.md)).
 | The numerator polynomials $p_{X,k}(N)$ of the paper's Eq. (series-form), with the covariance of all their coefficients | [`series/generated/polynomials.json`](series/generated/polynomials.json), [`polynomials.tsv`](series/generated/polynomials.tsv) | JSON and TSV; dated copy in [`results/coefficients/2026-10-18/`](results/coefficients/2026-10-18/README.md), which describes the format |
 | The per-order sums $B_L$, $H_L$, $C_L$ at $N = 1$ and as polynomials in $N$, with their errors and the record of every run | [`ledger/orders.json`](ledger/orders.json) | JSON ([`doc/LEDGER.md`](doc/LEDGER.md)) |
 | The pooled statistics of every graph class | [`ledger/<kind><L>/`](ledger/README.md) | TSV: `stats-*.tsv` (registers), `weights-*.tsv` (exact weights) |
-| The resummed exponents, with the parameter scans and the benchmarks with their sources | [`series/generated/resum.txt`](series/generated/resum.txt), [`paper/generated/exponents.tex`](paper/generated/exponents.tex) | text, LaTeX macros |
-| Route B: the bare sums at eight and nine vertices and the comparison with route A | [`results/checks/routeb/runs/`](results/checks/README.md), [`paper/generated/routes.tex`](paper/generated/routes.tex) | the six runs (xz-compressed JSON); the comparison as LaTeX macros and the body of Table tab:routes |
+| The resummed exponents, with the parameter scans and the benchmarks with their sources | [`series/generated/resum.txt`](series/generated/resum.txt), [`papers/ten-loop/generated/exponents.tex`](papers/ten-loop/generated/exponents.tex) | text, LaTeX macros |
+| Route B: the bare sums at eight and nine vertices and the comparison with route A | [`results/checks/routeb/runs/`](results/checks/README.md), [`papers/ten-loop/generated/routes.tex`](papers/ten-loop/generated/routes.tex) | the six runs (xz-compressed JSON); the comparison as LaTeX macros and the body of Table tab:routes |
 | Route B at ten vertices, for the tenth order | [`results/checks/routeb10/runs/`](results/checks/README.md) | the three sums merged from their 32 shards (xz-compressed JSON) |
 | The large-order test and the large-$N$ test | [`series/generated/largeorder.txt`](series/generated/largeorder.txt), [`series/generated/polynomials.txt`](series/generated/polynomials.txt) | text |
-| Every table body and number of the paper | [`paper/generated/`](paper/generated/) | LaTeX macros, written by `make -C series` |
+| Every table body and number of the paper | [`papers/ten-loop/generated/`](papers/ten-loop/generated/) | LaTeX macros, written by `make -C series` |
 
 ## The items of the paper's appendix
 
