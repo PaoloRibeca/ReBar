@@ -61,7 +61,12 @@ check: bin/topologies
 check-full: bin/topologies
 	PYTHON=$(PYTHON) scripts/check.sh bin/topologies build/check 10 10 $(THREADS) 9
 
+# the generated parts of the companion note on the Feynman rules of the ten-loop paper
+# (../theories/notes/phi4-zm.tex: its table of the lowest orders, its graphs and its excerpts)
+note:
+	$(PYTHON) -I -B tools/phi4rules.py note
+
 clean:
 	rm -rf bin build
 
-.PHONY: check check-full clean
+.PHONY: check check-full note clean

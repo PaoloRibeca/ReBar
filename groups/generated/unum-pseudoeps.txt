@@ -1,0 +1,34 @@
+# the pseudo-epsilon series of n^+(m, 3) of U(n) x U(m) (unum.py pseudo): central values from the polynomial sums, errors from 200 draws (seed 2026)
+n^+(2, 3) = sum c_k tau^k (unum2, beta to degree 11):
+  tau^0  ours  18.4852814 +- 0  CP04  18.4853  deviation -0.2 units of the last digit
+  tau^1  ours -13.2663300 +- 0  CP04 -13.2663  deviation -0.3 units of the last digit
+  tau^2  ours -0.4498913 +- 5e-06  CP04 -0.4499  deviation +0.1 units of the last digit
+  tau^3  ours -0.1735069 +- 8e-06  CP04 -0.1735  deviation -0.1 units of the last digit
+  tau^4  ours -0.0536675 +- 1e-05  CP04 -0.0537  deviation +0.3 units of the last digit
+  tau^5  ours -0.0144003 +- 4e-05  CP04 -0.0144  deviation -0.0 units of the last digit
+  tau^6  ours -0.0003548 +- 0.0002  (beyond CP04)
+  tau^7  ours  0.0030367 +- 0.0004  (beyond CP04)
+  tau^8  ours  0.0069593 +- 0.003  (beyond CP04)
+  tau^9  ours  0.0013328 +- 0.01  (beyond CP04)
+n^+(3, 3) = sum c_k tau^k (unum3, beta to degree 11):
+  tau^0  ours  28.8564065 +- 0  CP04  28.8564  deviation +0.1 units of the last digit
+  tau^1  ours -20.0555172 +- 0  CP04 -20.0555  deviation -0.2 units of the last digit
+  tau^2  ours -0.3092289 +- 7e-06  CP04 -0.3092  deviation -0.3 units of the last digit
+  tau^3  ours -0.2608573 +- 1e-05  CP04 -0.2609  deviation +0.4 units of the last digit
+  tau^4  ours -0.1443876 +- 1e-05  CP04 -0.1444  deviation +0.1 units of the last digit
+  tau^5  ours -0.0968170 +- 5e-05  CP04 -0.0968  deviation -0.2 units of the last digit
+  tau^6  ours -0.0727125 +- 0.0002  (beyond CP04)
+  tau^7  ours -0.0594736 +- 0.0004  (beyond CP04)
+  tau^8  ours -0.0471161 +- 0.004  (beyond CP04)
+  tau^9  ours -0.0475796 +- 0.01  (beyond CP04)
+n^+(4, 3) = sum c_k tau^k (unum4, beta to degree 11):
+  tau^0  ours  38.9736660 +- 0  CP04  38.9737  deviation -0.3 units of the last digit
+  tau^1  ours -26.8257180 +- 0  CP04 -26.8257  deviation -0.2 units of the last digit
+  tau^2  ours -0.2690446 +- 9e-06  CP04 -0.2690  deviation -0.4 units of the last digit
+  tau^3  ours -0.3581965 +- 2e-05  CP04 -0.3582  deviation +0.0 units of the last digit
+  tau^4  ours -0.2199393 +- 2e-05  CP04 -0.2199  deviation -0.4 units of the last digit
+  tau^5  ours -0.1526209 +- 6e-05  CP04 -0.1526  deviation -0.2 units of the last digit
+  tau^6  ours -0.1158933 +- 0.0003  (beyond CP04)
+  tau^7  ours -0.0944996 +- 0.0005  (beyond CP04)
+  tau^8  ours -0.0762883 +- 0.004  (beyond CP04)
+  tau^9  ours -0.0752834 +- 0.01  (beyond CP04)

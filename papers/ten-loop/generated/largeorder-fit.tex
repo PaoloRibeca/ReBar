@@ -3,8 +3,20 @@
 % ratio_k = c0 (1 + d1/k + d2/k^2) fitted to k = 6..kmax; predictions: each of the last orders from the lower ones.
 \newcommand*{\lofitkmin}{6}
 \newcommand*{\lofitkmaxbeta}{11}\newcommand*{\lofitkmaxphi}{10}
-\newcommand*{\lofitresbeta}{4\times10^{-4}}\newcommand*{\lofitresphi}{3\times10^{-3}}
+\newcommand*{\lofitresbeta}{5\times10^{-4}}\newcommand*{\lofitresphi}{3\times10^{-3}}
 \newcommand*{\lofitdonemin}{-4.9}\newcommand*{\lofitdonemax}{-3.0}
 \newcommand*{\lofitdtwomin}{13}\newcommand*{\lofitdtwomax}{17}
 \newcommand*{\lofitcomin}{1.2}\newcommand*{\lofitcomax}{1.8}
-\newcommand*{\lofitpredbeta}{1\times10^{-3}}\newcommand*{\lofitpredbetaone}{4\times10^{-4}}\newcommand*{\lofitpredphi}{5\times10^{-3}}
+\newcommand*{\lofitpredbeta}{1.2\times10^{-3}}\newcommand*{\lofitpredbetaone}{3.8\times10^{-4}}\newcommand*{\lofitpredphi}{4.6\times10^{-3}}
+% The exact series of beta (data/exact-d0-d1.json), divided by the same estimate in their dimension: the
+% orders of the oscillator (d = 1, N = 1) and of the d = 0 model (N = Nmin..Nmax); |limit - 1| of the
+% Richardson extrapolation of order 4 (the polynomial in 1/k through the last 5 ratios, at 1/k = 0),
+% rounded up, for d = 1 and the largest over the N of d = 0; c0 of the free fit above on the oscillator's
+% ratios, k = 6..11.
+\newcommand*{\loexactdoneorders}{250}
+\newcommand*{\loexactdzeroorders}{100}
+\newcommand*{\loexactdzeroNmin}{0}\newcommand*{\loexactdzeroNmax}{4}
+\newcommand*{\loexactrichorders}{five}
+\newcommand*{\loexactdoneextr}{3\times10^{-9}}
+\newcommand*{\loexactdzeroextr}{6\times10^{-7}}
+\newcommand*{\loexactdonefit}{1.175\ldots}

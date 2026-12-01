@@ -824,17 +824,27 @@ struct Frac {
 std::string frac(const Frac &f) {
   return f.den == 1 ? str128(f.num) : str128(f.num) + "/" + str128(f.den);
 }
-// The exact zero-dimensional sum rules of phi^4: |coefficient of g^L| in 1/<x^2> (two legs, L = V)
-//  and in -W_4/<x^2>^4 (four legs, L = V - 1) for the model x^2/2 + g x^4/24, which the sum of
-//  E!/|Aut G| over the 1PI graphs with L loops and E legs, self-loops included, must equal.
-//  Computed once with tools/zerodim_coeff.py (exact rationals).
-const char *ZERODIM[2][15] = {
-  {"", "1/2", "5/12", "5/6", "115/48", "625/72", "10775/288", "80275/432", "21615925/20736",
+// The exact zero-dimensional sum rules of phi^4: |coefficient of g^V|, V = L + E/2 - 1, in the
+//  1PI E-point function of the model x^2/2 + g x^4/24 (1/<x^2> for two legs, -W_4/<x^2>^4 for four,
+//  the Legendre transform of ln Z(J) for six, eight and ten), which the sum of E!/|Aut G| over the
+//  1PI graphs with L loops and E legs, self-loops included, must equal; row E/2 - 1, column L.
+//  Computed once with tools/zerodim_coeff.py 14 -c (exact rationals).
+const char *ZERODIM[5][15] = {
+  {"1", "1/2", "5/12", "5/6", "115/48", "625/72", "10775/288", "80275/432", "21615925/20736",
     "67531025/10368", "620085875/13824", "7001454875/20736", "1373072329375/497664",
     "18162979371125/746496", "2063837204439125/8957952"},
   {"1", "3/2", "21/4", "45/2", "1775/16", "4905/8", "119825/32", "3605575/144", "419516275/2304",
     "1649976125/1152", "18633428725/1536", "253871896625/2304", "59129851501625/55296",
-    "2749622377511375/248832", "13404440892476875/110592"}};
+    "2749622377511375/248832", "13404440892476875/110592"},
+  {"0", "15", "135", "1050", "16145/2", "127545/2", "4206825/8", "82054175/18", "666942525/16",
+    "38646053725/96", "4730440000825/1152", "3183076365125/72", "385380796796125/768",
+    "373004130975494375/62208", "694031653756034125/9216"},
+  {"0", "315", "5775", "73500", "1655325/2", "17896725/2", "771345365/8", "12671995175/12",
+    "1712014474625/144", "13296837080275/96", "214558028544125/128", "12163475128728175/576",
+    "1916043600445830625/6912", "8738030276271204125/2304", "1494749302709576634875/27648"},
+  {"0", "11340", "368550", "7144200", "112563675", "1612108575", "88564021245/4", "300354170550",
+    "32768825123475/8", "908497569311325/16", "51566977077779625/64", "188107324313657175/16",
+    "22641920756235038125/128", "351864588791649238375/128", "22611241485863419468625/512"}};
 // The sum rule of a set of graphs with the same E: the sum, whether every graph has V vertices
 //  of valence 4 (then the phi^4 table applies), and the verdict against the table
 struct SumRule { Frac total; int E = -1, V = -1; bool phi4 = true; long n = 0; };
@@ -869,9 +879,9 @@ void sumrule(const std::vector<Graph> &gs, SumRule &sr) {
 }
 // The verdict of a sum rule against the table ("" when the table does not know the answer)
 std::string verdict(const SumRule &sr) {
-  int L = sr.E == 2 ? sr.V : sr.V - 1;
-  if (!sr.phi4 || (sr.E != 2 && sr.E != 4) || L < 0 || L > 14) return "";
-  std::string got = frac(sr.total), want = ZERODIM[sr.E == 4][L];
+  int L = sr.V + 1 - sr.E / 2;
+  if (!sr.phi4 || sr.E < 2 || sr.E > 10 || sr.E % 2 || L < 0 || L > 14) return "";
+  std::string got = frac(sr.total), want = ZERODIM[sr.E / 2 - 1][L];
   return got == want ? "EXACT" : "WRONG, " + want + " expected";
 }
 // The sum rules of the graphs of a list, per number of legs, with the verdict when the list is a
@@ -1078,7 +1088,7 @@ int phi4(int E, int Vmax, const std::string &dir, bool nickel, bool sums, bool a
       owithout = output(E == 2 ? base + "-ci" : base);
     long n1, n2;
     write(level, owith, owithout, canonical, n1, n2);
-    if (nickel) { // the integrator's lists too, in the names of integrator/data/lists
+    if (nickel) { // the integrator's lists too, in the names of integrators/tropical/data/lists
       std::string nb = dir + "/gamma" + std::to_string(E) + "_L" + std::to_string(L);
       std::ofstream nwithout = output(nb + ".txt"), nwith = output(nb + "_with_selfloops.txt");
       write_nickel(level, nwithout, nwith, n1, n2);

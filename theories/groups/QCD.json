@@ -1,0 +1,59 @@
+{
+ "name": "SU(N) gauge theory with quarks (QCD colour factors)",
+ "statement": "Colour factors only (no couplings, no signs of closed fermion or ghost loops). One oriented space F, the fundamental of SU(N), a closed strand N. Generators normalized as Tr(T^a T^b) = T_F delta^ab with T_F = 1/2 (constant T_F, --set T_F=... changes it); an adjoint index a is carried by the two strands of (T^a)_i^j: 'o' (out of the vertex, the column index j) and 'i' (into the vertex, the row index i), so that the gluon line delta^ab is the completeness relation sum_a (T^a)_i^j (T^a)_k^l = T_F (delta_i^l delta_k^j - (1/N) delta_i^j delta_k^l). The quark q (psi, the arrow into the vertex) and the antiquark qbar (psibar, out of it) carry one strand c. Vertices: qqg = psibar T^a psi; f^abc = -(i/T_F) Tr([T^a, T^b] T^c) and d^abc = (1/T_F) Tr({T^a, T^b} T^c), i.e. {T^a, T^b} = (2 T_F/N) delta^ab + d^abc T^c; the four-gluon vertex is K_s f^abe f^cde + K_t f^ace f^bde + K_u f^ade f^bce, K_s, K_t, K_u symbols that label the three Lorentz structures, each f f reduced to -(1/T_F) Tr([T^a, T^b] [T^c, T^d]) (the 1/N part of the internal gluon cancels on the commutators); ghosts gh, ghbar are adjoint, with the vertex f^abc (legs ghbar, gh, g). An external adjoint leg is read through its generator: the projector delta delta - (1/N) delta delta removes the parts that a traceless generator does not see, and the gluon two-point structure delta^ab is (1/T_F) Tr(T^a T^b) in strands.",
+ "constants": {"T_F": "1/2"},
+ "spaces": {"F": {"dimension": "N", "oriented": true}},
+ "fields": {
+  "q": {"strands": [["c", "F", "in"]]},
+  "qbar": {"strands": [["c", "F", "out"]]},
+  "g": {"strands": [["o", "F", "out"], ["i", "F", "in"]]},
+  "gh": {"strands": [["o", "F", "out"], ["i", "F", "in"]]},
+  "ghbar": {"strands": [["o", "F", "out"], ["i", "F", "in"]]}
+ },
+ "tensors": {
+  "delta_q": {"legs": ["q", "qbar"], "terms": [["1", ["0 1"]]]},
+  "prop_g": {"legs": ["g", "g"], "terms": [["T_F", ["0.o 1.i", "1.o 0.i"]], ["-T_F/N", ["0.o 0.i", "1.o 1.i"]]]},
+  "prop_gh": {"legs": ["gh", "ghbar"], "sum": [["1", "prop_g"]]},
+  "P_adj": {"legs": ["g", "g"], "terms": [["1", ["0.o 1.o", "0.i 1.i"]], ["-1/N", ["0.o 0.i", "1.o 1.i"]]]},
+  "delta_g": {"legs": ["g", "g"], "terms": [["1/T_F", ["0.o 1.i", "1.o 0.i"]]]},
+  "delta_gh": {"legs": ["gh", "ghbar"], "sum": [["1", "delta_g"]]},
+  "T": {"legs": ["q", "qbar", "g"], "terms": [["1", ["0.c 2.o", "1.c 2.i"]]]},
+  "f": {"legs": ["g", "g", "g"], "terms": [
+   ["-i/T_F", ["0.o 1.i", "1.o 2.i", "2.o 0.i"]],
+   ["i/T_F", ["1.o 0.i", "0.o 2.i", "2.o 1.i"]]]},
+  "d": {"legs": ["g", "g", "g"], "terms": [
+   ["1/T_F", ["0.o 1.i", "1.o 2.i", "2.o 0.i"]],
+   ["1/T_F", ["1.o 0.i", "0.o 2.i", "2.o 1.i"]]]},
+  "ff_s": {"legs": ["g", "g", "g", "g"], "terms": [
+   ["-1/T_F", ["0.o 1.i", "1.o 2.i", "2.o 3.i", "3.o 0.i"]],
+   ["1/T_F", ["0.o 1.i", "1.o 3.i", "3.o 2.i", "2.o 0.i"]],
+   ["1/T_F", ["1.o 0.i", "0.o 2.i", "2.o 3.i", "3.o 1.i"]],
+   ["-1/T_F", ["1.o 0.i", "0.o 3.i", "3.o 2.i", "2.o 1.i"]]]},
+  "ff_t": {"legs": ["g", "g", "g", "g"], "terms": [
+   ["-1/T_F", ["0.o 2.i", "2.o 1.i", "1.o 3.i", "3.o 0.i"]],
+   ["1/T_F", ["0.o 2.i", "2.o 3.i", "3.o 1.i", "1.o 0.i"]],
+   ["1/T_F", ["2.o 0.i", "0.o 1.i", "1.o 3.i", "3.o 2.i"]],
+   ["-1/T_F", ["2.o 0.i", "0.o 3.i", "3.o 1.i", "1.o 2.i"]]]},
+  "ff_u": {"legs": ["g", "g", "g", "g"], "terms": [
+   ["-1/T_F", ["0.o 3.i", "3.o 1.i", "1.o 2.i", "2.o 0.i"]],
+   ["1/T_F", ["0.o 3.i", "3.o 2.i", "2.o 1.i", "1.o 0.i"]],
+   ["1/T_F", ["3.o 0.i", "0.o 1.i", "1.o 2.i", "2.o 3.i"]],
+   ["-1/T_F", ["3.o 0.i", "0.o 2.i", "2.o 1.i", "1.o 3.i"]]]},
+  "qqg": {"legs": ["q", "qbar", "g"], "sum": [["1", "T"]]},
+  "ggg": {"legs": ["g", "g", "g"], "sum": [["1", "f"]]},
+  "gggg": {"legs": ["g", "g", "g", "g"], "sum": [["K_s", "ff_s"], ["K_t", "ff_t"], ["K_u", "ff_u"]]},
+  "ghost": {"legs": ["ghbar", "gh", "g"], "sum": [["1", "f"]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["qqg", "ggg", "gggg", "ghost"],
+ "propagators": ["delta_q", "prop_g", "prop_gh"],
+ "external": {"g": "P_adj", "gh": "P_adj", "ghbar": "P_adj"},
+ "bases": [
+  {"name": "quark two-point", "structures": ["delta_q"]},
+  {"name": "gluon two-point", "structures": ["delta_g"], "symmetrize": true},
+  {"name": "ghost two-point", "structures": ["delta_gh"]},
+  {"name": "quark-gluon vertex", "structures": ["T"]},
+  {"name": "three-gluon vertex", "structures": ["f", "d"]},
+  {"name": "vacuum", "structures": ["one"]}
+ ]
+}

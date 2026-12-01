@@ -3,7 +3,7 @@
 #
 # Independent multiprecision evaluation of the R-bar (Callan-Symanzik route) integrands of rebar, for the pointwise
 # check I1: the forest formula evaluated term by term in 100-digit arithmetic (mpmath), with no code in common with
-# integrator/src/build.cpp.
+# integrators/tropical/src/build.cpp.
 #
 # This program was designed and developed by the author(s),
 # with the assistance of the following AI tool(s):
@@ -25,7 +25,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """Independent R-bar (CS-route) integrand in multiprecision, for pointwise checks (needs mpmath).
 
-The method (it shares no code with integrator/src/build.cpp):
+The method (it shares no code with integrators/tropical/src/build.cpp):
   * renormalisation parts: proper line subsets S, (V(S),S) connected and bridgeless, legs = sum_v (4 - deg_S v)
     in {2, 4}; degree t0 (4 legs, no dot), t2 (2 legs, no dot; t0 if both legs on one vertex), t0 (2 legs, 1 dot)
   * forests: pairwise nested or vertex-disjoint
@@ -35,7 +35,7 @@ The method (it shares no code with integrator/src/build.cpp):
   * Kirchhoff polynomials by the matrix-tree theorem: U = prod_e x_e * det(reduced Laplacian with conductances 1/x_e)
     (self-loops contribute x_e); W(a|b) = U of the graph with a and b identified
   * projective integrand returned as f(x) * prod_e x_e * (sum x)^(-pw), the normalisation of rebar's eval_point()
-    (`rebar_cpu eval`), without the prefactor Gamma(L/2+1) pi^(-L/2).
+    (`rebar-integrate.tropical-cpu eval`), without the prefactor Gamma(L/2+1) pi^(-L/2).
 Lines are numbered as rebar numbers them: in the order of the Nickel index (vertex i, then each label j of its part).
 
 usage: rebar_mp.py eval KIND NICKEL < POINTS     one point per line (the l log-coordinates log x_e); prints the

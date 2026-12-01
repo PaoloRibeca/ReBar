@@ -26,9 +26,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """tests.py -- series/ self-tests (make check).
 
-usage: tests.py [--bin integrator/bin/rebar_cpu]   (the exact accumulator test needs the CPU binary; skipped without)
+usage: tests.py [--bin integrators/tropical/bin/rebar-integrate.tropical-cpu]   (the exact accumulator test needs the CPU binary; skipped without)
 """
 import fnmatch, glob, json, math, os, re, shutil, struct, subprocess, sys, tempfile
+from fractions import Fraction as Fr
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -182,8 +183,14 @@ def test_merge_rules():
     json.dump(R, open(tmp, "w"))
     r, t = merge(d, tmp)
     check(r == 1 and "program" in t, "an unknown program name is refused")
-    check(all(RL.PROGRAM_RE.match(p) for p in ("rebar_cpu", "rebar_gpu-e18", "rbar_cpu-e20", "rbar_gpu-v030")) and
+    check(all(RL.PROGRAM_RE.match(p) for p in ("rebar-integrate.tropical-cpu", "rebar-integrate.tropical-gpu-e18", "rbar_cpu-e20", "rbar_gpu-v030")) and
           not RL.PROGRAM_RE.match("rebar"), "the program check accepts the current and the recorded program names")
+    check(RL.program_of_version("rbar_gpu-e20", "0.4.2") and RL.program_of_version("rebar_gpu", "0.4.3") and
+          RL.program_of_version("rebar-integrate.tropical-gpu-e18", "0.5.0") and
+          not RL.program_of_version("rebar_gpu", "0.5.0") and
+          not RL.program_of_version("rebar-integrate.tropical-cpu", "0.4.3") and
+          RL.canonical_program("rbar_gpu-e18") == "rebar-integrate.tropical-gpu-e18",
+          "a program name is accepted only with the versions that record it, and has its present name")
     shutil.rmtree(td)
     rb = tool(d, "--rebuild")
     check(rb[0] == 0 and snapshot(d) == before, "--rebuild reproduces orders.json byte for byte from the stats")
@@ -202,7 +209,7 @@ def unhex(h):
 
 def test_exact(binary):
     if not binary or not os.access(binary, os.X_OK):
-        print("SKIP  exact pooling against the integrator's accumulators (no CPU binary; make -C integrator cpu VARIANTS=e16)")
+        print("SKIP  exact pooling against the integrator's accumulators (no CPU binary; make -C integrators/tropical cpu VARIANTS=e16)")
         return
     d = tempfile.mkdtemp(prefix="rebar-exact-")
     env = dict(os.environ, OMP_NUM_THREADS="2")
@@ -233,13 +240,136 @@ def test_exact(binary):
           "CPU runs, every class of b3: max rel. diff %.1e" % worst)
 
 
+def synthetic_run(path, kind, L, nickel, S, on_poly, pw, mean, rel, seed):
+    """a run JSON of one class with the fields the merge rules read: a CPU run of a known version and signature at
+    the production settings, generated classes (--gen: it defines the order's classes when there is no list)"""
+    n = 10 ** 9
+    sd = mean * rel * math.sqrt(n)
+    pref = RL.class_pref(pw, L)
+    wp = [S * c for c in on_poly]
+    cls = {"idx": 0, "nickel": nickel, "V": L + RL.LEGS[kind] // 2 - 1, "L": L, "S": S, "on_poly": on_poly, "SN": S,
+           "weight_poly": wp, "salt": RL.class_salt(kind, L, nickel), "is1vr": False, "selfloop": False, "merged_twins": [],
+           "pw": pw, "pref": pref, "build_s": 0.001, "n": n, "mean_w": mean, "sd_w": sd, "value": pref * mean,
+           "error": pref * sd / math.sqrt(n), "contrib": S * pref * mean, "contrib_err": S * pref * sd / math.sqrt(n),
+           "maxw_over_absmean": 3.0, "nbad": 0, "roundoff_rms_over_sd": 1e-16, "roundoff_max_over_sd": 1e-15,
+           "core_ns_per_sample": 1.0, "kurtosis": 3.0}
+    R = {"program": "rebar-integrate.tropical-cpu", "version": RL.KNOWN_VERSIONS[-1], "utc": "2026-11-07T00:00:00Z", "final": True,
+         "kind": kind, "L": L, "N": 1, "seed": str(seed), "streams": "salted-v1", "precision": "fp64", "threads": 1,
+         "omega_scale": 0.7, "omega_shift2": 2, "build_signature": RL.KNOWN_SIGNATURES[-1],
+         "args": {"backend": "cpu", "gen": "1", "kind": kind, "loops": str(L), "seed": str(seed)}, "dropped": [],
+         "order": {"sum": cls["contrib"], "err": cls["contrib_err"], "samples": n, "core_s": 1.0, "wall_s": 1.0, "nbad": 0},
+         "warnings": [], "backend": "cpu", "backend_info": {"kind": "cpu", "precision": "fp64", "devices": []},
+         "classes": [cls]}
+    with open(path, "w") as fh:
+        json.dump(R, fh)
+    return R
+
+
+def test_r2k():
+    import r2k
+    import polynomials as PO
+    # the literature series agree with each other and with the exact low orders (doc/EOS-CONVENTIONS.md)
+    lit1 = r2k.literature(1)
+    for key, tol in ((("s", 3), 1e-8), (("o", 3), 1e-8), (("s", 4), 1e-6)):
+        g, s = r2k.gzj(*key)[0], r2k.sokolov(key[0], key[1], 1)[0]
+        check(abs(g - s) <= tol * abs(g) and lit1[key][2].startswith("Guida"),
+              "%s%d at N = 1: Guida-Zinn-Justin %.10g, Sokolov et al. %.10g (within %g)" % (key[0], key[1], g, s, tol))
+    ex = RL.exact_low(1)
+    ok = all(abs(ex[(k, L)] - r2k.gzj(k, L)[0]) < 1e-12 * ex[(k, L)] for k in "sox" for L in (1, 2) if (k, L) in ex)
+    check(ok, "exact one- and two-loop sums G6, G8, G10 equal Guida-Zinn-Justin's at N = 1 (%s)"
+          % ", ".join("%s%d %.10g" % (k, L, ex[(k, L)]) for k in "sox" for L in (1, 2) if (k, L) in ex))
+    ok = all(abs(RL.exact_low(N)[("s", L)] - r2k.sokolov("s", L, N)[0]) < 1e-12 * ex[("s", L)] for N in (0, 2, 5) for L in ()) \
+        and abs(r2k.sokolov("s", 3, 1)[0] - 5.7159935) < 1e-6 and abs(r2k.sokolov("o", 3, 1)[0] - 335.720819) < 1e-5
+    check(ok, "Sokolov et al.'s three-loop sums converted: G6_3(1) = %.7f, G8_3(1) = %.6f" % (r2k.sokolov("s", 3, 1)[0], r2k.sokolov("o", 3, 1)[0]))
+    # one-vertex-reducible graphs: which vanish (rebar_ledger.vanishing_1vr)
+    cases = {"ee11|22|ee|": True, "ee12|ee2|ee|": False, "ee11|23|ee3|ee|": True, "ee12|ee2|34|ee4|ee|": False,
+             "ee11|23|ee4|ee4|ee|": True, "ee12|ee3|ee3|45|555||": True, "ee12|ee3|ee4|ee4|56|666||": True,
+             "ee12|ee3|ee4|444||": False,
+             "ee12|ee2|33|45|ee5|ee|": True}      # o3: a legless bubble between two triangles (not an end block)
+    got = {nk: RL.vanishing_1vr(nk) for nk in cases}
+    check(got == cases, "vanishing_1vr: %s" % ", ".join("%s %s" % (nk, v) for nk, v in got.items()))
+    # the non-vanishing class counts of the lists, as rebar-integrate.tropical-cpu survey --kind K --loops L --list ... reports them
+    # (graphs minus those that vanish by the integrator's rule, confirmed there by the algebraic pruning)
+    survey = {("s", 2): 2, ("s", 3): 11, ("s", 4): 64, ("s", 5): 410, ("o", 3): 25, ("o", 4): 188, ("o", 5): 1650,
+              ("x", 2): 5, ("x", 3): 48, ("x", 4): 494, ("x", 5): 5505}
+    got = {k: RL.expected_classes(*k) for k in survey}
+    check(got == survey, "expected_classes as rebar-integrate.tropical-cpu survey: %s"
+          % ", ".join("%s%d %s" % (k, L, got[(k, L)]) for k, L in sorted(got, key=lambda x: ("sox".index(x[0]), x[1]))))
+    # the RG side of r2k (polynomials.json at any N) reproduces coefficients.json's beta at N = 0..4
+    pj = r2k.load_polynomials()
+    with open(os.path.join(RL.HERE, "generated", "coefficients.json")) as fh:
+        cj = json.load(fh)
+    worst = 0.0
+    for N in (0, 1, 2, 3, 4):
+        rg = r2k.rg_inputs(N, pj)
+        b = r2k.beta_series({k: v for k, (v, e) in rg.items()}, N)
+        ref = [cj["coefficients"]["beta"][str(n)]["N"][str(N)][0] for n in range(1, 12)]
+        worst = max(worst, max(abs(x - y) / abs(y) for x, y in zip(b[1:], ref)))
+    check(worst < 1e-9, "beta to ubar^11 from polynomials.json at N = 0..4 as in coefficients.json (largest relative difference %.1e)" % worst)
+    # a synthetic g_6 series: Sokolov et al. to four loops as polynomials in N, a made-up five-loop polynomial through
+    # Guida-Zinn-Justin's N = 1 value, errors of 1e-6 relative; the whole chain to r_6* at N = 1 and 3
+    led = {}
+    for L in range(1, 6):
+        if L <= 2:
+            c = r2k._exact_poly(("s", L))
+        elif L <= 4:
+            cs = r2k.SOKOLOV[("s", L)]
+            f = r2k.SOKOLOV_PREF["s"] * (math.pi / 3) ** (L - 1)
+            c = [Fr(f * float(x)) for x in reversed(cs)]
+        else:
+            g5 = r2k.gzj("s", 5)[0]
+            c = [Fr(g5 * 26 / 27), Fr(g5 / 27)]
+        v1 = sum(float(x) for x in c)
+        cov = [[0.0] * len(c) for _ in c]
+        cov[0][0] = (1e-6 * v1) ** 2
+        led[("s", L)] = {"order": "s%d" % L, "poly": PO.PolyQ(c), "deg": len(c) - 1, "cov": cov, "classes": 1,
+                         "atN": {1: (v1, 1e-6 * v1)}, "versions": ["0.4.3"]}
+    res = r2k.compute(led=led, Ns=(1, 3), pj=pj, ndraw=20, seed=7)
+    s1 = res["series"]["1"]["r6"]
+    coef = [v for v, e in s1["u"]]
+    want = [0.0, 3.75, -3.75, 5.7159935, -10.773529, 23.792636]
+    check(s1["Lmax"] == 5 and all(abs(a - b) < 1e-5 * abs(b) for a, b in zip(coef[1:], want[1:])) and res["sources"]["s1"] == "exact"
+          and res["sources"]["s3"] == "ledger",
+          "synthetic r_6(u) = %s (exact low orders preferred, the ledger from three loops)" % " ".join("%+.6g u^%d" % (v, k) for k, v in enumerate(coef) if k))
+    fp = res["fixed_point"]["1"]
+    r6 = fp["r6"]
+    check(r6["method"] == "resummed" and abs(r6["value"] - 2.053) < 0.25 and 0 < r6["total"] < 0.5 and "stat" in r6
+          and abs(fp["ustar"]["value"] - 1.4093) < 1e-3,
+          "synthetic five-loop r_6 resummed at N = 1: %s (b = %g, alpha = %g; GZJ 2.053(8)); ubar* %s"
+          % (RL.fmt_ve(r6["value"], r6["total"]), r6["b"], r6["alpha"], RL.fmt_ve(fp["ustar"]["value"], fp["ustar"]["total"])))
+    r63 = res["fixed_point"]["3"]["r6"]
+    check(r63["method"] == "resummed" and math.isfinite(r63["value"]) and r63["total"] > 0,
+          "synthetic r_6 at N = 3: %s (literature 1.86(4), 1.867(9); the five-loop polynomial is made up)" % RL.fmt_ve(r63["value"], r63["total"]))
+    # the ledger side: a synthetic one-loop s1 run merged into a scratch ledger, read back as a polynomial in N
+    td = tempfile.mkdtemp(prefix="rebar-r2k-")
+    run = os.path.join(td, "s1.json")
+    synthetic_run(run, "s", 1, "ee12|ee2|ee|", 15.0, [26 / 27.0, 1 / 27.0], 1.5, 0.5, 1e-7, 424242)
+    d = tempfile.mkdtemp(prefix="rebar-ledger-r2k-")
+    r, t = merge(d, run, "--id", "synthetic-s1")
+    e = RL.load_orders(d)["orders"].get("s1", {})
+    sums = r2k.eos_sums(d, Ns=(1, 2))
+    p = sums.get(("s", 1), {}).get("poly")
+    ok = r == 0 and e.get("status") == "closed" and abs(e.get("sum", 0) - 3.75) < 1e-6 and abs(e.get("pull", 9)) < 2 \
+        and e.get("ref_source") == "exact" and p is not None and abs(float(p.c[0]) - 130 / 36.0) < 1e-6 and abs(float(p.c[1]) - 5 / 36.0) < 1e-6
+    check(ok, "a synthetic s1 run merges (status %s, sum %s, ref %s, pull %s) and reads back as %s"
+          % (e.get("status"), RL.fmt_ve(e["sum"], e["err"]) if e.get("sum") else None, e.get("ref_source"),
+             "%.2f" % e["pull"] if e.get("pull") is not None else None, [float(x) for x in p.c] if p else None))
+    if not ok:
+        print(t[-2000:])
+    cleanup(d)
+    shutil.rmtree(td)
+
+
 def main(argv):
-    binary = argv[2] if len(argv) > 2 and argv[1] == "--bin" else os.path.join(RL.ROOT, "integrator", "bin", "rebar_cpu")
-    test_roundtrip()
-    test_reproduction()
-    test_pooling()
-    test_merge_rules()
-    test_exact(binary)
+    binary = argv[2] if len(argv) > 2 and argv[1] == "--bin" else os.path.join(RL.ROOT, "integrators", "tropical", "bin", "rebar-integrate.tropical-cpu")
+    only = argv[2] if len(argv) > 2 and argv[1] == "--only" else None
+    tests = [("roundtrip", test_roundtrip), ("reproduction", test_reproduction), ("pooling", test_pooling),
+             ("merge", test_merge_rules), ("exact", lambda: test_exact(binary))]
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r2k.py")):
+        tests.append(("r2k", test_r2k))  # the equation-of-state work, not part of every copy of the tree
+    for name, fn in tests:
+        if not only or name == only:
+            fn()
     print("tests: %s" % ("PASSED" if not FAILS else "%d FAILED" % len(FAILS)))
     return 1 if FAILS else 0
 

@@ -3,9 +3,9 @@
 #
 # From the ledger to the RG functions: the per-order sums B_L(N), H_L(N), C_L(N) as polynomials in N (exact O(N)
 # weights times pooled class means) and at fixed N with their errors; then, through the Callan-Symanzik relations of
-# integrator/README.md, the coefficients of beta, eta, eta_phi2 and nu in ubar = (N+8) u / 6 (Phi4tools'
+# integrators/tropical/README.md, the coefficients of beta, eta, eta_phi2 and nu in ubar = (N+8) u / 6 (Phi4tools'
 # normalisation) at N = 0..4 with linearly propagated errors, and their numerator polynomials in N. Orders the
-# ledger lacks are taken from the exact low orders and integrator/tools/refs.py (Phi4tools).
+# ledger lacks are taken from the exact low orders and integrators/tropical/tools/refs.py (Phi4tools).
 #
 # This program was designed and developed by the author(s),
 # with the assistance of the following AI tool(s):
@@ -29,7 +29,7 @@
 
 usage: coefficients.py [--ledger DIR] [--source best|ledger|refs] [--N 0,1,2,3,4] [--json OUT] [--quiet]
 
-Conventions (integrator/README.md, "What it computes"): u = g/8pi, ubar = (N+8) u/6,
+Conventions (integrators/tropical/README.md, "What it computes"): u = g/8pi, ubar = (N+8) u/6,
     btilde = sum_L (-1)^(L+1) B_L u^(L+1),  h = sum_L (-1)^L H_L u^L,  c = sum_L (-1)^(L+1) C_L u^L,
     eta = 2h/(1+h),  beta_u = -u + 2 eta u + (2 - eta) btilde,  eta_phi2 = -(2 - eta) c,  1/nu = (2 - eta)(1 - c),
 and in ubar: beta(ubar) = sum_n beta_n ubar^n with beta_n = k^(1-n) [u^n] beta_u, eta_n = k^-n [u^n] eta, and so on
@@ -59,12 +59,12 @@ K = 12                       # series in u through u^11 (beta to ubar^11 needs B
 FUNCS = ("beta", "eta", "eta_phi2", "nu")
 
 
-def ledger_sums(ledger):
-    """{(kind, L): (pooled classes, versions)} of the orders with data"""
+def ledger_sums(ledger, kinds=RL.RG_KINDS):
+    """{(kind, L): (pooled classes, versions)} of the orders of these kinds with data"""
     orders = RL.load_orders(ledger)
     out = {}
     for o, e in orders["orders"].items():
-        if not e.get("contributions"):
+        if not e.get("contributions") or e["kind"] not in kinds:
             continue
         cl = RL.load_classes(ledger, o, fields=("weight_poly", "value", "error"))
         out[(e["kind"], e["L"])] = (cl, e.get("versions", []))
@@ -81,10 +81,12 @@ def at_N(classes, N):
 
 
 def choose(led, policy):
-    """{(kind, L): 'exact' | 'refs' | 'ledger'}"""
+    """{(kind, L): 'exact' | 'refs' | 'ledger'} for the orders of the RG kinds b, h, c"""
     ref1 = RL.references(1)
     src = {}
     for key in set(ref1) | set(led):
+        if key[0] not in RL.RG_KINDS:
+            continue
         cands = []
         if key in ref1:
             cands.append((ref1[key][1], 0, "exact" if ref1[key][2] == "exact" else "refs"))

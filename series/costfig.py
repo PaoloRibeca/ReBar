@@ -249,7 +249,7 @@ def main(argv):
             pc = sec / ncl
             L.append("\\expandafter\\def\\csname buildpc@%s\\endcsname{%s}" % (order, "%d" % round(pc) if pc >= 10 else "%.2g" % pc))
     # Table tab:cost (body rows), Table tab:effort (this work's rows) and the numbers the text quotes, all measured
-    meas = {o: order_measured(ledger, o, orders[o]) for o in orders}
+    meas = {o: order_measured(ledger, o, orders[o]) for o in orders if o[0] in RL.RG_KINDS}   # not the eos kinds s, o, x
     meas = {o: m for o, m in meas.items() if m}
     rows = []
     for kind, K in KINDS:
@@ -317,7 +317,7 @@ def main(argv):
             kap = order_kappas(ledger, o)
             if kap:
                 dev.append(abs((sum(k for _, k in kap) ** 2 / 1e-10 / 3600) / m[3] - 1))
-    L.append("\\newcommand*{\\costkappadev}{%d}" % round(100 * max(dev)))
+    L.append("\\newcommand*{\\costkappadev}{%d}" % math.ceil(100 * max(dev) - 1e-9))   # a bound ("within"): up
     # the numbers the captions of Fig. 1 and Fig. 2 quote: the growth per loop of the build (from seven loops on), and of
     # the graphs, of the sum of the Neyman weights and the shift of their median (from six loops on)
     cg = sorted(cpu["%s%d" % (k, l + 1)] / cpu["%s%d" % (k, l)] for k, _ in KINDS for l in range(7, 12)
@@ -343,8 +343,9 @@ def main(argv):
         gpu = sum(meas[o][1] for o in tenth) / 3600.0; cpu = sum(order_cpu_hours(ledger, o) or 0 for o in tenth)
         r2 = lambda x: "{:,}".format(int(float("%.2g" % x))).replace(",", "\\,")
         L.append("\\newcommand*{\\costtenthgpu}{%s}\\newcommand*{\\costtenthcpu}{%s}" % (r2(gpu), r2(cpu)))
-        # the same in node-hours: 32 cores per CPU node (the class builds), eight H200 per GPU node
-        L.append("\\newcommand*{\\costtenthnodecpu}{%s}\\newcommand*{\\costtenthnodegpu}{%s}" % (r2(cpu / 32.0), r2(gpu / 8.0)))
+        # the class builds of B_10 alone, against which the text sets the weights of the other symmetry groups
+        if order_cpu_hours(ledger, "b10"):
+            L.append("\\newcommand*{\\costbtencpu}{%s}" % r2(order_cpu_hours(ledger, "b10")))
     print("measured T(1e-5) [GPU h]: " + "  ".join("%s %s" % (o, sig2(meas[o][3])) for o in sorted(meas, key=lambda o: (o[0], int(o[1:])))))
     print("growth per loop from L = 7:", {k: round(v, 2) for k, v in growth.items()}, " kappa vs measured, max deviation %.0f%%" % (100 * max(dev)))
     L.append("\\newcommand*{\\costN}[1]{\\csname costN@#1\\endcsname}")

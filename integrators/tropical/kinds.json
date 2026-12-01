@@ -1,0 +1,36 @@
+{
+ "format": "rebar-integrator 1",
+ "name": "rebar",
+ "theory": "phi4-zm",
+ "transformation": "phi4-renormalization",
+ "statement": "What this integrator evaluates: the graphs of the theory with scalar lines in three dimensions, external legs at zero momentum, mass insertions (dots) on the lines and possibly the derivative with respect to the squared external momentum, decorated with the forests of a rule of the transformation; by sector decomposition and tropical sampling. A kind (--kind) fixes the legs, the dots, the derivative and the rule.",
+ "accepts": {
+  "lines": ["scalar propagator, d = 3, unit mass"],
+  "decorations": ["forests of Taylor-subtracted parts at zero momentum"],
+  "rules": ["bare", "zero-momentum", "intermediate"]
+ },
+ "dots": {
+  "0": "no dot: one configuration",
+  "1": "one dot on each line in turn: as many configurations as lines, each with multiplicity 1",
+  "2": "two dots on the unordered pairs of lines, a line with itself included: multiplicity 1 for a line twice, 2 for two lines"
+ },
+ "power": "lines + dots + derivative - 3/2 loops",
+ "prefactor": "Gamma(power) pi^(-loops/2)",
+ "kinds": {
+  "b": {"legs": 4, "dots": 1, "derivative": false, "rule": "zero-momentum", "min_loops": 1, "description": "btilde: the four-point function with one dot (the beta function by the Callan-Symanzik route)"},
+  "h": {"legs": 2, "dots": 1, "derivative": true, "rule": "zero-momentum", "min_loops": 2, "description": "h: the derivative of the two-point function with one dot (eta)"},
+  "c": {"legs": 2, "dots": 2, "derivative": false, "rule": "zero-momentum", "min_loops": 1, "description": "c: the two-point function with two dots (eta_phi2)"},
+  "bare4": {"legs": 4, "dots": 0, "derivative": false, "rule": "bare", "min_loops": 1, "max_loops": 2, "description": "the bare four-point function (refused from the order at which a graph has a divergent subgraph)"},
+  "int4": {"legs": 4, "dots": 0, "derivative": false, "rule": "intermediate", "min_loops": 1, "description": "the four-point function of the intermediate scheme (route B)"},
+  "bare2d": {"legs": 2, "dots": 0, "derivative": true, "rule": "bare", "min_loops": 2, "max_loops": 3, "description": "the derivative of the bare two-point function (refused from the order at which a graph has a divergent subgraph)"},
+  "int2d": {"legs": 2, "dots": 0, "derivative": true, "rule": "intermediate", "min_loops": 2, "description": "the derivative of the two-point function of the intermediate scheme (route B)"},
+  "int2": {"legs": 2, "dots": 0, "derivative": false, "rule": "intermediate", "min_loops": 3, "description": "the two-point function of the intermediate scheme at zero momentum, the whole graph not subtracted (route B; the subtracted two-loop sunset vanishes)"},
+  "s": {"legs": 6, "dots": 0, "derivative": false, "rule": "zero-momentum", "min_loops": 1, "description": "the six-point function (superficially convergent: no overall subtraction)"},
+  "o": {"legs": 8, "dots": 0, "derivative": false, "rule": "zero-momentum", "min_loops": 1, "description": "the eight-point function"},
+  "x": {"legs": 10, "dots": 0, "derivative": false, "rule": "zero-momentum", "min_loops": 1, "description": "the ten-point function"},
+  "int6": {"legs": 6, "dots": 0, "derivative": false, "rule": "intermediate", "min_loops": 1, "description": "the six-point function of the intermediate scheme"},
+  "int8": {"legs": 8, "dots": 0, "derivative": false, "rule": "intermediate", "min_loops": 1, "description": "the eight-point function of the intermediate scheme"},
+  "int10": {"legs": 10, "dots": 0, "derivative": false, "rule": "intermediate", "min_loops": 1, "description": "the ten-point function of the intermediate scheme"}
+ },
+ "implemented": ["integrators/tropical/src/build.h (Kind)", "integrators/tropical/src/build.cpp (kind_legs, kind_rbar, kind_intermediate, build_class)", "checks/I5_schemes.py"]
+}

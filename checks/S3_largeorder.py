@@ -25,7 +25,7 @@
 
 Claim (paper, Sec. II E "Large order", Sec. III C "Large-order and large-N tests" and Table tab:largeorder): every coefficient F_k of ubar^k in beta, eta and
 eta_phi2 is divided by its leading large-order estimate c_F (-a)^k Gamma(k + b_F + 1), with the instanton action
-A = 113.3835 of d = 3, a = 48 pi/(9 A) = 0.147774232 at N = 1 (a = 48 pi/((N+8) A) in general), b = 3 + N/2 for beta and
+A = 113.383507815... (truncated) of d = 3, a = 48 pi/(9 A) = 0.147774232 at N = 1 (a = 48 pi/((N+8) A) in general), b = 3 + N/2 for beta and
 eta_phi2 and 2 + N/2 for eta, and the amplitudes c_F (Zinn-Justin's book, 3rd ed., Eq. (28.73)); at N = 1 the text quotes
 the ratios quoted for beta at k = 7 onwards, 0.81-0.86 for eta_phi2 from k = 6 on, and 0.54-0.65 for eta over the
 same orders.
@@ -34,7 +34,8 @@ Inputs: series/largeorder.py (the estimate, after R. Guida's ribeta.asymptotics.
 of series/coefficients.py (from the ledger and refs.py), papers/ten-loop/generated/largeorder.tex, papers/ten-loop/sections/results.tex.
 What runs:
   (a) the constants: 48 pi/(9 A) with largeorder.py's A against the quoted a = 0.147774232 (and series/checks.py's
-      a = 0.14777422, to 1e-7);
+      a = 0.14777422, to 1e-7); largeorder.py's constants those of their single source, series/data/instanton-d3.json,
+      and the A that series/resum.py types (113.383507815) that of the source to its 12 digits;
   (b) the k dependence of largeorder.asymptotic(k, F, N) against c_F (-a_N)^k Gamma(k + b_F + 1) with the quoted
       a_N and b_F (c_F fitted at k = 3), for k = 3..12 and N = 0..4: the ratio must be constant;
   (c) the ratios F_k / estimate at N = 1, k = 3..9, recomputed from the coefficients, against every cell of the
@@ -58,8 +59,17 @@ def main():
     ok = True
     # (a)
     a1 = 48 * math.pi / (9 * LO.AA)
-    oka = abs(a1 - 0.147774232) < 1e-9 and abs(LO.AA - 113.3835) < 5e-5 and abs(a1 - CK.A1) < 1e-7
-    print("(a) A = %.9f (quoted 113.3835); a = 48 pi/(9 A) = %.8f (quoted 0.147774)  %s" % (LO.AA, a1, "OK" if oka else "MISMATCH"))
+    oka = abs(a1 - 0.147774232) < 1e-9 and 0 <= LO.AA - 113.383507815 < 1e-9 and abs(a1 - CK.A1) < 1e-7
+    print("(a) A = %.9f (quoted 113.383507815..., truncated); a = 48 pi/(9 A) = %.8f (quoted 0.147774)  %s" % (LO.AA, a1, "OK" if oka else "MISMATCH"))
+    # the constants of largeorder.py are those of their single source, series/data/instanton-d3.json (check L5 compares
+    # that file with instanton/), and the A that resum.py types agrees with it to the digits it types
+    RS = C.series_module("resum")
+    K = __import__("json").load(open(os.path.join(C.ROOT, "series", "data", "instanton-d3.json")))["constants"]
+    src = all(getattr(LO, k) == float(K[k]["value"]) for k in ("DBAR1", "DBAR13", "I1", "AA", "I6", "H3"))
+    rsa = abs(RS.AA - float(K["AA"]["value"])) <= 5e-10
+    print("(a) largeorder.py's constants = series/data/instanton-d3.json: %s; resum.py's A = %.9f agrees with %s to its "
+          "digits: %s" % ("yes" if src else "NO", RS.AA, K["AA"]["value"][:14], "yes" if rsa else "NO"))
+    oka = oka and src and rsa
     if CK.A1 != round(a1, 8):
         print("    NOTE: series/checks.py (ratio test of values.tex) uses a = %.8f, %.1e below 48 pi/(9 A) = %.8f (rounding; it "
               "moves its ratios by %.0e relative)" % (CK.A1, a1 - CK.A1, a1, (a1 - CK.A1) / a1))
@@ -93,7 +103,7 @@ def main():
             continue
         k = int(m.group(1))
         for f, c in zip(("beta", "eta", "eta_phi2"), m.group(2).split(" & ")):
-            v = re.sub(r"\\provisional\{(.*)\}", r"\1", c.strip())
+            v = re.sub(r"\\provisional\{(.*)\}", r"\1", c.strip()).strip("$")     # a negative ratio is in math mode
             if v == "---":
                 continue
             cells += 1

@@ -1,0 +1,6 @@
+The summaries of the run that made again, on the CPU cluster of the other stored orders, the weights of the
+four-point graphs first made on the workstation: the cubic model at seven to ten loops, O(n) x O(2) (onm) and
+O(n) x O(3) (onm3) at seven and eight loops, every class with its exact checks.  Column 6 is the CPU time
+of the order in seconds (getrusage of the processes).  groups/paper.py takes from them, from
+../orders/onm/summary.txt and ../orders/onm3/summary.txt (nine and ten loops) and from
+../gsums/UnxUm/summary.txt the table of the cost of the weights of the ten-loop paper.

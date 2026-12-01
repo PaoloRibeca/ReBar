@@ -24,9 +24,10 @@ an arbitrary list of valences.
 | `tools/sumrules.py` | Nickel-index parser, automorphism counting, $O(N)$ tensor factors (used by the checkers) |
 | `tools/sumrule_check.py` | 2-point lists: $\sum_G S_G$ equals the exact zero-dimensional 1PI coefficient; $\Gamma^{(2,1)}$ $O(N)$ sum rule, compared with thesis p. 107 at 5 and 6 loops |
 | `tools/gamma4_n1.py` | 4-point lists: $\sum_G S_G$ equals the 2003 zero-dimensional `gamma4ZeroI` at $N = 1$ (the thesis's 2003 values, transcribed in the script) |
-| `tools/zerodim_coeff.py` | the exact zero-dimensional coefficients of $1/\langle x^2\rangle$ and $-W_4/\langle x^2\rangle^4$ at every loop order, the sum rules of the complete (self-loops included) 2- and 4-point lists (the table `topologies -w` carries) |
+| `tools/zerodim_coeff.py` | the exact zero-dimensional coefficients of the 1PI $E$-point functions $\Gamma_E$, $E = 2, 4, 6, 8, 10$ ($1/\langle x^2\rangle$, $-W_4/\langle x^2\rangle^4$, and for $E \ge 6$ the Legendre transform of $\ln Z(J)$, done parametrically in $s = J^2$), at every loop order: the sum rules of the complete (self-loops included) lists with $E$ legs (the table `topologies -w` carries; `-c` prints it) |
 | `tools/bruteforce.py` | an independent check of the generator on a small list of valences: every graph by brute force, grouped by isomorphism class, with the counts and the sums of $S_G$ per number of legs (all, connected, 1PI) against the zero-dimensional theory with one coupling per valence; `-b bin/topologies` compares the generator's output |
 | `tools/zerodim_tf.py` | self-loop-free 2-point lists: $\sum_G S_G$ equals the zero-dimensional tadpole-free coefficient |
+| `tools/phi4rules.py` | the $\phi^4$ rules file (`../theories/phi4-zm.json`) against the lists: $E!/\lvert\mathrm{Aut}\,G\rvert$ by direct Wick contraction with the vertex of the file and through the automorphisms of the neutral identifier (`check`, check G6); and the generated parts of the companion note on the Feynman rules of the ten-loop paper (`note`, `make note`: `../theories/notes/phi4-zm/`) |
 | `tools/check_list.py` | counts, distinct canonical forms, 1PI, loops, self-loops and legs of a list |
 | `tools/gau_order.py` | puts a 2-point list in any order back into the order of the stored lists (that of GAU's `gamma2` and of `-G`), byte for byte |
 | `lists/` | the reference lists (GAU string format, one graph per line), see below |
@@ -73,7 +74,7 @@ which GAU enumerated one leg pattern at a time, is one class here.
 is the φ⁴ mode, order by order: for every $V \le$ `VMAX` with $L = V + 1 - E/2$ loops it writes `DIR/<L>-loop-2`
 (1PI, self-loops included, the `-cit` lists) and `DIR/<L>-loop-2-ci`, or `DIR/<L>-loop-4` (no self-loops, the `-ci`
 lists) and `DIR/<L>-loop-4-cit`, and prints the size of every class with its time. `-N` also writes the integrator's
-lists, `DIR/gamma<E>_L<L>.txt` and `_with_selfloops.txt` (`../integrator/data/lists`), with its own Nickel
+lists, `DIR/gamma<E>_L<L>.txt` and `_with_selfloops.txt` (`../integrators/tropical/data/lists`), with its own Nickel
 canonicaliser (the convention of `tools/gaugraph.py`, exact branch and bound) and $|\mathrm{Aut}\,G|$ counted during
 the canonical search: all 23 stored integrator lists are reproduced, byte for byte where their format is ours and in
 their Nickel column where they are Phi4tools' own files. `-w` prints the zero-dimensional sum rule of every order,
@@ -95,7 +96,11 @@ convention ($4 - s - 2t$ legs); with `-x` with no legs, the line-end reading of 
 and `tools/bruteforce.py`.
 
 The lists `1-10-loop-2`, `9-10-loop-2-ci` and `1-10-loop-4` are reproduced exactly, and the sum rules of the complete
-lists hold through 11 loops ($\Gamma^{(2)}$) and 9 loops ($\Gamma^{(4)}$ with self-loops, 1 101 532 graphs). On a
+lists hold through 11 loops ($\Gamma^{(2)}$) and 9 loops ($\Gamma^{(4)}$ with self-loops, 1 101 532 graphs). The table
+also carries the 6-, 8- and 10-point coefficients, so that `-l L -i -t -w 4,...,4` (with $V = L + E/2 - 1$ fours) checks
+the complete $\Gamma^{(6)}$, $\Gamma^{(8)}$, $\Gamma^{(10)}$ classes: they hold at every order generated (7, 6 and 5 loops with
+self-loops: 118 464, 57 003 and 15 612 graphs), and the self-loop-free lists of `../integrators/tropical/data/lists` (8, 7 and 5 loops)
+hold the tadpole-free $O(N)$ sum rules of `zerodim_on.py` there (check G2). On a
 general list of valences the program agrees with a brute-force enumeration and with the zero-dimensional theory with
 one coupling per valence (`tools/bruteforce.py`) on every list tried, among them `3,3,4,4`, `6,4,4`, `3,4,5` and
 `5,5,5,5`. The cost is about 0.2 ms per connected graph on one core of a 2018 laptop (1.8 GHz CPU):
@@ -123,7 +128,7 @@ headers, which `-G` uses for the labelling of the stored lists; the self-loop co
 Without self-loops the $\Gamma^{(2)}$ counts are 1, 2, 6, 19, 75, 317, 1622 at 2–8 loops (thesis Table 3.1).
 Every list passes its zero-dimensional check: `sumrule_check.py` for `1-10-loop-2` (and the $\Gamma^{(2,1)}$ $O(N)$
 polynomials of thesis p. 107), `gamma4_n1.py` for `1-8-loop-4`, `zerodim_tf.py` for `9-loop-2-ci`. The integrator
-reads Nickel-index lists (`../integrator/data/lists/`), converted from these with `tools/gaugraph.py nickel`.
+reads Nickel-index lists (`../integrators/tropical/data/lists/`), converted from these with `tools/gaugraph.py nickel`.
 
 `9-loop-2` and `10-loop-2` (October 2026; SHA-256 `acf83c5a3c6d7f230bb3a97cfde5814929de55c039eac96762a929b9f09b4d65`
 and `af4619a2e107d3fbf24af29b457078bb94aa0746cc7ff4faec6b928fabda49b1`) are in the labelling and the order of the

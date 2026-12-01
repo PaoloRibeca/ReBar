@@ -30,11 +30,11 @@ usage() {
   cat <<'EOF'
 usage: rebar-refine.sh --bin BIN --seconds T [--order ORDER] [--label LABEL] [--pilot N] [--round-s S]
                        [--threads N] [--ledger DIR] [--dry-run] [-- EXTRA INTEGRATOR OPTIONS]
-  BIN       integrator/bin/rebar_gpu or rebar_cpu, version >= 0.4.0 (make -C integrator gpu | cpu)
+  BIN       integrators/tropical/bin/rebar-integrate.tropical-gpu or rebar-integrate.tropical-cpu, version >= 0.4.0 (make -C integrators/tropical gpu | cpu)
   T         time budget of the run in seconds (the run checkpoints every --round-s, default 900)
   ORDER     b8, h9, ...; default: the open order with the largest relative error (rebar_ledger.py pick)
   LABEL     part of the contribution id, default 'refine'
-The run: BIN run --kind K --loops L --list integrator/data/lists/<list> [--drop-1vr for b, h] --pilot 16384
+The run: BIN run --kind K --loops L --list integrators/tropical/data/lists/<list> [--drop-1vr for b, h] --pilot 16384
 --alloc time --seconds T --seed S --round-s 900 --out ledger/<order>/runs/<id>.json, then rebar-merge.py (which
 archives the run; runs/ is ignored by git).  The integrator runs in the repository's top directory, with the paths
 above relative to it (paths among the EXTRA options are taken relative to it too).
@@ -63,13 +63,13 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$bin" ] && [ -n "$secs" ] || { usage >&2; exit 2; }
-[ -x "$bin" ] || die "no integrator binary '$bin' (build it: make -C integrator gpu, or make -C integrator cpu)"
+[ -x "$bin" ] || die "no integrator binary '$bin' (build it: make -C integrators/tropical gpu, or make -C integrators/tropical cpu)"
 bin=$(cd "$(dirname "$bin")" && pwd)/$(basename "$bin")
 # the integrator runs in the top directory of the repository with paths relative to it, so that its run record (args,
 # checkpoint sessions) holds no absolute path
 rel() { realpath -m --relative-to="$root" "$1" 2> /dev/null || echo "$1"; }
 lib=("$py" -I "$here/rebar_ledger.py" --ledger "$ledger")
-devtag() {  # h200x5 from the probe of rebar_gpu, cpu<threads> for rebar_cpu
+devtag() {  # h200x5 from the probe of rebar-integrate.tropical-gpu, cpu<threads> for rebar-integrate.tropical-cpu
   "$bin" devices 2>/dev/null | "$py" -I -c '
 import json, re, sys
 try:
@@ -110,7 +110,7 @@ elif [ -f "$out" ]; then
   cmd=("$bin" run --resume "$(rel "$out")" --seconds "$secs" "${topt[@]}" "${extra[@]}")
 else
   cmd=("$bin" run --kind "$kind" --loops "$L" --list "$(rel "$list")")
-  [ "$kind" != c ] && cmd+=(--drop-1vr)
+  case "$kind" in b|h) cmd+=(--drop-1vr) ;; esac   # c, s, o, x: the integrator builds and prunes them (rebar_ledger.vanishing_1vr)
   cmd+=(--pilot "$pilot" --alloc time --seconds "$secs" --seed "$seed" --round-s "$rounds" --out "$(rel "$out")" "${topt[@]}" "${extra[@]}")
 fi
 echo "rebar-refine: $order ($state), seed $seed, id $id"

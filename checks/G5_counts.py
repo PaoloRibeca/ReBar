@@ -30,7 +30,7 @@ Claim (paper, App. B, Table tab:graphcounts; Sec. II B): per loop order, the num
 for C after the pruning), H = |G2| - |1VR or generalized tadpole|; and the ledger holds exactly that many classes for
 every order with data.
 
-Inputs: integrator/data/lists/gamma4_L*.txt, gamma2_L*.txt (Nickel lists; gamma4_L10.txt.xz is xz-compressed),
+Inputs: integrators/tropical/data/lists/gamma4_L*.txt, gamma2_L*.txt (Nickel lists; gamma4_L10.txt.xz is xz-compressed),
 papers/ten-loop/sections/appendices.tex (the table rows), ledger/orders.json (classes per order).
 What runs: every list is read; a graph is 1VR when its internal graph has a cut vertex (articulation point), decided
 here from the Nickel index itself, since the six- and seven-loop lists (Phi4tools' files) carry no 1VR flag; on the
@@ -132,7 +132,7 @@ def table_rows(tex):
 
 
 def main():
-    lists = os.path.join(ROOT, "integrator", "data", "lists")
+    lists = os.path.join(ROOT, "integrators", "tropical", "data", "lists")
     tab = table_rows(os.path.join(ROOT, "papers", "ten-loop", "sections", "appendices.tex"))
     ledger = json.load(open(os.path.join(os.environ.get("REBAR_LEDGER") or os.path.join(ROOT, "ledger"), "orders.json")))["orders"]
     bad = []; checked = 0

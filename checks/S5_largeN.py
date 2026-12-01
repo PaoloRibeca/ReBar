@@ -38,7 +38,7 @@ gap mass re-expressed through the renormalized one, as one-dimensional integrals
 relations, the two leading coefficients of the polynomials p_X,k fix exactly the two leading coefficients of the sums
 (the polynomials truncated to them give the sums' N^L and N^(L-1) coefficients through the inverse relations).
 
-Inputs: integrator/tools/refs.py (Phi4tools' published polynomials, in exact arithmetic), the ledger (every class:
+Inputs: integrators/tropical/tools/refs.py (Phi4tools' published polynomials, in exact arithmetic), the ledger (every class:
 weight polynomial, pooled value and error), series/coefficients.py and series/polynomials.py,
 papers/ten-loop/generated/newpoly.tex.
 What runs:

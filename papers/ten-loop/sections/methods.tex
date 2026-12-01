@@ -6,7 +6,10 @@ This section explains how the series coefficients are reduced to integrals (Sec.
 the graphs and their integrands are built (Sec.~\ref{sec:methods-graphs}), how the integrals are evaluated
 (Sec.~\ref{sec:methods-numerics}), how the series are resummed (Sec.~\ref{sec:methods-resummation}), and how
 the results are checked (Sec.~\ref{sec:methods-validation}). A claim that a script of the repository verifies is marked with the identifier of
-its check, as in \check{G2}; Appendix~\ref{app:reproducibility} lists the checks.
+its check, as in \check{G2}; Appendix~\ref{app:reproducibility} lists the checks. The GPU times quoted in this paper
+are those of NVIDIA H200 GPUs, on nodes whose host CPUs, Intel Xeon Platinum 8568Y+, also build the integrands; the
+graph lists and the weights of the symmetry groups were made on a CPU cluster with Intel Xeon Platinum 9242
+processors. CPU times are core times on these processors.
 
 % ---------------------------------------------------------------------------------------------------------------
 \subsection{Computing the series}
@@ -22,7 +25,7 @@ S[\phi]=\int d^3x\,\Bigl[\tfrac12(\partial_\mu\phi)^2+\tfrac12 m_0^2\,\phi^2+\tf
 \end{equation}
 for an $N$-component field $\phi$, and denote by $\Gamma^{(a,b)}$ the one-particle-irreducible (1PI) vertex functions
 with $a$ legs and $b$ insertions of $\tfrac12\phi^2$ at zero momentum, with the $O(N)$ tensors factored
-out~\cite{ZinnJustinBook,Ribeca2003thesis}. In the massive zero-momentum scheme~\cite{Parisi1980,BNGM1976,BNM1978}
+out~\cite{ZinnJustinBook,Ribeca2003thesis}. In the massive zero-momentum scheme~\cite{Parisi1980,BNGM1976,BNM1978,NMB1977}
 the renormalized mass $m$, the normalizations of $\phi$ and $\phi^2$, and the dimensionless coupling $g$ are fixed by
 \begin{gather}
 \Gamma^{(2)}_R(p)=m^2+p^2+O(p^4),\nonumber\\
@@ -50,7 +53,8 @@ where
 h=-m^2\,\frac{\partial\Gamma^{(2,1)}_R}{\partial p^2}\bigg|_{p=0}.
 \label{eq:bhc}
 \end{gather}
-The exponents follow at the non-trivial zero of $\beta_u$ (Sec.~\ref{sec:methods-resummation}).
+The exponents follow at the non-trivial zero of $\beta_u$ (Sec.~\ref{sec:methods-resummation}). For a theory with
+several quartic couplings the same relations hold for each of them (Sec.~\ref{sec:methods-groups}).
 
 The three functions~\eqref{eq:bhc} are renormalized vertex functions with insertions, superficially convergent, and
 their expansions in $u$,
@@ -67,7 +71,7 @@ $\ubar^{L+1}$ in $\beta$ is fixed by $B_L$ and, through the term $2\eta u$, by $
 by $H_L$; and that of $\ubar^{L}$ in $\nu$ by $C_L$ and $H_L$ [Eq.~\eqref{eq:linear} in
 Appendix~\ref{app:conventions}]. Only products and quotients of series enter Eq.~\eqref{eq:csrel}; no series has to
 be reversed. At lowest order, for instance, $B_1=(N+8)/12$ gives $\beta(\ubar)=-\ubar+\ubar^2+O(\ubar^3)$ for every
-$N$. We write the RG functions in the normalization of Ref.~\cite{Phi4tools2024},
+$N$. We write the RG functions in the normalization of \cite{Phi4tools2024},
 \begin{align}
 \beta(\ubar)&=-\ubar+\ubar^2+\sum_{k\ge3}\frac{p_{\beta,k}(N)}{(N+8)^{k-1}}\,\ubar^{k},\nonumber\\
 \eta(\ubar)&=\sum_{k\ge2}\frac{p_{\eta,k}(N)}{(N+8)^{k}}\,\ubar^{k},\label{eq:series-form}\\
@@ -82,13 +86,13 @@ functions by finite subtracted integrals~\cite{AdzhemyanKompaniets2011,Adzhemyan
 Eqs.~\eqref{eq:csrel}--\eqref{eq:series}, route A.
 
 The previous complete computations~\cite{NMB1977,BNM1978,Phi4tools2024} and the automated approach of
-Ref.~\cite{Ribeca2003thesis} instead evaluated the zero-momentum vertex functions of a scheme in which only two-point
-subgraphs are subtracted (in Refs.~\cite{Ribeca2003thesis,Phi4tools2024} only the tadpole, set to zero, and the sunset,
-subtracted at $p^2=0$; in Ref.~\cite{NMB1977}, according to Ref.~\cite{Phi4tools2024}, all two-point subgraphs),
+\cite{Ribeca2003thesis} instead evaluated the zero-momentum vertex functions of a scheme in which only two-point
+subgraphs are subtracted (in \cite{Ribeca2003thesis,Phi4tools2024} only the tadpole, set to zero, and the sunset,
+subtracted at $p^2=0$; in \cite{NMB1977}, according to \cite{Phi4tools2024}, all two-point subgraphs),
 and obtained the RG functions through the $Z$ factors, the relation between the coupling of that scheme and the
 renormalized one, and its inverse~\cite{Ribeca2003thesis}; we use this $Z$-factor route as an independent check
 (route B, Sec.~\ref{sec:methods-validation}). Along that route, in the intermediate scheme of
-Refs.~\cite{Ribeca2003thesis,Phi4tools2024}, the contribution of the $L$-loop graphs is a small difference of large numbers: the $L$-loop four-point graphs contribute
+\cite{Ribeca2003thesis,Phi4tools2024}, the contribution of the $L$-loop graphs is a small difference of large numbers: the $L$-loop four-point graphs contribute
 to the coefficient of $\beta$ an amount larger than the net $B_L$ by factors of 5.5, 14.4, 29.2, 49.5 and 74 at
 $L=2,\dots,6$, and the $L$-loop graphs of $\partial\Gamma^{(2)}/\partial p^2$ contribute to $\eta$ an amount larger than
 $H_L$ by about 20, 114 and 106 at $L=4$, 5 and 6; the rest is cancelled by products of lower orders. The relative
@@ -131,7 +135,7 @@ C_L&=\Pi_L\sum_{G\in\mathcal G_2(L)}S_G\sum_{(e,e')}\int_\Delta d\mu\;x_e\,x_{e'
 where $\mathcal G_E(L)$ is the list of $L$-loop graphs with $E$ legs, $S_G$ the weight of $G$ including its $O(N)$
 factor (Sec.~\ref{sec:methods-graphs}), $e$ runs over the lines and $(e,e')$ over the ordered pairs of lines,
 $e=e'$ included, and $\Rbar_{G,e}$ is the subtraction operator of Sec.~\ref{sec:methods-rbar}, which depends on where the
-insertions are. The propagators have the renormalized mass, $m=1$. (Refs.~\cite{NMB1977,Ribeca2003thesis,Phi4tools2024}
+insertions are. The propagators have the renormalized mass, $m=1$. (\cite{NMB1977,Ribeca2003thesis,Phi4tools2024}
 use propagators of unit mass in the scheme of their integrals instead; individual integrals differ, the RG functions
 do not.) The sums are known exactly at
 one and two loops [Eq.~\eqref{eq:exactsums}]. On the simplex the integrands can be
@@ -423,8 +427,8 @@ are read back, and every wait on a device is guarded by a watchdog; a device tha
 requeued on the others. Since a unit's result depends only on its counters, the result does not depend on how the work is
 split among the devices. The kernel's limits are compile-time constants, so the larger graphs need larger builds of the
 same sources: the default one handles up to 16 lines and 768 atoms per class, enough through eight loops; a variant with
-up to 18 lines and 8192 atoms covers nine loops (17 lines for $\Gamma^{(2)}$, 18 for $\Gamma^{(4)}$), and one with up to
-20 lines, subgraphs of up to 11 loops and 16\,384 atoms covers ten. The sector table of a class has $2^\ell$ entries,
+up to 18 lines and 4096 atoms covers nine loops (17 lines for $\Gamma^{(2)}$, 18 for $\Gamma^{(4)}$), and one with up to
+20 lines and 16\,384 atoms, each of up to 11 loops, covers ten. The sector table of a class has $2^\ell$ entries,
 about a million at ten loops. Each build has its own signature, and the ledger accepts runs only from known
 ones (Sec.~\ref{sec:methods-ledger}).
 
@@ -434,19 +438,19 @@ ones (Sec.~\ref{sec:methods-ledger}).
 
 The critical exponents follow from the RG functions at the non-trivial zero $\ubar^*$ of $\beta$: $\eta=\eta(\ubar^*)$, $\nu=\nu(\ubar^*)$ and $\omega=\beta'(\ubar^*)$. The series are asymptotic, with
 coefficients that grow like $k!$ at large order $k$~\cite{Lipatov1977,BrezinLeGuillouZinnJustin1977}, and $\ubar^*$
-is of order one, so they must be resummed. The eighth-order series of Ref.~\cite{Phi4tools2024} were not resummed
+is of order one, so they must be resummed. The eighth-order series of \cite{Phi4tools2024} were not resummed
 there (``We postpone such study to a future work''), and to our knowledge they have not been resummed since; the
 standard fixed-dimension estimates rest on the shorter series analysed in
-Refs.~\cite{LeGuillouZinnJustin1977,LeGuillouZinnJustin1980,GuidaZinnJustin1998}. We resum the eighth-order series,
-from Ref.~\cite{Phi4tools2024} and from our own coefficients, and our ninth- and tenth-order series with the same
+\cite{LeGuillouZinnJustin1977,LeGuillouZinnJustin1980,GuidaZinnJustin1998}. We resum the eighth-order series,
+from \cite{Phi4tools2024} and from our own coefficients, and our ninth- and tenth-order series with the same
 method and the same settings, so that the effect of the new terms, and that of the more precise eighth-order
 coefficient of $\eta$, can be separated from that of the method.
 
 \subsubsection{Borel--Leroy transform and conformal mapping}
 \label{sec:resummation-method}
 
-We follow Refs.~\cite{LeGuillouZinnJustin1977,LeGuillouZinnJustin1980,GuidaZinnJustin1998} (see also
-Ref.~\cite{ZinnJustinBook}). For a series $F(\ubar)=\sum_k F_k\,\ubar^k$ the Borel--Leroy transform
+We follow \cite{LeGuillouZinnJustin1977,LeGuillouZinnJustin1980,GuidaZinnJustin1998} (see also
+\cite{ZinnJustinBook}). For a series $F(\ubar)=\sum_k F_k\,\ubar^k$ the Borel--Leroy transform
 \begin{gather}
 F(\ubar)=\int_0^\infty dt\;t^{b}\,e^{-t}\,\mathcal B_F^{(b)}(\ubar t),\nonumber\\
 \mathcal B_F^{(b)}(x)=\sum_k\frac{F_k}{\Gamma(k+b+1)}\,x^k,
@@ -474,9 +478,9 @@ F(\ubar)\approx\sum_{k=0}^{K}d_k(\alpha,b)\int_0^\infty dt\;t^{b}\,e^{-t}\,
 \end{equation}
 where the $d_k(\alpha,b)$ are fixed by matching the expansion of the right-hand side to $F_0,\dots,F_K$. The factor
 $[1-w]^{-\alpha}$ makes the approximant of the Borel transform grow like $x^{\alpha/2}$ at large $x$ (it is the
-parameter $\lambda=\alpha/2$ of Ref.~\cite{KompanietsPanzer2017}). Dividing $F$ by $\ubar^s$ is equivalent to replacing
+parameter $\lambda=\alpha/2$ of \cite{KompanietsPanzer2017}). Dividing $F$ by $\ubar^s$ is equivalent to replacing
 $(b,\alpha)$ with $(b-s,\alpha+2s)$, so the scan over $\alpha$ below contains the shifted series of
-Ref.~\cite{GuidaZinnJustin1998}, which also used a homographic transformation of the coupling and a factor
+\cite{GuidaZinnJustin1998}, which also used a homographic transformation of the coupling and a factor
 $1+r\ubar$ that we do not use.
 
 \subsubsection{Resummed functions, parameters and errors}
@@ -486,7 +490,7 @@ The fixed point $\ubar^*$ is the zero of the resummed $\beta$, and $\omega$ is t
 $\eta$ is resummed and evaluated at $\ubar^*$. For $\nu$ we resum the series of $1/\nu=2-\eta+\eta_{\phi^2}$ as a
 single series and take its inverse: the Callan--Symanzik relations~\eqref{eq:csrel} give $1/\nu$ directly, as a
 product of series, whereas the series of $\nu$ follows from it by an inversion, which turns any zero of $1/\nu$ in the
-complex $\ubar$ plane into a pole. As Ref.~\cite{GuidaZinnJustin1998} summed both $S$ and $1/S$ for each exponent,
+complex $\ubar$ plane into a pole. As \cite{GuidaZinnJustin1998} summed both $S$ and $1/S$ for each exponent,
 we also resum the series of $\nu$ itself as a second determination; the two differ by at most $\rsNuDirMax$, and the
 difference enters the error~\check{S2}.
 
@@ -496,17 +500,17 @@ growing amplitude (those of $\eta$ from $\alpha\approx12$; see Sec.~\ref{sec:res
 $(b,\alpha)$ we compute the results $F^{[K-2]}$, $F^{[K-1]}$ and $F^{[K]}$ of the last three truncations of
 Eq.~\eqref{eq:resummed} and, over the neighbourhood $|b'-b|\le1$, $|\alpha'-\alpha|\le1$,
 the largest change $\delta$ between successive truncations and half the range $\sigma$ of $F^{[K]}$. As in
-Ref.~\cite{GuidaZinnJustin1998}, the central parameters $(b^*,\alpha^*)$ are those for which the result depends least
+\cite{GuidaZinnJustin1998}, the central parameters $(b^*,\alpha^*)$ are those for which the result depends least
 on the truncation order and on the parameters, here the minimum of $\delta+\sigma$; taking the largest change over a
 neighbourhood rather than at the point itself discards the isolated points where successive truncations cross by
 accident, which are frequent at large $\alpha$. The region of comparable stability is the set $R$ of grid points
 where $\delta+\sigma$ is at most twice its minimum. The resummation error at fixed $\ubar^*$ is the largest of
 $\delta$, $\sigma$ and $\max_R|F^{[K]}-F^{[K]}(b^*,\alpha^*)|$ (for $\nu$ also the difference from the series of $\nu$); as in
-Ref.~\cite{GuidaZinnJustin1998}, the change of the result when $\ubar^*$ moves by its own error is added to it. Every
+\cite{GuidaZinnJustin1998}, the change of the result when $\ubar^*$ moves by its own error is added to it. Every
 series is treated with the same grid and the same criteria. The truncation order is $K=8$ for the eighth-order series,
 $K=9$ for the ninth-order ones and, at tenth order, $K=10$ for $\eta$ and $1/\nu$ and $K=11$ for $\beta$.
 
-\subsubsection{Propagating the Monte Carlo uncertainties}
+\subsubsection{Propagating Monte Carlo uncertainties}
 \label{sec:resummation-errors}
 
 The coefficients carry statistical errors, which we propagate through the resummation and keep separate from its
@@ -514,7 +518,7 @@ systematic error. Every per-order sum is stored class by class (Appendix~\ref{ap
 numbers for every class and loop order (Sec.~\ref{sec:methods-rng}), and is linear in the class integrals: if these
 are drawn from Gaussians with their quoted errors, each sum at fixed $N$ is a Gaussian variable with the propagated
 error of Sec.~\ref{sec:results-new}, independent of the other sums. We therefore draw the sums at each $N$ (for the
-orders taken from Ref.~\cite{Phi4tools2024}, and for its own coefficients in the eighth-order row of
+orders taken from \cite{Phi4tools2024}, and for its own coefficients in the eighth-order row of
 Table~\ref{tab:exponents}, with their quoted errors), rebuild the coefficients through Eq.~\eqref{eq:csrel}, and resum
 every draw with the central parameters; the standard deviation over \rsDraws\ draws, with a fixed seed, is the
 statistical error. The sums at different $N$ are correlated through the shared class integrals, but no entry of
@@ -525,7 +529,7 @@ eighth-order series at $N=1$, gives the same spreads within \rsClassDev, as expe
 The statistical errors of our results are at most $\rsStatMaxUstar$ for $\ubar^*$, $\rsStatMaxNu$ for
 $\nu$, $\rsStatMaxEta$ for $\eta$ and $\rsStatMaxOmega$ for $\omega$, at most $\rsStatRatio$ times the resummation
 errors (the largest ratios, for $\ubar^*$ at $N=2$ and~3, come mostly from the coefficient of $\ubar^{11}$ in
-$\beta$). With the quoted errors of the eighth-order coefficients of Ref.~\cite{Phi4tools2024}, larger than ours, the
+$\beta$). With the quoted errors of the eighth-order coefficients of \cite{Phi4tools2024}, larger than ours, the
 ratio is at most $\rsStatRatioA$~\check{S2}. The resummed exponents are therefore limited by the resummation, not
 by the precision of the coefficients: more computing time spent on the present orders would not change them. Further
 progress needs more orders, which have so far reduced the errors only gradually (Table~\ref{tab:exponents}), and a
@@ -550,7 +554,7 @@ round-off of extended precision~\check{I1}. The vanishing graphs, the twins
 \paragraph{Exact values and known orders.}
 The exact values of $B_1$, $B_2$, $H_2$, $C_1$ and $C_2$, and that of the subtracted integral of one three-loop graph (a
 sunset inserted in a ring), are reproduced at high statistics. The coefficients known from
-Ref.~\cite{Phi4tools2024}, $B_L$ to $L=7$ and $H_L$, $C_L$ to $L=8$, follow from its series through
+\cite{Phi4tools2024}, $B_L$ to $L=7$ and $H_L$, $C_L$ to $L=8$, follow from its series through
 Eqs.~\eqref{eq:csrel} and~\eqref{eq:series}, with errors propagated from those quoted there~\check{S1}; a run is compared with them
 through the pull
 \begin{equation}
@@ -558,8 +562,8 @@ z=\frac{X-X_{\mathrm{ref}}}{\sqrt{\delta X^2+\delta X_{\mathrm{ref}}^2}} ,
 \label{eq:pull}
 \end{equation}
 where $X\pm\delta X$ is our value of an order sum and $X_{\mathrm{ref}}\pm\delta X_{\mathrm{ref}}$ the reference, at
-$N=1$ and, by recombining the same integrals with their $O(N)$ polynomials, at $N=0$, 2 and 3. The unsubtracted intermediate-scheme integrals, computed by the
-same code, are compared graph by graph with the values of Ref.~\cite{Phi4tools2024} and with their order sums.
+$N=1$ and, by recombining the same integrals with their $O(N)$ polynomials, at $N=0$, 2, 3 and 4. The unsubtracted intermediate-scheme integrals, computed by the
+same code, are compared graph by graph with the values of \cite{Phi4tools2024} and with their order sums.
 
 \paragraph{Error bars.}
 Replica ensembles with independent seeds test the error estimates: the mean and spread of their pulls, and the scatter of
@@ -578,7 +582,7 @@ precision we improve, we rely on the following checks.
 \item \emph{A second route} (route B). The coefficients are also obtained from the intermediate-scheme
 integrals of $\Gamma^{(4)}(0)$, $\partial\Gamma^{(2)}/\partial p^2(0)$ and $\Gamma^{(2)}(0)$, in which only the sunset
 subgraphs are subtracted, through the $Z$ factors and the reversion of the coupling series~\cite{Ribeca2003thesis}, as in
-Ref.~\cite{Phi4tools2024}. In this scheme $\Gamma^{(2,1)}(0;0)$ follows from $\Gamma^{(2)}(0)$ through the exact
+\cite{Phi4tools2024}. In this scheme $\Gamma^{(2,1)}(0;0)$ follows from $\Gamma^{(2)}(0)$ through the exact
 identity~\cite{Ribeca2003thesis}
 \begin{equation}
 \bigl(2-u_I\,\partial_{u_I}\bigr)\hat\Gamma^{(2)}_I(0)
@@ -589,11 +593,11 @@ with $u_I=g_I/8\pi$, where $g_I=\lambda_0/m_I$ is the bare coupling in units of 
 scheme, $\hat\Gamma^{(2)}_I=\Gamma^{(2)}_I/m_I^2$ and integrals in Nickel's normalization; the same identity
 checks intermediate-scheme data order by order. Route B shares with route A only the graph lists, the weights and the sampler, and,
 because of the cancellations of Sec.~\ref{sec:methods-cs}, it reaches a lower precision at equal cost.
-The formulas are derived to all orders and reproduce every published coefficient of Ref.~\cite{Phi4tools2024}
+The formulas are derived to all orders and reproduce every published coefficient of \cite{Phi4tools2024}
 through eighth order from its per-graph values, at $N=0$--$4$~\check{S4}. We evaluated the intermediate-scheme
 integrals with eight to ten vertices on GPUs, in \routeBhours\ GPU hours, and took those with fewer vertices from
-Ref.~\cite{Phi4tools2024}; the ninth- and tenth-order coefficients of the two routes agree within \routeBzmax\
-standard deviations (Sec.~\ref{sec:results-new}, Table~\ref{tab:routes})~\check{S4}. Route B resolves them only to
+\cite{Phi4tools2024}; the ninth- and tenth-order coefficients of the two routes agree, the largest difference being
+\routeBzmax\ standard deviations (Sec.~\ref{sec:results-new}, Table~\ref{tab:routes})~\check{S4}. Route B resolves them only to
 \routeBrelmin--\routeBrelmax\ relative, and it has no check of the coefficient of $\ubar^{11}$ in $\beta$, which would
 need the four-point graphs with eleven vertices.
 \item \emph{Sum rules}: the eight- to ten-loop lists and weights pass the zero-dimensional sum rules
@@ -607,13 +611,33 @@ $p_{\beta,k}$ has degree $k-2$, $p_{\eta,k}$ and
 $p_{\eta_{\phi^2},k}$ degree $k-1$, and the coefficient of $N^k$ in $p_{\nu,k}$ is $2^{-k-1}$. The terms in $N^{L-1}$
 follow from the $1/N$ corrections to $Z$, $\Gamma^{(4)}(0)$ and $\Gamma^{(2,1)}(0;0)$, one-dimensional integrals over
 the momentum of the bubble chain, which reproduce the leading coefficients of the polynomials of
-Ref.~\cite{Phi4tools2024} through eighth order to \largeNphi~\check{S5}.
+\cite{Phi4tools2024} through eighth order to \largeNphi~\check{S5}.
 \item \emph{Large order}: every coefficient is compared with its leading large-order estimate
 $c\,(-a)^k\,\Gamma(k+b+1)$, equivalent at large $k$ to Eq.~\eqref{eq:largeorder}~\cite{Lipatov1977,BrezinLeGuillouZinnJustin1977,BrezinParisi1978,ZinnJustinBook},
-with the instanton constants of $d=3$~\cite{BrezinLeGuillouZinnJustin1977,ZinnJustinBook}, $A=113.3835$ and the
+with the instanton constants of $d=3$~\cite{BrezinLeGuillouZinnJustin1977,ZinnJustinBook}, $A=113.383507815\ldots$ and the
 amplitudes $c$, so that in Nickel's coupling $\ubar$ the constant is $a=48\pi/[(N+8)A]=0.147774232\times9/(N+8)$
-[Ref.~\cite{ZinnJustinBook}, Eq.~(28.73)], and $b=3+N/2$ for $\beta$ and $\eta_{\phi^2}$, $2+N/2$ for $\eta$, as
+[\cite{ZinnJustinBook}, Eq.~(28.73)], and $b=3+N/2$ for $\beta$ and $\eta_{\phi^2}$, $2+N/2$ for $\eta$, as
 implemented for the seven-loop computation~\cite{Ribeca2003thesis}.
+The same formula, with the instanton constants of $d=1$ and $d=0$, reproduces the exact large-order behaviour of the
+series computed in the same scheme for the anharmonic oscillator and for the zero-dimensional model
+(Fig.~\ref{fig:largeorder}); in $d=3$ its constants are our own high-precision recomputation, tabulated in \cite{LargeOrderInPrep},
+also confirmed in~\cite{JentschuraPrivate}.
 The leading estimate alone catches an error of a few per cent in a new coefficient~\check{S3}.
 \end{enumerate}
+
+\paragraph{Other symmetry groups.}
+The weights of the graphs in the theories with other symmetry groups (Sec.~\ref{sec:methods-groups}: the cubic,
+$O(n)\times O(m)$ and $U(n)\times U(m)$ models) are exact, and are checked class by class against identities: at vanishing second coupling they are the $O(N)$ weights of the ledger, and those of the cubic model obey
+the identities that follow at $N=1$, where the two couplings merge, and at $N=2$, where a rotation of the field by
+$\pi/4$ maps the model onto itself with $(u,v)\to(u+3v/2,-v)$~\cite{CarmonaPelissettoVicari2000}~\check{T1}. The
+series are compared with the exact one- and two-loop terms, with the series to which they reduce when one
+coupling vanishes (those of $O(N)$ at $v=0$ and of the Ising model at $u=0$), and with the published series~\checks{T2,T3,T4}; the resummation in two couplings is controlled by
+exact results at $N=2$, at the Ising fixed point and for $N\to\infty$~\check{T6}
+(Sec.~\ref{sec:results-groups}). Two pairs of our series must coincide, since the models are the same:
+$U(2)\times U(2)$ and $O(4)\times O(2)$, with $u_O=u+v/2$ and
+$v_O=-v$~\cite{BasilePelissettoVicari2005}, whose weights the program computes from two
+different vertex tensors, that of a complex field and that of a real one, and so by different contractions,
+and $O(2)\times O(3)$ and $O(3)\times O(2)$, by the symmetry under $n\leftrightarrow m$. Besides these two identities, the series of $U(n)\times U(m)$ and
+$O(n)\times O(3)$ are compared with the series to which they reduce at $v=0$ and at $n=1$, and those of $U(n)\times U(m)$ with the published
+series~\check{T9}.
 

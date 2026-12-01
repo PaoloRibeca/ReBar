@@ -11,7 +11,7 @@ tie the two to exact results. All three are automatic and were run here to ten l
 \label{sec:methods-generation}
 
 The lists of 1PI graphs of $\Gamma^{(2)}$ and $\Gamma^{(4)}$ are produced by a generator that derives from the one
-written for the seven-loop computation of Ref.~\cite{Ribeca2003thesis}, with three improvements: it grows the graphs
+written for the seven-loop computation of \cite{Ribeca2003thesis}, with three improvements: it grows the graphs
 by vertex insertion instead of enumerating labelled graphs and screening them by a canonical form, it canonicalizes
 them by colour refinement with backtracking, and it takes any list of vertex degrees, the external legs being implicit
 in the valences. The class it generates is every connected graph with the given valences, self-loops and bridges
@@ -20,10 +20,13 @@ is the inverse of an insertion, so that every graph with $V$ vertices descends f
 is grown order by order, each candidate canonicalized and kept in a hash set, and the 1PI graphs are written out at
 the end of every order, together with their Nickel indices and weights. The cost is a few hundred insertions per
 graph grown, so that it follows the size of the class, growing by a factor of ten to twelve per loop on one core.
-Table~\ref{tab:generation} gives the sizes and the times, measured on one core of a cluster node; the
-counts through eight loops are those of Ref.~\cite{Ribeca2003thesis} (Table~3.1), the others are new~\check{G1}. Every
-complete list satisfies its zero-dimensional sum rule (Sec.~\ref{sec:methods-checks}) through twelve loops for
-$\Gamma^{(2)}$ and eleven for $\Gamma^{(4)}$.
+Table~\ref{tab:generation} gives the sizes and the times, one list at a time on an otherwise idle node; the eleven-
+and twelve-loop lists were made on 96 threads, in 23~s and 275~s of wall time for $\Gamma^{(2)}$ and 1005~s for
+$\Gamma^{(4)}$ at eleven loops, the last with 38~GB of memory. Every regenerated list equals the stored one. The
+counts through eight loops are those of \cite{Ribeca2003thesis} (Table~3.1), the others are new~\check{G1}. Every
+complete list, self-loops included, satisfies its zero-dimensional sum rule at $N=1$, evaluated by the generator as it
+writes the list, through twelve loops for $\Gamma^{(2)}$ and eleven for $\Gamma^{(4)}$, and through ten loops also as
+polynomials in $N$ (Sec.~\ref{sec:methods-checks}).
 
 Every graph is converted to its Nickel index~\cite{NMB1977} in canonical form---the
 lexicographic minimum over vertex labellings---which identifies it across lists and keys its random numbers
@@ -33,12 +36,9 @@ their integrands vanish (Sec.~\ref{sec:methods-construction}), and are not built
 \begin{table}
 \caption{\label{tab:generation}%
 Generation of the graph lists: numbers of 1PI graphs without self-loops (one-vertex-reducible ones included), and the
-CPU time of the generator on one core of a cluster node (an Intel Xeon Platinum 9242), one list at a time on an
-otherwise idle node, the Nickel indices, weights and sum rules included. The eleven- and twelve-loop lists were made
-on 96 threads, in 23~s and 275~s of wall time for $\Gamma^{(2)}$ and 1005~s for $\Gamma^{(4)}$ at eleven loops, the
-last with 38~GB of memory; their times in the table are core times summed over the threads. Every regenerated list
-equals the stored one. The counts of graphs whose integrands survive the pruning (Sec.~\ref{sec:methods-construction})
-are in Table~\ref{tab:graphcounts}.}
+CPU time, summed over all cores, spent to generate the graphs with their Nickel indices and weights and to evaluate
+the sum rules. The counts of graphs whose integrands survive the pruning (Sec.~\ref{sec:methods-construction}) are in
+Table~\ref{tab:graphcounts}.}
 \begin{ruledtabular}
 \setlength{\tabcolsep}{3pt}\footnotesize
 \begin{tabular}{lrrrr}
@@ -61,7 +61,70 @@ contracting the vertex tensors $(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\
 pairings at the $V$ vertices and projecting on the external tensor, so that $T_G(1)=1$. The factor $E!/|\mathrm{Aut}\,G|$
 includes the sum over the labellings of the legs, which is legitimate at zero external
 momenta~\cite{Ribeca2003thesis}. The integrals do not depend on $N$: since every graph carries its polynomial
-$T_G(N)$, one run gives the coefficients for all $N$.
+$T_G(N)$, one run serves all $N$.
+
+\paragraph{Other symmetry groups.}
+\label{sec:methods-groups}
+Nor do the integrals depend on the symmetry of the theory. The forest formula of
+Sec.~\ref{sec:methods-rbar} applies the Taylor operators to the integrand of each subgraph as it stands, without
+projecting its vertices: every forest term of a graph carries the tensor of the whole graph, and the symmetry and
+$O(N)$ factors multiply the integral of a graph without entering it. We recall the standard
+setting~\cite{BrezinLeGuillouZinnJustin1974,PelissettoVicari2002,OsbornStergiou2018}. Consider a quartic vertex
+$\sum_iu_iE^{(i)}_{abcd}$, where the $E^{(i)}$ are a basis of the symmetric invariant tensors with four indices of the group ($E^{(1)}_{abcd}=(\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}
++\delta_{ad}\delta_{bc})/3$, the only one for $O(N)$), for a field in an absolutely irreducible representation of its symmetry group,
+with one mass and a singlet $\phi^2$. Summed over the graphs of an order, the counterterms are symmetrized tensors in
+the span of the $E^{(i)}$, the two-point functions are proportional to $\delta_{ab}$ (Schur's lemma), and the insertions
+of $\tfrac12\phi^2$ are singlets; the conditions~\eqref{eq:normcond} fix one coupling $u_i$ per tensor, and only the
+weights change. The same holds for a complex field whose real components carry an irreducible representation, such as
+the $n\times m$ matrix $\Phi$ of the $U(n)\times U(m)$ model~\cite{PisarskiWilczek1984,ButtiPelissettoVicari2003}: that representation is not absolutely
+irreducible, since multiplication by $i$ commutes with the group, but $\delta_{ab}$ is still the only symmetric
+invariant with two indices.
+
+The $O(N)$ factor of a graph with $V$ vertices, $T_G(N)\,u^V$, becomes the projection on $E^{(j)}$ of
+the contraction of its vertex tensors along its lines,
+\begin{equation}
+\mathcal S\Bigl[\,\prod_{x\in G}\Bigl(\sum_iu_iE^{(i)}\Bigr)_x\Bigr]_{abcd}=\sum_jE^{(j)}_{abcd}\,T_G^{(j)}(u),
+\label{eq:groupweights}
+\end{equation}
+with $\mathcal S$ the symmetrization over the external legs (for two-point graphs, the coefficient of $\delta_{ab}$),
+and Eq.~\eqref{eq:csrel} holds component by component, $\beta_{u_j}=-u_j+2\eta\,u_j+(2-\eta)\,\tilde b_j$, where
+$\tilde b_j$ is built from the $T_G^{(j)}$ as $\tilde b$ is from the $O(N)$ weights.
+
+The weights $T_G^{(j)}$ are computed exactly, as polynomials in the couplings and in the dimensions of the group ($N$, or $n$ and $m$), by a program that reads the tensor of the vertex
+from a file, as a sum of patterns that join the indices of its legs, and contracts the vertices one at a time, in an
+order chosen so that few lines are open at each step. From the file of $O(N)$ it gives the factors $T_G(N)$ above, and from the files of other theories
+it reproduces known group factors, the quartic Casimir invariants of $SU(N)$ among them~\check{G7}. We applied it to
+two theories with two couplings, the cubic and the $O(n)\times O(2)$ models (Sec.~\ref{sec:results-groups}); for
+each of them a second program, written for that model alone, gives the same weights and the same sums as the general one
+at every order~\check{T7}, except for the nine- and ten-loop four-point graphs of $O(n)\times O(2)$, which only the
+general program reached: the second, as it is now implemented, exceeded the available memory at nine loops. We
+applied it also to $O(n)\times O(3)$ and to $U(n)\times U(m)$. The vertex of a complex field has legs of two kinds,
+$\Phi$ and $\Phi^\dagger$, and every line joins a $\Phi$ to a $\Phi^\dagger$: the program sums over the arrangements of
+the two on the legs of every vertex, that is over the orientations of the lines, and its weights equal those of the
+real components of the field~\check{G7}. For $U(n)\times U(m)$ it summed the weights over the classes with $n$ and $m$
+symbolic; summed in the same way, with the dimensions fixed afterwards, the weights of the cubic and $O(n)\times O(2)$
+models reproduce the sums generated by the two programs written for those models~\check{T8}. The cost of the weights
+(Table~\ref{tab:weightscost}) is dominated by the last order, the ten-loop four-point graphs, which took
+\grpCubicTenCpuHours, \grpOnmTenCpuHours, \grpOnmThreeTenCpuHours\ and \grpUnumTenCpuHours\ CPU hours for the cubic,
+$O(n)\times O(2)$,
+$O(n)\times O(3)$ and $U(n)\times U(m)$ models; for the last, whose weights are computed with $n$ and $m$ symbolic, a
+single class needed up to \grpUnumMaxGB~GB of memory.
+
+\begin{table}
+\caption{\label{tab:weightscost}%
+CPU hours spent computing the weights of the four-point graphs with $L$ loops, for the four models with two
+couplings, summed over all cores. For $U(n)\times U(m)$ the weights are computed with $n$ and $m$ symbolic.}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+$L$ & cubic & $O(n)\times O(2)$ & $O(n)\times O(3)$ & $U(n)\times U(m)$ \\
+\hline
+7 & \grpCubicSevenCpuHours & \grpOnmSevenCpuHours & \grpOnmThreeSevenCpuHours & \grpUnumSevenCpuHours \\
+8 & \grpCubicEightCpuHours & \grpOnmEightCpuHours & \grpOnmThreeEightCpuHours & \grpUnumEightCpuHours \\
+9 & \grpCubicNineCpuHours & \grpOnmNineCpuHours & \grpOnmThreeNineCpuHours & \grpUnumNineCpuHours \\
+10 & \grpCubicTenCpuHours & \grpOnmTenCpuHours & \grpOnmThreeTenCpuHours & \grpUnumTenCpuHours \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \subsubsection{Constructing the integrands}
 \label{sec:methods-construction}
@@ -97,7 +160,8 @@ Graphs that vanish identically come out of the pruning with no terms at all, wit
 cut vertex (one-vertex-reducible graphs), which factorize at zero momentum~\cite{Ribeca2003thesis} into pieces of which
 one is a renormalization part at exactly zero momentum, cancelled by its own subtraction; graphs with self-loops,
 for $L\ge2$; and, for $H_L$, generalized tadpoles, graphs with both external legs on one vertex, for which $W_G=0$. At
-three to seven loops these are 21--30\% of the four-point and 15--17\% of the two-point lists (more for $H_L$); at
+three to seven loops these are 21--30\% of the four-point lists and, at four to seven loops, 15--17\% of the two-point
+lists (more for $H_L$); at
 eight loops 18\% and 14\%, and at nine loops 12\% of the two-point list. In production runs the one-vertex-reducible
 graphs of $B_L$ and $H_L$ are dropped before the expansion; their vanishing, and that of the graphs with self-loops, was
 verified explicitly up to five loops~\check{I2}. Those of $C_L$ are expanded in every run, and the pruning leaves no
@@ -118,19 +182,29 @@ sum of their weights. Twins were not merged in the runs of Sec.~\ref{sec:results
 The graphs, their weights and their integrands are checked, before any sampling, against results that are exact.
 \begin{enumerate}
 \item \emph{Zero-dimensional sum rules.} In zero dimensions every integral equals one, so that $\sum_{G}S_G$ over a
-complete list is the coefficient of $g^L$ in the corresponding vertex function of the zero-dimensional $O(N)$ model,
+complete list is, up to the sign of Eq.~\eqref{eq:sumrule}, the coefficient of $g^L$ ($g^{L+1}$ for $\Gamma^{(4)}$) in the corresponding vertex function of the zero-dimensional $O(N)$ model,
 known exactly from its moments (Appendix~\ref{app:sumrules}). Summed over all graphs, one-vertex-reducible ones
 included, this tests the completeness of a list and its weights without any integral; for lists without self-loops the
 bare mass is shifted so that every self-loop cancels. Every list passes it exactly, with the full $O(N)$
 polynomial, through ten loops (Table~\ref{tab:sumrules})~\check{G2}.
-\item \emph{Independent lists.} Converted to Nickel indices, our lists equal those of Ref.~\cite{Phi4tools2024}
+\item \emph{Independent lists.} Converted to Nickel indices, our lists equal those of \cite{Phi4tools2024}
 (generated with \textsc{feyngen}~\cite{Borinsky2014feyngen}) as sets, for $\Gamma^{(4)}$ at $L\le7$ and $\Gamma^{(2)}$ at
 $L\le8$~\check{G3}, and those of a brute-force generator in our code where that is practical ($\Gamma^{(4)}$ to five loops,
 $\Gamma^{(2)}$ to six). Two independent canonicalizers (one in the generator's string format, one on Nickel indices)
 agree on every graph, and all graphs of every list are distinct~\check{G1}.
 \item \emph{Weights.} The weights and $O(N)$ polynomials equal those of the independent implementation of
-Refs.~\cite{Ribeca2003thesis,GuidaRibeca2006} on all 260 graphs with $L\le5$ (its 251 and the nine graphs with self-loops its lists lacked) and on all 47
-graphs of its four-loop tables~\check{G4}.
+\cite{Ribeca2003thesis,GuidaRibeca2006} on all 260 graphs with $L\le5$ (its 251 and the nine graphs with self-loops its lists lacked) and on all 47
+graphs of its four-loop tables~\check{G4}. The weights of the other symmetry groups are checked separately
+(Sec.~\ref{sec:methods-groups}).
+\item \emph{The rules as data.} The rules of the theory, that is its field, its vertex with its factor, its sources and
+the convention for the coefficient of a graph, are also stored as a file of the code repository. A generator that takes its rules from such a file
+decorates the bare graphs with them, and names every graph in a form that depends neither on the
+theory nor on the program. From the file of the $\phi^4$ theory it reproduces every list of this work with its weights, the
+1\,593\,254 four-point graphs at ten loops included~\check{G8}, and the conventions of the file also give the weights
+by direct Wick contraction~\check{G6}. The rules of the subtractions are stored in the same way, and from that file
+alone the renormalization parts, the forests, the power and the prefactor of every class through five loops equal
+those that the integrator builds~\check{I5}. An application of the same method, which generates the expansion
+around the instanton, is described in \cite{LargeOrderInPrep}.
 \item \emph{Integrands.} The expansion~\eqref{eq:integrand} agrees pointwise with an independent evaluation of the
 forest formula in 100-digit arithmetic (Sec.~\ref{sec:methods-validation})~\check{I1}; vanishing graphs
 vanish~\check{I2}, twins agree pointwise~\check{I3}, and the exact two-loop sums $B_2=1/2$, $H_2=1/81$ and $C_2=1/12$

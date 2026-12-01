@@ -35,7 +35,7 @@ terms, computed by checks/reference/rebar_mp.py at 100 digits (written by `I1_po
 Base points have x_e in [0.05, 1]; face points have a random proper subset of the lines scaled by 1e-3.
 
 What runs:
-  (a) `rebar_cpu eval` (the production expansion, evaluated in long double) at every stored point, against the stored
+  (a) `rebar-integrate.tropical-cpu eval` (the production expansion, evaluated in long double) at every stored point, against the stored
       100-digit values: at base points |f_rebar - f_mp| <= 1e-12 |f_mp|; at face points, where the forest terms
       cancel, |f_rebar - f_mp| <= 1e-16 sum|terms| or <= 1e-12 |f_mp|; a vanishing graph (|f_mp| < 1e-60 sum|terms|)
       must give |f_rebar| <= 1e-16 sum|terms| (rebar gives exactly 0 when the pruning leaves no term).
@@ -138,7 +138,7 @@ def main(argv):
           % (C.rel(SAMPLE), len(rows), len({(r["kind"], r["nickel"]) for r in rows})))
     exe = C.cpu_binary()
     if not exe:
-        C.verdict("I1", True, "the stored sample is there but nothing was compared", skip="the CPU binary (make -C integrator cpu VARIANTS=e16 failed)")
+        C.verdict("I1", True, "the stored sample is there but nothing was compared", skip="the CPU binary (make -C integrators/tropical cpu VARIANTS=e16 failed)")
     # (a) rebar's expansion at the stored points
     groups = {}
     for r in rows:
@@ -149,7 +149,7 @@ def main(argv):
         st, so, se = C.run([exe, "eval", "--kind", kind, "--nickel", nk], stdin="".join(r["lx"] + "\n" for r in rs))
         out = so.split("\n")
         if st or len([x for x in out if x.strip()]) != len(rs):
-            print("  %s %s: rebar_cpu eval failed: %s" % (kind, nk, se.strip()))
+            print("  %s %s: rebar-integrate.tropical-cpu eval failed: %s" % (kind, nk, se.strip()))
             nbad += 1
             continue
         for r, o in zip(rs, out):
@@ -171,7 +171,7 @@ def main(argv):
             if not ok:
                 nbad += 1
                 print("  MISMATCH %s %s %s: rebar %.17g, 100 digits %.17g (sum|terms| %.3g)" % (kind, nk, r["type"], v, r["f"], r["sabs"]))
-    print("(a) rebar_cpu eval (long double) vs 100 digits at %d points (%s): largest relative difference %.2e at base "
+    print("(a) rebar-integrate.tropical-cpu eval (long double) vs 100 digits at %d points (%s): largest relative difference %.2e at base "
           "points, %.2e at face points (the smaller of |difference|/|f| and |difference|/sum|terms|); %d points of vanishing graphs, largest |f_rebar - f_mp|/sum|terms| %.2e; %d mismatches"
           % (len(rows), ", ".join("L=%d: %d" % kv for kv in sorted(nrows.items())), worst["base"], worst["face"], nvan, worst["vanish"], nbad))
     summary = "%d points of %d classes at 3-7 loops: rebar vs 100 digits within %.1e (base points), the %d points of vanishing graphs vanish" % (

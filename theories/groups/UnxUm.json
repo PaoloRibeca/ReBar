@@ -1,0 +1,30 @@
+{
+ "name": "U(n) x U(m)",
+ "statement": "The U(n) x U(m) model: a complex n x m matrix Phi_(a i) and its conjugate Phibar, two oriented strands (a: n, i: m, 'in' on Phi, 'out' on Phibar), the propagator joining Phi to Phibar with delta^a delta^i; the quartic vertex u E_u + v E_v on the legs (Phibar, Phi, Phibar, Phi), E_u = (1/3) (d^a_P d^i_P + d^a_Q d^i_Q) from (Tr Phi^+ Phi)^2 and E_v = (1/3) (d^a_P d^i_Q + d^a_Q d^i_P) from Tr (Phi^+ Phi)^2, P = (01)(23) and Q = (03)(12) the pairings that join a Phibar to a Phi; u and v are proportional, with one factor, to the u_0 and v_0 of (u_0/4) (Tr Phi^+ Phi)^2 + (v_0/4) Tr (Phi^+ Phi)^2. The legs of the vertex are of two fields, so a Nickel graph is summed over the arrangements of Phi and Phibar on the slots of its vertices and read, as the mean over the arrangements of the fields on its external legs, on E_u and E_v symmetrized over the legs of equal field (delta for two legs). The coefficients are those of the real components phi_(a i c), Phi = (phi_1 + i phi_2)/sqrt(2), of UnxUm-real.json, the reference of check G7. For m = 1, E_v = E_u (the O(2n) model with the coupling u + v).",
+ "constants": {},
+ "spaces": {"A": {"dimension": "n", "oriented": true}, "F": {"dimension": "m", "oriented": true}},
+ "fields": {
+  "Phi": {"strands": [["a", "A", "in"], ["i", "F", "in"]]},
+  "Phibar": {"strands": [["a", "A", "out"], ["i", "F", "out"]]}
+ },
+ "tensors": {
+  "delta": {"legs": ["Phibar", "Phi"], "terms": [["1", ["0.a 1.a", "0.i 1.i"]]]},
+  "E_u": {"legs": ["Phibar", "Phi", "Phibar", "Phi"], "terms": [
+   ["1/3", ["0.a 1.a", "2.a 3.a", "0.i 1.i", "2.i 3.i"]],
+   ["1/3", ["0.a 3.a", "1.a 2.a", "0.i 3.i", "1.i 2.i"]]]},
+  "E_v": {"legs": ["Phibar", "Phi", "Phibar", "Phi"], "terms": [
+   ["1/3", ["0.a 1.a", "2.a 3.a", "0.i 3.i", "1.i 2.i"]],
+   ["1/3", ["0.a 3.a", "1.a 2.a", "0.i 1.i", "2.i 3.i"]]]},
+  "phi4": {"legs": ["Phibar", "Phi", "Phibar", "Phi"], "sum": [["u", "E_u"], ["v", "E_v"]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["phi4"],
+ "propagators": ["delta"],
+ "nickel": "phi4",
+ "bases": [
+  {"name": "four-point", "structures": ["E_u", "E_v"], "symmetrize": true},
+  {"name": "two-point", "structures": ["delta"], "symmetrize": true},
+  {"name": "vacuum", "structures": ["one"]}
+ ],
+ "implemented": ["theories/groups/UnxUm-real.json (real components)"]
+}

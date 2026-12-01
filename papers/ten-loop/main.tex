@@ -1,4 +1,4 @@
-% main.tex -- Ten-loop fixed-dimension RG functions of the 3-D O(N) model (draft)
+% main.tex -- Ten-loop fixed-dimension RG functions of 3-D phi^4 theories (O(N), cubic, O(n) x O(m), U(n) x U(m))
 %
 % Build with `make` (two-column PRD layout, main.pdf) or `make onecolumn`
 % (single-column draft, main-onecolumn.pdf). REVTeX 4.2 is bundled in ./tex/.
@@ -13,6 +13,7 @@
 \allowdisplaybreaks                % multi-line displays may break between their lines at the end of a column
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage[dvipsnames]{xcolor}
 % Ragged-right p columns without the array package, whose 2024 version does not work with REVTeX's tabular code:
 % \raggedcolumns, inside a table, makes every p cell of that table ragged right (Table tab:effort).
@@ -23,31 +24,35 @@
 % REVTeX balances the columns of the last page when it closes the two-column grid at \end{document}, but the
 % end-of-document hook of pgf forces a page break before that: close the grid first (pgf's hook comes after this one).
 \makeatletter\AtBeginDocument{\AtEndDocument{\par\close@column}}\makeatother
-\usepackage{pgfplots}               % Fig. fig:cost (sections/results.tex)
+\usepackage{pgfplots}               % Figs. fig:cost and fig:largeorder (sections/results.tex)
 \pgfplotsset{compat=1.15}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
             breaklinks=true]{hyperref}
-\hypersetup{pdftitle={Ten-loop fixed-dimension renormalization-group functions of the three-dimensional O(N) model
-  from distributed GPU-accelerated parametric integration},pdfauthor={Paolo Ribeca}}
+\hypersetup{pdftitle={Ten-loop fixed-dimension renormalization-group functions of three-dimensional phi\textasciicircum 4
+  theories with O(N), cubic, O(n) x O(m) and U(n) x U(m) symmetry from distributed GPU-accelerated parametric integration},pdfauthor={Paolo Ribeca}}
 
 % ---------------------------------------------------------------------------------------------------------------
 % Draft markers.
 % \TBD{text}: something still to be done or decided (red, bold). \TBD{} prints a bare marker.
 \newcommand{\TBD}[1]{\textcolor{red}{\bfseries[TBD\if\relax\detokenize{#1}\relax\else: #1\fi]}}
 
-% British spelling throughout, the heading of the acknowledgments environment included (REVTeX's default is American).
-\renewcommand{\acknowledgmentsname}{Acknowledgements}
+% British spelling in the text; the heading of the acknowledgments environment is the journal's (REVTeX's default).
 
 % Let TeX stretch interword space a little before it gives up on a line (long numbers in math mode).
 \setlength{\emergencystretch}{1em}
 
 % Notation
+% The release of the repository that this version of the paper cites (Appendix E), and its DOI at Zenodo: empty until
+% the release exists, then {, \url{https://doi.org/10.5281/zenodo.NNNNNNNN}}.
+\newcommand*{\rebarrelease}{0.5.0}
+\newcommand*{\rebarreleasedoi}{, \url{https://doi.org/10.5281/zenodo.24531675}}
 \newcommand{\ubar}{\ensuremath{\bar u}}
 \newcommand{\Rbar}{\ensuremath{\bar R}}
 
-% Reproducibility checks (ids of ../../checks/README.md, listed in Table tab:checks, Appendix app:reproducibility):
-% \check{G2} prints [check G2] and \checks{G1,G2} prints [checks G1, G2], in small type, each id linked to its row of
-% the table (\checkid{G2} there). \check replaces the math accent of that name, which the paper does not use.
+% Reproducibility checks (ids of ../../checks/README.md, listed in Table tab:checks, Appendix
+% app:reproducibility): \check{G2} prints [check G2] and \checks{G1,G2} prints [checks G1, G2], in small type, each id
+% linked to its row of the table (\checkid{G2} there). \check replaces the math accent of that name, which the paper
+% does not use.
 \makeatletter
 \protected\def\check@link#1{\hyperlink{check.#1}{#1}}% protected: kept as is in the \edef of \checks
 \DeclareRobustCommand{\check}[1]{{\small[check~\check@link{#1}]}}
@@ -58,19 +63,38 @@
 \newcommand*{\checkid}[1]{\hypertarget{check.#1}{#1}}
 \makeatother
 
+% The names of the fixed points of the models with two couplings that Sec. results-groups discusses (Table
+% tab:groupsfpnames, whose rows groups/paper.py writes with these macros): change them here.
+\newcommand*{\fpnameUsix}{\ensuremath{\mathrm{U}_6}}
+\newcommand*{\fpnameUeight}{\ensuremath{\mathrm{U}_8}}
+\newcommand*{\fpnameOseven}{\ensuremath{\mathrm{O}_7}}
+\newcommand*{\fpnameOeight}{\ensuremath{\mathrm{O}_8}}
+\newcommand*{\fpnameCtwo}{\ensuremath{\mathrm{C}_2}}
+\newcommand*{\fpnameCthree}{\ensuremath{\mathrm{C}_3}}
+\newcommand*{\fpnameNtwo}{\ensuremath{\mathrm{N}_2}}
+\newcommand*{\fpnamePV}{\ensuremath{\mathrm{PV}}}
+
 % Numbers from the ledger (values, errors, class counts, coefficients at N=1), written by `make -C ../../series`.
+% The rows of a table, read from a generated file inside its tabular.  LaTeX's \input runs its file hooks when the
+% file ends, and in some releases that opens an empty row after the \\ of the last one: the primitive does not.
+\makeatletter\newcommand*{\rowsinput}[1]{\@@input #1.tex }\makeatother
 \input{generated/values}
 \input{generated/largeorder-fit}% Sec. III C: the subleading fit of the large-order ratios (series/largeorder.py)
 \input{generated/newpoly}% Tables tab:newpoly, tab:newpolynu and the large-N numbers of Sec. II E (series/polynomials.py)
 \input{generated/routes}% Table tab:routes and the route-B numbers of the text (series/routeb.py)
 \input{generated/exponents}% Table tab:exponents and the resummed numbers of the text (series/resum.py)
 \input{generated/costhist}% Fig. fig:costhist: histogram bodies and the numbers it quotes (series/costfig.py)
+\input{generated/largeorderfig}% Fig. fig:largeorder: the figure of beta of the large-order paper (instanton/)
+\input{generated/groups}% the models with two couplings: counts, checks, comparisons, coefficients (groups/paper.py)
+\input{generated/groupsfp}% the resummation of the models other than the cubic one (groups/paper.py fixedpoints)
 
 % ---------------------------------------------------------------------------------------------------------------
 \begin{document}
 
-\title{Ten-loop fixed-dimension renormalization-group functions\\ of the three-dimensional
-\texorpdfstring{$O(N)$}{O(N)} model\\ from distributed GPU-accelerated parametric integration}
+\title{Ten-loop fixed-dimension renormalization-group functions\\ of three-dimensional
+\texorpdfstring{$\phi^4$}{phi\textasciicircum 4} theories with \texorpdfstring{$O(N)$}{O(N)},\\ cubic,
+\texorpdfstring{$O(n)\times O(m)$}{O(n) x O(m)} and \texorpdfstring{$U(n)\times U(m)$}{U(n) x U(m)} symmetry\\
+from distributed GPU-accelerated parametric integration}
 
 \author{Paolo Ribeca}
 \affiliation{Biomathematics and Statistics Scotland (BioSS), Edinburgh, United Kingdom}
@@ -92,7 +116,9 @@ I wish to thank Jean Zinn-Justin and Riccardo Guida for proposing to me, in 2000
 exponents in scalar quantum field theories, and for their patience since. I am greatly indebted to Riccardo Guida for
 several years of mentoring and discussions on this topic, from 2000 to 2005, during which many of the materials and
 methods used here to generate and check results were devised; it is much to my regret that he declined to be an author
-of this paper. I sincerely thank my institutions for the generous permission to use their computational infrastructure
+of this paper. I thank Giorgio Parisi for his remarks on the large-order behaviour of the coefficients, which
+prompted the work of Fig.~\ref{fig:largeorder} and \cite{LargeOrderInPrep}, and Ulrich Jentschura for confirming
+the constants of the leading large-order estimate. I sincerely thank my institutions for the generous permission to use their computational infrastructure
 for this project. The work described here was carried out with the invaluable assistance of Claude (Anthropic).
 \end{acknowledgments}
 

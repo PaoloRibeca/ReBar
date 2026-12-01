@@ -32,7 +32,7 @@ no class shows a significant FP64-FP80 difference, and summed over the classes o
 below 1e-5 of the order's statistical error.
 
 Inputs: results/checks/paired-precision/pairs.tsv (per class: its list line and the output of
-`rebar_cpu check --what fp --n 200000`, 17 October 2026), the pooled classes of the ledger (prefactor, weight;
+`rebar-integrate.tropical-cpu check --what fp --n 200000`, 17 October 2026), the pooled classes of the ledger (prefactor, weight;
 series/rebar_ledger.py iter_classes), ledger/orders.json (order errors).
 What runs: the stored outputs are re-analysed: per class the mean FP64-FP80 difference in units of its own
 standard error (significance), and its effect on the order sum (|w_G(1)| pref_G times the mean difference) against

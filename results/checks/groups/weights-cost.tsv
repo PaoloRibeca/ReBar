@@ -1,0 +1,99 @@
+# The cost of the tensor weights of the models with two couplings made on the workstation (the four-core machine of
+# the project): per model and order, the summary line that the engine (groups/build/rebar-forge.groups --model ...
+# --sums, the rule of groups/Makefile) wrote to standard error, in groups/build/<model>/<order>.log of the tree that
+# made the stored sums (cubic and onm 12 November 2026, the onm b9 13 November, onm3 15 November; the files of these
+# runs give groups/generated/<model>-sums.json byte for byte), copied here by a script, every number as written.  The
+# ten-loop four-point orders of onm and onm3, made on a CPU cluster, are not here: their cost is in the summary.txt
+# of orders/onm/ and orders/onm3/, that of U(n) x U(m) in gsums/UnxUm/summary.txt.  Columns: model, order, classes,
+# threads, wall_s (the count: "counted in"), wall_all_s (with the reading and the writing: "in all"), contraction_s
+# and projection_s (the time of the threads in each step, summed over them), thread_s = contraction_s +
+# projection_s (added by the script: the core seconds of the order).  The time of a thread is wall-clock time, which
+# exceeds its CPU time when the machine is loaded; the summaries of the cluster runs give CPU time (getrusage).
+# groups/paper.py takes both, per order, as the cost of the weights and quotes them as CPU hours, to two significant
+# digits.
+model	order	classes	threads	wall_s	wall_all_s	contraction_s	projection_s	thread_s
+cubic	b1	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	b2	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	b3	6	4	0.0	0.0	0.0	0.0	0.0
+cubic	b4	19	4	0.0	0.0	0.0	0.0	0.0
+cubic	b5	96	4	0.1	0.1	0.2	0.0	0.2
+cubic	b6	502	4	0.3	0.3	0.9	0.2	1.1
+cubic	b7	3150	4	1.9	2.0	5.9	1.0	6.9
+cubic	b8	21689	4	12.9	13.9	41.9	6.9	48.8
+cubic	b9	166047	4	134.8	145.3	448.8	63.0	511.8
+cubic	b10	1377678	4	1959.7	2074.5	6761.3	761.0	7522.3
+cubic	h2	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	h3	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	h4	4	4	0.0	0.0	0.0	0.0	0.0
+cubic	h5	11	4	0.0	0.0	0.0	0.0	0.0
+cubic	h6	50	4	0.0	0.0	0.0	0.0	0.0
+cubic	h7	209	4	0.1	0.1	0.2	0.0	0.2
+cubic	h8	1157	4	0.4	0.5	1.3	0.2	1.5
+cubic	h9	6776	4	2.6	2.8	8.2	1.0	9.2
+cubic	h10	46102	4	21.3	23.3	69.9	8.2	78.1
+cubic	c1	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	c2	1	4	0.0	0.0	0.0	0.0	0.0
+cubic	c3	2	4	0.0	0.0	0.0	0.0	0.0
+cubic	c4	5	4	0.0	0.0	0.0	0.0	0.0
+cubic	c5	16	4	0.0	0.0	0.0	0.0	0.0
+cubic	c6	62	4	0.1	0.1	0.1	0.0	0.1
+cubic	c7	265	4	0.1	0.1	0.3	0.1	0.4
+cubic	c8	1387	4	0.4	0.5	1.3	0.1	1.4
+cubic	c9	8038	4	2.6	2.9	8.4	1.0	9.4
+cubic	c10	53397	4	22.4	25.0	74.1	8.3	82.4
+onm	b1	1	4	0.0	0.0	0.0	0.0	0.0
+onm	b2	1	4	0.0	0.0	0.0	0.0	0.0
+onm	b3	6	4	0.0	0.0	0.0	0.0	0.0
+onm	b4	19	4	0.1	0.1	0.1	0.0	0.1
+onm	b5	96	4	0.3	0.3	0.8	0.1	0.9
+onm	b6	502	4	2.3	2.4	8.2	0.5	8.7
+onm	b7	3150	4	26.4	27.0	98.7	4.4	103.1
+onm	b8	21689	4	390.3	397.3	1504.2	40.7	1544.9
+onm	b9	166047	2	9658.1	9708.4	18911.7	285.0	19196.7
+onm	h2	1	4	0.0	0.0	0.0	0.0	0.0
+onm	h3	1	4	0.0	0.0	0.0	0.0	0.0
+onm	h4	4	4	0.0	0.0	0.0	0.0	0.0
+onm	h5	11	4	0.0	0.0	0.0	0.0	0.0
+onm	h6	50	4	0.1	0.1	0.2	0.0	0.2
+onm	h7	209	4	0.3	0.4	1.0	0.0	1.0
+onm	h8	1157	4	2.4	2.7	8.2	0.3	8.5
+onm	h9	6776	4	18.5	20.5	67.4	1.9	69.3
+onm	h10	46102	4	236.4	254.5	889.0	16.5	905.5
+onm	c1	1	4	0.0	0.0	0.0	0.0	0.0
+onm	c2	1	4	0.0	0.0	0.0	0.0	0.0
+onm	c3	2	4	0.0	0.0	0.0	0.0	0.0
+onm	c4	5	4	0.0	0.0	0.0	0.0	0.0
+onm	c5	16	4	0.0	0.0	0.0	0.0	0.0
+onm	c6	62	4	0.0	0.0	0.1	0.0	0.1
+onm	c7	265	4	0.3	0.4	1.2	0.0	1.2
+onm	c8	1387	4	2.1	2.4	7.3	0.3	7.6
+onm	c9	8038	4	22.4	24.6	82.4	2.1	84.5
+onm	c10	53397	4	262.9	284.5	994.1	16.3	1010.4
+onm3	b1	1	2	0.1	0.1	0.0	0.0	0.0
+onm3	b2	1	2	0.1	0.1	0.0	0.0	0.0
+onm3	b3	6	2	0.2	0.2	0.1	0.0	0.1
+onm3	b4	19	2	0.2	0.2	0.3	0.0	0.3
+onm3	b5	96	2	1.3	1.3	2.3	0.1	2.4
+onm3	b6	502	2	9.5	9.6	17.4	1.0	18.4
+onm3	b7	3150	2	105.7	106.7	198.3	9.5	207.8
+onm3	b8	21689	2	1056.4	1063.7	2036.1	55.1	2091.2
+onm3	b9	166047	4	4553.0	4591.7	17809.6	278.1	18087.7
+onm3	h2	1	2	0.0	0.0	0.0	0.0	0.0
+onm3	h3	1	2	0.0	0.0	0.0	0.0	0.0
+onm3	h4	4	2	0.0	0.0	0.0	0.0	0.0
+onm3	h5	11	2	0.0	0.0	0.0	0.0	0.0
+onm3	h6	50	2	0.0	0.1	0.1	0.0	0.1
+onm3	h7	209	2	0.3	0.4	0.5	0.0	0.5
+onm3	h8	1157	2	3.1	3.4	5.5	0.2	5.7
+onm3	h9	6776	2	32.6	34.7	59.8	1.6	61.4
+onm3	h10	46102	2	421.0	440.4	793.5	13.8	807.3
+onm3	c1	1	2	0.0	0.0	0.0	0.0	0.0
+onm3	c2	1	2	0.0	0.0	0.0	0.0	0.0
+onm3	c3	2	2	0.0	0.0	0.0	0.0	0.0
+onm3	c4	5	2	0.0	0.0	0.0	0.0	0.0
+onm3	c5	16	2	0.0	0.0	0.0	0.0	0.0
+onm3	c6	62	2	0.1	0.1	0.1	0.0	0.1
+onm3	c7	265	2	0.5	0.5	0.8	0.0	0.8
+onm3	c8	1387	2	4.3	4.6	7.6	0.3	7.9
+onm3	c9	8038	2	45.3	47.7	83.4	2.2	85.6
+onm3	c10	53397	2	601.9	623.1	1134.2	20.1	1154.3

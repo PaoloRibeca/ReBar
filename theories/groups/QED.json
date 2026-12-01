@@ -1,0 +1,28 @@
+{
+ "name": "QED with n_f flavours",
+ "statement": "n_f fermion flavours psi_f of equal charge, one oriented strand in the flavour space (the arrow of the fermion flow), the photon A with no strand; the vertex e psibar_f psi_f A is diagonal in flavour, so that every closed fermion loop is a closed flavour strand, a factor n_f; the charge e is a coupling. No signs of closed fermion loops, no Lorentz structure. Flavours of different charges are not described (they would need one field per charge).",
+ "constants": {},
+ "spaces": {"flavour": {"dimension": "n_f", "oriented": true}},
+ "fields": {
+  "psi": {"strands": [["f", "flavour", "in"]]},
+  "psibar": {"strands": [["f", "flavour", "out"]]},
+  "A": {"strands": []}
+ },
+ "tensors": {
+  "delta_psi": {"legs": ["psi", "psibar"], "terms": [["1", ["0 1"]]]},
+  "photon": {"legs": ["A", "A"], "terms": [["1", []]]},
+  "vertex": {"legs": ["psi", "psibar", "A"], "terms": [["e", ["0 1"]]]},
+  "delta_psiA": {"legs": ["psi", "psibar", "A"], "terms": [["1", ["0 1"]]]},
+  "one4": {"legs": ["A", "A", "A", "A"], "terms": [["1", []]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["vertex"],
+ "propagators": ["delta_psi", "photon"],
+ "bases": [
+  {"name": "fermion two-point", "structures": ["delta_psi"]},
+  {"name": "photon two-point", "structures": ["photon"]},
+  {"name": "vertex", "structures": ["delta_psiA"]},
+  {"name": "four-photon", "structures": ["one4"]},
+  {"name": "vacuum", "structures": ["one"]}
+ ]
+}

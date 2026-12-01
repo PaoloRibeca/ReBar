@@ -1,0 +1,86 @@
+{
+ "format": "rebar-rules 1",
+ "theory": "phi4-zm",
+ "title": "The massive O(N) phi^4 theory at zero momentum: the graphs of Gamma^(2), Gamma^(4) and Gamma^(2,1) of the RG functions",
+ "reference": "papers/ten-loop (Methods: S = int [(1/2)(d phi)^2 + (1/2) m0^2 phi^2 + (lambda0/4!)(phi^2)^2]); graphs/README.md (S_G = E!/|Aut G|); the lists graphs/lists/<L>-loop-<E> (GAU strings) and integrators/tropical/data/lists/gamma<E>_L<L>.txt (Nickel indices)",
+ "notes": [
+  "The vertices of a graph are the quartic vertices (point colour g4); the external legs are 1-valent points of colour ext",
+  "in the neutral form (one per leg, each joined to its vertex by one G line); the phi^2 insertion of Gamma^(2,1) is a",
+  "2-valent source m2.  Every line is the free massive propagator G.  The lists of this theory carry the Nickel index,",
+  "which the neutral identifier converts to and from (theories/IDENTIFIER.md Sec. 5.3, identifier.py)."
+ ],
+ "symbols": {
+  "g": "the coupling, one power per quartic vertex (lambda0 of the ten-loop paper)",
+  "N": "the number of components of phi"
+ },
+ "expansion": {"parameter": "g", "relative_order": {"symbol": "g", "power_of_parameter": 1, "sign": 1}, "max_order": 11},
+ "fields": {
+  "phi": {"name": "phi", "components": [[1, "1"]], "line": "G", "style": "solid", "description": "the N-component field"}
+ },
+ "points": {
+  "g4": {"weight": "1", "description": "a quartic vertex (filled dot)", "indexed": 0, "shape": "filled-dot"},
+  "m2": {"weight": "1", "description": "the phi^2 insertion of Gamma^(2,1): a 2-valent point (cross)", "indexed": 0, "shape": "cross"},
+  "ext": {"weight": "1", "description": "the end of an external (amputated) leg: a 1-valent point; 'e' of the Nickel index", "indexed": 0, "shape": "open-dot"}
+ },
+ "lines": {
+  "G": {"kind": "propagator", "field": "phi", "weight": "G(p)", "description": "the free massive propagator 1/(p^2 + m^2); a line of the Nickel index", "style": "solid"}
+ },
+ "elements": {
+  "g4": {"order": 1, "factor": {"rational": "-1/24"}, "points": ["g4"], "legs": [["phi", 0], ["phi", 0], ["phi", 0], ["phi", 0]], "pairs": [], "links": [], "translation_invariant": true, "implemented": ["graphs/topologies/topologies.cpp (valence 4, the phi^4 mode)", "integrator (the lists of integrators/tropical/data/lists)"]}
+ },
+ "sources": {
+  "ext": {"points": ["ext"], "legs": [["phi", 0]], "external_index": "a", "translation_invariant": true, "shape": "open-dot",
+          "implemented": ["graphs/topologies/topologies.cpp:624-684 (legs -> e of the Nickel index)", "graphs/tools/gaugraph.py:519-570"]},
+  "m2": {"points": ["m2"], "legs": [["phi", 0], ["phi", 0]], "pairs": [[0, 1]], "external_index": null, "translation_invariant": true, "shape": "cross",
+         "implemented": ["graphs/topologies (the 2-point lists with the insertion: Gamma^(2,1) sum rule, graphs/tools/sumrule_check.py)"]}
+ },
+ "symmetry_factor": {
+  "convention": "labelled-sources",
+  "statement": "coefficient of a graph = sum over the Wick contractions of exp(sum of elements) with E distinguishable external legs, each counted once, with 1/m! per m repeated vertices: S_G = E!/|Aut G| (|Aut G| the automorphisms of the graph with its legs permutable), graphs/README.md",
+  "sources_distinguishable": true,
+  "repeated_elements": "1/m!",
+  "equals": "S_G = E!/|Aut G| of graphs/ and of the integrator's lists; gaugraph.weight() = E! link(A)/((4!)^V |Aut_V|) (GAU's globalSymmetryFactor) is the same number",
+  "implemented": ["graphs/topologies/topologies.cpp:692-693,715", "graphs/tools/gaugraph.py:400-424 (weight)", "graphs/tools/sumrules.py"]
+ },
+ "group": {
+  "name": "O(N)", "rule": "symmetrised-tensor",
+  "statement": "every quartic vertex carries S_abcd = (delta_ab delta_cd + delta_ac delta_bd + delta_ad delta_bc)/3, every G line a delta, every closed index loop gives N; the coefficients of the remaining external structures are summed",
+  "tensor": "S_abcd = (delta_ab delta_cd + delta_ac delta_bd + delta_ad delta_bc)/3",
+  "closed_loop": [[1, "1"]],
+  "polynomial_variable": "N",
+  "implemented": ["graphs/tools/gaugraph.py:426-477 (on_factor, GAU's symmetrizedONPolynomial)", "graphs/tools/sumrules.py"]
+ },
+ "decorations": {},
+ "identifier": {
+  "form": "nickel",
+  "points_are": "the vertices of the graph, with the external legs as 1-valent ext points in the neutral form; the lists carry the Nickel index (per vertex 'e' per leg, then the labels >= its own of its neighbours once per line, '|' between vertices; the minimum over the labellings with '|' < 'e' < digits < letters)",
+  "notes": "neutral <-> Nickel: theories/identifier.py (from_nickel, to_nickel), tested on the lists by idcheck.py; IDENTIFIER.md Sec. 5.3"
+ },
+ "glyphs": {
+  "file": null,
+  "description": "The FeynCAD primitives of the phi^4 graphs, for theories/drawgraph.py --rules theories/phi4-zm.json (no figure of the papers is drawn from them yet): a quartic vertex a filled dot, the phi^2 insertion a cross, the end of an external leg bare (no decoration), the propagator a plain line.",
+  "lines": {
+   "G": {"feyncad": "plain,width=1thin,foreground=black,rubout=1"}
+  },
+  "points": {
+   "g4": {"feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=1thin,decoration.fill=1,decoration.angle=0,foreground=black,background=black"},
+   "m2": {"feyncad": "decoration.shape=cross,decoration.size=4.2thin,decoration.border=1thin,decoration.fill=1,decoration.angle=45,foreground=black,background=black"},
+   "ext": {"feyncad": null}
+  },
+  "roles": {},
+  "labels": {
+   "vertex": "x_k for the vertex k of the identifier (the ext vertices included)",
+   "index_letters": [],
+   "size": "\\scriptstyle"
+  }
+ },
+ "implementations": [
+  {"program": "graphs/topologies/topologies.cpp", "role": "the generator of the lists and their canonical forms (bare shape; Nickel indices with -N)", "reads_rules": false},
+  {"program": "graphs/tools/gaugraph.py", "role": "GAU strings, Nickel indices, S_G, the O(N) tensor factor", "reads_rules": false},
+  {"program": "theories/identifier.py", "role": "the neutral identifier of a graph of these lists and its conversion to and from the Nickel index", "reads_rules": true}
+ ],
+ "functions": {
+  "Gamma4": {"sources": ["ext", "ext", "ext", "ext"], "selection": "1PI", "selfloops": false, "description": "the four-point vertex function: the lists gamma4_L<L> (L = V - 1 loops)"},
+  "Gamma2": {"sources": ["ext", "ext"], "selection": "1PI", "selfloops": false, "description": "the two-point vertex function: the lists gamma2_L<L> (L = V loops)"}
+ }
+}

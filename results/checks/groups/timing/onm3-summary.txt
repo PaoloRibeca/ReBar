@@ -1,0 +1,4 @@
+# onm3 (checked form), run-checked.sh wall time of this run 108 s
+# order	chunks done/all	classes	failed	pass-2 chunks	CPU s	largest RSS MB	checks ok/failed
+b7	1/1	3150	0	0	23.45	112	n1 3150/0 v0 3150/0
+b8	4/4	21689	0	0	322.67	297	n1 21689/0 v0 21689/0

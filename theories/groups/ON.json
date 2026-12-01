@@ -1,0 +1,23 @@
+{
+ "name": "O(N)",
+ "statement": "The O(N) vector model: one real field phi_a, a = 1..N, one strand in the vector space; the quartic vertex u S_abcd, S_abcd = (delta_ab delta_cd + delta_ac delta_bd + delta_ad delta_bc)/3 (u = g/8pi as in the ledger); a closed strand gives N. The four-point graphs are read on S after the symmetrization over the legs (the sum of the coefficients of the three pairings), the two-point graphs on delta_ab: at N = 1 every graph has factor u^V, and S_G times the coefficient of u^V is the ledger's O(N) weight polynomial (groups/classes.py, graphs/tools/gaugraph.py on_factor).",
+ "constants": {},
+ "spaces": {"V": {"dimension": "N"}},
+ "fields": {"phi": {"strands": [["a", "V"]]}},
+ "tensors": {
+  "delta": {"legs": ["phi", "phi"], "terms": [["1", ["0 1"]]]},
+  "S": {"legs": ["phi", "phi", "phi", "phi"],
+        "terms": [["1/3", ["0 1", "2 3"]], ["1/3", ["0 2", "1 3"]], ["1/3", ["0 3", "1 2"]]]},
+  "phi4": {"legs": ["phi", "phi", "phi", "phi"], "sum": [["u", "S"]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["phi4"],
+ "propagators": ["delta"],
+ "nickel": "phi4",
+ "bases": [
+  {"name": "four-point", "structures": ["S"], "symmetrize": true},
+  {"name": "two-point", "structures": ["delta"], "symmetrize": true},
+  {"name": "vacuum", "structures": ["one"]}
+ ],
+ "implemented": ["graphs/tools/gaugraph.py (on_factor)", "groups/src/cubic.cpp at v = 0"]
+}

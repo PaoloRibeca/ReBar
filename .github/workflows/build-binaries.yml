@@ -46,9 +46,9 @@ jobs:
           set -e
           dir=$(ls -d releases/ReBar-*-Linux-x86_64)
           cat "$dir/VERSION"
-          "$dir/rebar_gpu" version
+          "$dir/rebar-integrate.tropical-gpu" version
           mkdir -p /tmp/topologies-test && "$dir/topologies" -E 4 -V 3 -N -o /tmp/topologies-test | head -3
-          "$dir/rebar_cpu" run --kind b --loops 3 --gen --pilot 4096 --samples 1e6 --seed 1 --out /tmp/b3.json > /dev/null
+          "$dir/rebar-integrate.tropical-cpu" run --kind b --loops 3 --gen --pilot 4096 --samples 1e6 --seed 1 --out /tmp/b3.json > /dev/null
           grep -o '"version": *"[^"]*"\|"build": *"[^"]*"' /tmp/b3.json | head -2
           ls -l releases/*.tar.xz
 

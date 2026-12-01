@@ -39,11 +39,12 @@ the run file of every contribution is in the ledger's run archive, and what the 
 | `2026-10-21-cpu-gentime` | 21 October 2026, the generator on one Xeon 8568Y+ node, idle | the graph lists of Table II regenerated and timed, seven to ten loops; every list identical to the stored one | not in the ledger (no integrals) |
 | `2026-10-22-cpu-build11` | 22 October 2026, `rebar_cpu info` on one Xeon 9242 node | the class builds of samples of the eleven-loop $\Gamma^{(2)}$ list (int2, int2d, e22) and of the ten-loop $\Gamma^{(4)}$ list (int4, e20): the build cost of route B at the eleventh order | not in the ledger (no samples) |
 | `2026-10-22-cpu-growtime` | 22 October 2026, the vertex-insertion generator (`grow`, now `topologies`) on one Xeon 9242 node | the lists of seven to ten loops regenerated and timed on one core; the $\Gamma^{(2)}$ lists to twelve loops and the $\Gamma^{(4)}$ list at eleven on 96 threads, with their sum rules | not in the ledger (no integrals) |
+| `2026-11-14-cpu-unum-gsums` | 14 November 2026, the package `rebar-unum-gsums-2026-11-13b` (the engine of `groups/src`, single-threaded processes under a memory cap) on a CPU cluster, 191 core-hours | the $U(n)\times U(m)$ weights of every class of b1–b10, h2–h10, c1–c10, $n$ and $m$ symbolic, summed per order; no class failed | not in the ledger (the sums: [`checks/groups/gsums/UnxUm/`](checks/README.md)) |
 
 ## `coefficients/`: snapshots of the derived series
 
 `make -C series` regenerates, from the ledger, the route-B runs of [`checks/`](checks/README.md) and
-`integrator/tools/refs.py`, the files of `series/generated/` and `paper/generated/`
+`integrators/tropical/tools/refs.py`, the files of `series/generated/` and `paper/generated/`
 ([`../series/README.md`](../series/README.md)). A snapshot copies them under the date of the ledger they come from, so
 that the numbers of a version of the paper can be found again after the ledger has moved on:
 

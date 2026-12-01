@@ -5,7 +5,7 @@
     G2, G3): reads plain phi^4 graphs as GAU strings (the format of
     graphs/lists, e.g. "6(.2 1^2.2 1^6.1 1^2)") or as Nickel indices
     (the first tab-separated field containing '|', as rebar reads
-    integrator/data/lists), and for every graph computes the structure
+    integrators/tropical/data/lists), and for every graph computes the structure
     (vertex degrees, connectedness, one-particle irreducibility, loops,
     legs, self-loops), the order of its automorphism group at the level of
     half-edges with unlabelled legs, |Aut G| = |Aut_V| prod_(i<j) m_ij!
@@ -20,7 +20,7 @@
     its O(N) factor by closed index loops (by a transfer matrix over the
     vertices, see OnCount) and prints their sums by (legs, vertices, |Aut
     G|); --on-out FILE writes the counts of every graph in input order (as
-    integrator/tools/lists/listcheck does).
+    integrators/tropical/tools/lists/listcheck does).
     It is a compiled companion of gaugraph.py for the 9- and 10-loop lists
     (1.6 million graphs), which the Python tools would take hours to scan;
     checks/G1 verifies that both give the same Nickel indices and weights

@@ -8,13 +8,15 @@ $\Rbar$-subtracted parametric integral of every graph. At $N=1$ the new coeffici
 \newrelmin\ and \newrelmax; they agree with the large-$N$ limit and with the large-order behaviour, and at the ninth and
 tenth orders with the independent route B, within its coarser precision. Through seven loops the per-order sums
 reproduce the published ones, and the eighth-order coefficients of $\eta$ and $\nu$ are now \etaEightGain\ and
-\nuEightGain\ times more precise than before.
+\nuEightGain\ times more precise than before. The integrals do not depend on the symmetry group: with the weights of
+the cubic, $O(n)\times O(2)$, $O(n)\times O(3)$ and $U(n)\times U(m)$ models they give the RG functions of these models
+to the same orders.
 
 The design goal, a cost that grows slowly with the order, is met: from seven loops on, the time needed to integrate an
 order to a fixed relative precision grows by a factor of \costgrowthrange\ per loop on average, whereas the number of graphs grows
 factorially. The bottleneck is now the construction of the integrands, which grows faster than the number of graphs and at the
 tenth order already costs more than the sampling. A sampler that draws graphs and points together, without enumerating
-the graphs, as the global tropical sampler of Ref.~\cite{Borinsky2025global} does for unsubtracted integrands, would
+the graphs, as the global tropical sampler of \cite{Borinsky2025global} does for unsubtracted integrands, would
 remove it once extended to the forest-subtracted integrands used here.
 
 The resummed exponents are limited by the resummation, not by the coefficients: the statistical errors are at most
@@ -22,6 +24,21 @@ The resummed exponents are limited by the resummation, not by the coefficients: 
 for $\omega$ at $N=3$, point to the non-analyticity of the RG functions at the fixed point. More orders, or resummations
 that account for this non-analyticity, are needed to go further.
 
-Every per-class result is pooled in a public ledger, from which the generated numbers of this paper are rebuilt and
-checked (Appendix~\ref{app:reproducibility}). Further runs can be contributed and folded into it exactly, and a new
-order needs only its graph list and computing time.
+Resummed at ten loops, the cubic model gives $N_c=\grpResNc$, so that the $O(3)$ fixed point is unstable,
+with $\omega_2=\grpResOmegaOthree$, and from six to ten loops the errors of $N_c$ and of the cubic fixed point for $N=3$ fall by
+factors of \grpResGainNc\ and \grpResGainFp; the remaining difference from the $\varepsilon$ expansion, \grpResPullEps\
+combined standard deviations in $N_c$, is a reminder that the errors of the resummation are not good estimators of its
+systematic error. The other fixed points of interest, of the randomly
+diluted Ising model and the chiral ones of the $O(2)\times O(2)$ and $O(3)\times O(2)$ models, lie where the series are not
+Borel summable.
+The series of these models now reach further: those of the cubic model, and with them those of the diluted Ising
+model, and those of $O(n)\times O(2)$, ten loops. Those of $U(n)\times U(m)$, also to ten loops, agree with the published
+ones through five loops (at six loops the $\beta$ functions differ, as for the cubic model) and extend the pseudo-$\varepsilon$ expansion of its marginal $n^+(m,3)$ by \grpCPnew\ terms, giving
+$n^+(2,3)=\grpFpNplus$. Resummed in the same way as the cubic model, these series confirm the fixed points that lie
+where they are Borel summable, and do not confirm at \grpFpPVUnselected\ loops the stable fixed point of $U(2)\times
+U(2)$ found at six; the fixed points outside that region are left to future work.
+
+Every per-class result is pooled in a public ledger, in the repository ReBar
+(\url{https://github.com/PaoloRibeca/ReBar}), from which the generated numbers of this paper are rebuilt and checked
+(Appendix~\ref{app:reproducibility}). Further runs can be contributed and folded into it exactly; a new order needs
+only its graph list and computing time, and another quartic theory with one mass only the weights of its graphs.

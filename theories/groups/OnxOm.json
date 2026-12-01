@@ -1,0 +1,33 @@
+{
+ "name": "O(n) x O(m)",
+ "statement": "The O(n) x O(m) model (Pelissetto, Rossi and Vicari, PRB 63 (2001) 140414): the bifundamental phi_(a i), a = 1..n spin, i = 1..m flavour, two strands; the quartic vertex u E_u + v E_v (u, v = g/8pi as in the ledger), E_u = (1/3) sum_P d^s_P d^f_P the S of O(nm), B = (1/6) sum_(P != Q) d^s_P d^f_Q and E_v = B - E_u, P and Q the pairings of the four legs on the spin and flavour strands; a closed spin strand gives n, a closed flavour strand m (m = 2 for the frustrated magnets: --set m=2). The four-point graphs are read on E_u and E_v after the symmetrization over the legs, the two-point graphs on delta_ab delta_ij; with m = 2 the coefficient of u^(V-r) v^r n^j is the weight w(t', r, j) of groups/src/onm.cpp (t' = 0 for E_u and delta, 1 for E_v). At v = 0 this is O(N) with N = n m.",
+ "constants": {},
+ "spaces": {"S": {"dimension": "n"}, "F": {"dimension": "m"}},
+ "fields": {"phi": {"strands": [["s", "S"], ["f", "F"]]}},
+ "tensors": {
+  "delta": {"legs": ["phi", "phi"], "terms": [["1", ["0.s 1.s", "0.f 1.f"]]]},
+  "E_u": {"legs": ["phi", "phi", "phi", "phi"], "terms": [
+   ["1/3", ["0.s 1.s", "2.s 3.s", "0.f 1.f", "2.f 3.f"]],
+   ["1/3", ["0.s 2.s", "1.s 3.s", "0.f 2.f", "1.f 3.f"]],
+   ["1/3", ["0.s 3.s", "1.s 2.s", "0.f 3.f", "1.f 2.f"]]]},
+  "B": {"legs": ["phi", "phi", "phi", "phi"], "terms": [
+   ["1/6", ["0.s 1.s", "2.s 3.s", "0.f 2.f", "1.f 3.f"]],
+   ["1/6", ["0.s 1.s", "2.s 3.s", "0.f 3.f", "1.f 2.f"]],
+   ["1/6", ["0.s 2.s", "1.s 3.s", "0.f 1.f", "2.f 3.f"]],
+   ["1/6", ["0.s 2.s", "1.s 3.s", "0.f 3.f", "1.f 2.f"]],
+   ["1/6", ["0.s 3.s", "1.s 2.s", "0.f 1.f", "2.f 3.f"]],
+   ["1/6", ["0.s 3.s", "1.s 2.s", "0.f 2.f", "1.f 3.f"]]]},
+  "E_v": {"legs": ["phi", "phi", "phi", "phi"], "sum": [["1", "B"], ["-1", "E_u"]]},
+  "phi4": {"legs": ["phi", "phi", "phi", "phi"], "sum": [["u", "E_u"], ["v", "E_v"]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["phi4"],
+ "propagators": ["delta"],
+ "nickel": "phi4",
+ "bases": [
+  {"name": "four-point", "structures": ["E_u", "E_v"], "symmetrize": true},
+  {"name": "two-point", "structures": ["delta"], "symmetrize": true},
+  {"name": "vacuum", "structures": ["one"]}
+ ],
+ "implemented": ["groups/src/onm.cpp (m fixed, default 2)"]
+}

@@ -25,10 +25,10 @@
 
 Claim (paper, Sec. III A, Table tab:validation): the sums B_L, H_L, C_L at L = 3-7 (N = 1), pooled class by class
 from the ledger, agree with the values derived from Phi4tools' series (Sberveglieri and Spada, JHEP 05 (2024) 073)
-through the Callan-Symanzik relations (integrator/tools/refs.py), within the combined errors.
+through the Callan-Symanzik relations (integrators/tropical/tools/refs.py), within the combined errors.
 
 Inputs: the pooled classes (series/rebar_ledger.py iter_classes) and orders.json for b3-b7, h3-h7, c3-c7;
-integrator/tools/refs.py (through
+integrators/tropical/tools/refs.py (through
 series/rebar_ledger.py references()); papers/ten-loop/generated/validation.tex (the table body).
 What runs: every order sum is recomputed from its pooled classes, the pull z = (sum - ref)/sqrt(err^2 + ref_err^2)
 is formed, and the 15 pulls are summarised (mean, standard deviation, chi^2 = sum z^2 and its p-value, signs).

@@ -25,22 +25,22 @@
 """G4 -- weights and O(N) polynomials equal the 2003 implementation's on all graphs with L <= 5 and its four-loop tables.
 
 Claim (paper, Sec. II B 1 "Weights" and II B 3): every graph carries S_G = T_G(N) E!/|Aut G|; the weights and O(N)
-polynomials of rebar (integrator/src/graph.cpp: aut_order, sym_factor, on_factor) equal those of the independent
+polynomials of rebar (integrators/tropical/src/graph.cpp: aut_order, sym_factor, on_factor) equal those of the independent
 implementation of the thesis and of GAU (Ribeca 2003, Guida and Ribeca 2006) on all graphs with L <= 5 of its lists
 and on all 47 graphs of its four-loop tables.
 
 Inputs: graphs/lists/<L>-loop-2, <L>-loop-4 for L = 1-5 (the regenerated lists: 260 graphs, of which 251 were in
 GAU's stored lists; the other 9 are the self-loop graphs that the 2003 colouring defect lost); results/checks/gau/
 beta.specs (GAU's four-loop tables: label, weight and O(N) polynomial printed by GAU itself, 2005);
-integrator/data/lists/gamma4_L1-5.txt, gamma2_L1-5_with_selfloops.txt.
+integrators/tropical/data/lists/gamma4_L1-5.txt, gamma2_L1-5_with_selfloops.txt.
 What runs:
   (a) GAU's weight formula (globalSymmetryFactor) and O(N) contraction (symmetrizedONPolynomial), as transcribed
       in graphs/tools/gaugraph.py, on every graph with L <= 5, against rebar's own values for the same Nickel index
-      (integrator/tools/lists/listcheck, compiled with src/graph.cpp: |Aut| at the half-edge level and the integer
+      (integrators/tropical/tools/lists/listcheck, compiled with src/graph.cpp: |Aut| at the half-edge level and the integer
       pairing counts of on_factor), in exact arithmetic;
   (b) the 47 D20/D40 entries of beta.specs with L >= 1: each matched by its canonical GAU string to a graph of our
       lists, GAU's printed weight and O(N) polynomial against rebar's (and gaugraph's);
-  (c) `rebar_cpu gen` regenerates the lists gamma4_L1-5.txt, gamma2_L2-5.txt and gamma2_L1-5_with_selfloops.txt (its
+  (c) `rebar-integrate.tropical-cpu gen` regenerates the lists gamma4_L1-5.txt, gamma2_L2-5.txt and gamma2_L1-5_with_selfloops.txt (its
       S column is sym_factor) byte for byte.
 PASS: every weight and every O(N) coefficient equal (exactly) in (a) and (b), all 47 entries matched, (c) identical.
 """
@@ -136,11 +136,11 @@ def main():
             st, so, se = C.run([exe, "gen", "--legs", str(legs), "--loops", str(L)] + (["--selfloops"] if sl else []))
             ntot += 1
             nsame += st == 0 and so == open(os.path.join(C.LISTS, name)).read()
-        print("(c) rebar_cpu gen regenerates %d of %d lists byte for byte (gamma4_L1-5, gamma2_L2-5, gamma2_L1-5_with_selfloops)" % (nsame, ntot))
+        print("(c) rebar-integrate.tropical-cpu gen regenerates %d of %d lists byte for byte (gamma4_L1-5, gamma2_L2-5, gamma2_L1-5_with_selfloops)" % (nsame, ntot))
         ok = ok and nsame == ntot
     else:
-        print("(c) no CPU binary: rebar_cpu gen not run")
-    summary = "%d graphs with L <= 5 and %d beta.specs entries: weights and O(N) polynomials equal; rebar_cpu gen %d/%d lists identical" % (
+        print("(c) no CPU binary: rebar-integrate.tropical-cpu gen not run")
+    summary = "%d graphs with L <= 5 and %d beta.specs entries: weights and O(N) polynomials equal; rebar-integrate.tropical-cpu gen %d/%d lists identical" % (
         len(graphs), entries, nsame, ntot)
     C.verdict("G4", ok, summary, skip=None if exe else "the CPU binary for (c)")
 

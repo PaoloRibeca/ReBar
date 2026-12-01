@@ -521,23 +521,29 @@ def report(table, Ns, ndraw, seed):
             if N in BENCHMARKS[src]:
                 L.append("  %-6s " % src + "  ".join("%s %s" % (f, BENCHMARKS[src][N][f][2]) for f in FUNCS
                                                      if f in BENCHMARKS[src][N]))
+    L.append("\nthe numbers the text quotes as bounds (exponents.tex): the largest value, the bound (rounded up)")
+    for name, (x, s) in sorted(bounds(table, Ns).items()):
+        L.append("  %-16s %.3g  %s" % (name, x, s))
     return "\n".join(L) + "\n"
 
 
 # ---------------------------------------------------------------------------------------- the paper's fragment
-def fmt(v, e, nd=2):
-    return RL.fmt_ve(v, e, nd)
+def fmt(v, e):
+    return RL.fmt_err(v, e)
 
 
 NUMS = ("zero", "one", "two", "three", "four")
 
 
-def sci(x, digits=1):
-    """2.3e-4 -> '2\\times10^{-4}' (math mode, no $)"""
+def sci(x, digits=1, up=False):
+    """2.3e-4 -> '2\\times10^{-4}' (math mode, no $); up: a bound, x > 0 rounded up (2.3e-4 -> '3\\times10^{-4}')"""
     if x == 0:
         return "0"
     e = int(math.floor(math.log10(abs(x))))
-    m = round(x / 10 ** e, digits - 1)
+    if up:
+        m = math.ceil(x / 10 ** e * 10 ** (digits - 1) - 1e-9) / 10 ** (digits - 1)
+    else:
+        m = round(x / 10 ** e, digits - 1)
     if abs(m) >= 10:
         m /= 10; e += 1
     return ("%.*f" % (digits - 1, m)) + "\\times10^{%d}" % e
@@ -552,9 +558,49 @@ def signed(x):
     return "0.0" if t in ("+0.0", "-0.0") else t
 
 
-def ratio(x):
-    """0.104 -> '0.1', 8.3e-4 -> '8\\times10^{-4}' (math mode)"""
-    return "%.1g" % x if x >= 0.01 else sci(x)
+def ratio_bound(x):
+    """a ratio quoted as a bound, rounded up: from 0.01 on to two significant digits (0.104 -> '0.11'), below to one
+    (8.3e-4 -> '9\\times10^{-4}') (math mode)"""
+    if x < 0.01:
+        return sci(x, up=True)
+    e = int(math.floor(math.log10(x))) - 1
+    return "%.*f" % (max(-e, 0), math.ceil(x / 10 ** e - 1e-9) * 10 ** e)
+
+
+def percent_bound(x):
+    """a relative difference quoted as a bound, in per cent rounded up: 0.036 -> '4\\%'"""
+    return "%d\\%%" % math.ceil(100 * x - 1e-9)
+
+
+def bounds(table, Ns):
+    """the numbers the text quotes as bounds ("at most", "within"): {macro: (the largest value, the bound printed)}"""
+    main_rows = [(N, t) for N in Ns for t in ("b", "c", "d")]
+    F = {"ustar": "Ustar", "nu": "Nu", "eta": "Eta", "omega": "Omega"}
+    out = {}
+    for f in FUNCS:
+        x = max(table[k][f]["stat"] for k in main_rows)
+        out["rsStatMax%s" % F[f]] = (x, sci(x, up=True))
+    x = max(table[k][f]["stat"] / table[k][f]["total"] for k in main_rows for f in FUNCS)
+    out["rsStatRatio"] = (x, ratio_bound(x))
+    x = max(table[(N, "a")][f]["stat"] / table[(N, "a")][f]["total"] for N in Ns for f in FUNCS)
+    out["rsStatRatioA"] = (x, ratio_bound(x))
+    if "lin" in table:
+        x = max(abs(table["lin"][f] / table[(1, "d")][f]["stat"] - 1) for f in FUNCS)
+        out["rsLinDev"] = (x, percent_bound(x))
+    if "class" in table:
+        cs, cf = table["class"]
+        x = max(abs(y - 1) for y in list(cs.values()) + list(cf.values()))
+        out["rsClassDev"] = (x, percent_bound(x))
+    x = max(abs(table[(N, "a")][f]["value"] - table[(N, "b")][f]["value"]) for N in Ns for f in FUNCS)
+    out["rsABdiff"] = (x, sci(x, up=True))
+    x = max(abs(table[(N, "a")][f]["value"] - table[(N, "b")][f]["value"]) / table[(N, "b")][f]["total"]
+            for N in Ns for f in FUNCS)
+    out["rsABmax"] = (x, sci(x, up=True))
+    x = max(abs(table[(N, "d")]["eta_wide"]["value"] - table[(N, "d")]["eta"]["value"]) for N in Ns)
+    out["rsEtaWindow"] = (x, sci(x, up=True))
+    x = max(table[k]["nu"]["inverse"] for k in main_rows)
+    out["rsNuDirMax"] = (x, sci(x, up=True))
+    return out
 
 
 def tex_text(table, Ns, ndraw, seed):
@@ -583,11 +629,14 @@ def tex_text(table, Ns, ndraw, seed):
          "% \\rsABdiff, \\rsABmax: largest |row A - row B|, absolute and in units of the resummation error of row B (rows A",
          "% and B are printed as one when their digits are the same).  \\rsGain<Quantity>: range over N",
          "% of the ratio of the resummation errors of rows B and D.  Scientific values in math mode.",
+         "% The bounds of the text (\\rsStatMax<Quantity>, \\rsStatRatio, \\rsStatRatioA, \\rsLinDev, \\rsClassDev,",
+         "% \\rsABdiff, \\rsABmax, \\rsEtaWindow, \\rsNuDirMax) are rounded up: one significant digit, two for a ratio",
+         "% from 0.01 on, whole per cents; the largest values are in series/generated/resum.txt.",
          ]
     def bench_row(src, N):
         d, cite = BENCHMARKS[src][N], BENCH_CITE[(src, N)]
         lab = {"GZJ98": "7th order", "MC": "self-avoiding walks" if N == 0 else "Monte Carlo", "CB": "conformal bootstrap"}[src]
-        lab += ", Ref%s.~\\cite{%s}" % ("s" if "," in cite else "", cite)
+        lab += ", \\cite{%s}" % cite
         return lab, [d[f][2] if f in d else "---" for f in FUNCS]
 
     def ours_row(N, tag):
@@ -600,9 +649,9 @@ def tex_text(table, Ns, ndraw, seed):
         lines = [bench_row("GZJ98", N)]
         a, b = ours_row(N, "a"), ours_row(N, "b")
         if a == b:                # the same digits: one row (the text quotes the largest difference)
-            lines.append(("8th order, Ref.~\\cite{Phi4tools2024} and this work", a))
+            lines.append(("8th order, \\cite{Phi4tools2024} and this work", a))
         else:
-            lines += [("8th order, Ref.~\\cite{Phi4tools2024}", a), ("8th order, this work", b)]
+            lines += [("8th order, \\cite{Phi4tools2024}", a), ("8th order, this work", b)]
         lines += [(label, ours_row(N, tag)) for tag, label, K in ROWS[2:]]
         lines += [bench_row(src, N) for src in ("MC", "CB") if N in BENCHMARKS[src]]
         for k, (lab, cells) in enumerate(lines):
@@ -625,29 +674,16 @@ def tex_text(table, Ns, ndraw, seed):
             if N in BENCHMARKS[src]:
                 L.append("".join(macro("rsBench%s%sN%s" % ("GZJ" if src == "GZJ98" else src, F[f], NUMS[N]), x[2])
                                  for f, x in sorted(BENCHMARKS[src][N].items())))
-    main_rows = [(N, t) for N in Ns for t in ("b", "c", "d")]
-    for f in FUNCS:
-        L.append(macro("rsStatMax%s" % F[f], sci(max(table[k][f]["stat"] for k in main_rows))))
-    L.append(macro("rsStatRatio", ratio(max(table[k][f]["stat"] / table[k][f]["total"] for k in main_rows for f in FUNCS))))
-    L.append(macro("rsStatRatioA", ratio(max(table[(N, "a")][f]["stat"] / table[(N, "a")][f]["total"]
-                                           for N in Ns for f in FUNCS))))
-    if "lin" in table:
-        L.append(macro("rsLinDev", "%.0f\\%%" % (100 * max(abs(table["lin"][f] / table[(1, "d")][f]["stat"] - 1)
-                                                            for f in FUNCS))))
-    if "class" in table:
-        cs, cf = table["class"]
-        L.append(macro("rsClassDev", "%.0f\\%%" % (100 * max(abs(x - 1) for x in list(cs.values()) + list(cf.values())))))
-    L.append(macro("rsABdiff", sci(max(abs(table[(N, "a")][f]["value"] - table[(N, "b")][f]["value"])
-                                          for N in Ns for f in FUNCS))))
-    L.append(macro("rsABmax", sci(max(abs(table[(N, "a")][f]["value"] - table[(N, "b")][f]["value"])
-                                           / table[(N, "b")][f]["total"] for N in Ns for f in FUNCS))))
+    bound = bounds(table, Ns)          # the numbers quoted as bounds, rounded up
+    for name in ["rsStatMax%s" % F[f] for f in FUNCS] + ["rsStatRatio", "rsStatRatioA", "rsLinDev", "rsClassDev",
+                                                        "rsABdiff", "rsABmax"]:
+        if name in bound:
+            L.append(macro(name, bound[name][1]))
     for f in FUNCS:
         g = [table[(N, "b")][f]["total"] / table[(N, "d")][f]["total"] for N in Ns]
         lo, hi = "%.1f" % min(g), "%.1f" % max(g)
         L.append(macro("rsGain%s" % F[f], lo if lo == hi else lo + "--" + hi))
-    L.append(macro("rsEtaWindow", sci(max(abs(table[(N, "d")]["eta_wide"]["value"] - table[(N, "d")]["eta"]["value"])
-                                          for N in Ns))))
-    L.append(macro("rsNuDirMax", sci(max(table[k]["nu"]["inverse"] for k in main_rows))))
+    L += [macro(name, bound[name][1]) for name in ("rsEtaWindow", "rsNuDirMax")]
     L.append(macro("rsDraws", "%d" % ndraw))
     L.append(macro("rsBmax", "%g" % B_GRID[-1]) + macro("rsAlphaMin", "%g" % ALPHA_GRID[0]) +
              macro("rsAlphaMax", "%g" % ALPHA_GRID[-1]))

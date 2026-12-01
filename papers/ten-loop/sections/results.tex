@@ -2,8 +2,8 @@
 \section{Results}
 \label{sec:results}
 
-The numbers of Secs.~\ref{sec:results-validation} and~\ref{sec:results-performance} come from the runs recorded in
-the ledger (Sec.~\ref{sec:methods-ledger}), on nodes with NVIDIA H200 GPUs: device self-tests, comparisons of the GPU
+The numbers of Secs.~\ref{sec:results-validation} and~\ref{sec:results-performance} come from the runs on the
+GPU nodes that are recorded in the ledger (Sec.~\ref{sec:methods-ledger}): device self-tests, comparisons of the GPU
 and CPU code paths on identical random numbers, validation runs at two to five loops, replica ensembles,
 measurements of throughput, tuning and scaling, and complete orders at four to seven loops in production mode.
 Section~\ref{sec:results-new} gives the new coefficients, from eight to ten loops.
@@ -12,7 +12,7 @@ Unless stated otherwise, values refer to $N=1$, and $B_L$, $H_L$, $C_L$ are the 
 Eqs.~\eqref{eq:series} and~\eqref{eq:BHC}. Errors are one standard deviation of the Monte Carlo estimate. At two loops
 we compare with the exact values of Eq.~\eqref{eq:exactsums}, $1/2$, $1/81$ and $1/12$ at $N=1$. From three loops on,
 we compare with reference values derived from the $O(N)$
-series of $\beta$, $\eta$ and $\nu$ of Ref.~\cite{Phi4tools2024}: we invert the Callan--Symanzik
+series of $\beta$, $\eta$ and $\nu$ of \cite{Phi4tools2024}: we invert the Callan--Symanzik
 relations~\eqref{eq:csrel} order by order~\check{S1} and propagate the quoted uncertainties of the series coefficients to first
 order, adding their effects in absolute value, which is conservative. Agreement is measured by the pull $z$ of
 Eq.~\eqref{eq:pull}.
@@ -44,7 +44,7 @@ to relative uncertainties of a few $10^{-7}$ (Table~\ref{tab:validation})~\check
 \begin{table*}
 \caption{\label{tab:validation}%
 Per-order sums at $N=1$ compared with exact values ($L=2$) and with values derived from the
-series of Ref.~\cite{Phi4tools2024} ($L\ge3$; uncertainties not shown are below $10^{-9}$ relative). The reference for
+series of \cite{Phi4tools2024} ($L\ge3$; uncertainties not shown are below $10^{-9}$ relative). The reference for
 $C_7$ was derived in the same way. This work: every contribution of the ledger (validation runs with a
 pilot of 65\,536 samples per class, production-mode runs of complete orders with a pilot of 16\,384 or 32\,768,
 replicas; all with Neyman allocation by measured device time, within a fixed time box or up to a target uncertainty)
@@ -57,7 +57,7 @@ measure of the cost that does not depend on the hardware (Table~\ref{tab:cost}).
 
 All \valncmp\ comparisons at three to seven loops in Table~\ref{tab:validation} lie within \valzmax\ standard
 deviations, with $\chi^2=\valchisq$ for \valncmp\ values ($p=\valpval$)~\check{N4}. The reference errors, added
-linearly over the coefficients of the $N$ polynomials of Ref.~\cite{Phi4tools2024}, are conservative, and the pulls are
+linearly over the coefficients of the $N$ polynomials of \cite{Phi4tools2024}, are conservative, and the pulls are
 correspondingly small. The complete seven-loop orders
 $B_7$ ($\beta$ at $\ubar^{8}$, \nclBseven\ classes), $H_7$ ($\eta$ at $\ubar^{7}$, \nclHseven) and $C_7$ ($\nu$ at
 $\ubar^{7}$, \nclCseven) reach relative uncertainties of \relBseven, \relHseven\ and \relCseven, below those of the
@@ -120,7 +120,7 @@ of the quoted errors; with a preferred sign it would bias the class means, below
 grows with the number of renormalization parts, hence with the order, and with the number of samples, which come ever
 closer to the faces. Among the four classes of $H_4$, for instance, the only one with a two-point part, a sunset, has a
 single-sample round-off scale of up to $6\times10^{-4}$ of its per-sample standard deviation, against about
-$10^{-13}$ in the other three.
+$10^{-13}$ in the other three~\check{N8}.
 
 Every run records, for each class, the largest round-off scale of a single sample and its root mean square over the
 samples, in units of the per-sample standard deviation. At seven loops the single-sample scale exceeds $10^{-3}$ in
@@ -147,8 +147,7 @@ carries over to the GPU runs. No run produced a non-finite weight.
 \label{sec:results-performance}
 
 \paragraph{Hardware and kernel.}
-The bulk of the numerical evaluations of this work were run on computing nodes with NVIDIA H200 GPUs and Intel Xeon
-Platinum 8568Y+ host CPUs. Each H200 GPU has compute capability~9.0, 132 streaming multiprocessors at 1.98~GHz, 140~GiB of memory with ECC enabled,
+The bulk of the numerical evaluations of this work were run on the GPU nodes. Each GPU has compute capability~9.0, 132 streaming multiprocessors at 1.98~GHz, 140~GiB of memory with ECC enabled,
 and a double-precision rate of half the single-precision rate; the host CPUs also build the classes. The code was compiled with CUDA~12.1 for sm\_90. The
 integration kernel uses 110 registers per thread and 1104 bytes of stack, so four blocks of 128 threads fit on a
 multiprocessor, and the grid has 528 blocks per device. Launches are sized to fill whole waves of the grid, with mean
@@ -158,11 +157,10 @@ fill factors of 0.99--1.00. In the production-mode runs the devices were busy
 
 \begin{table}
 \caption{\label{tab:throughput}%
-Throughput with equal allocation over the classes of an order: samples per second summed over four NVIDIA H200
-GPUs, and mean and maximum over the classes of the
+Throughput with equal allocation over the classes of an order: samples per second summed over four GPUs, and mean and maximum over the classes of the
 device time per sample on one GPU. $b$, $h$, $c$: the subtracted integrands of $B_L$, $H_L$, $C_L$.
-int4: the four-point integrands of the intermediate scheme of Ref.~\cite{Phi4tools2024}. bare4: unsubtracted
-four-point integrands.}
+int4: the four-point integrands of the intermediate scheme of \cite{Phi4tools2024}. bare4: unsubtracted
+four-point integrands of the graphs without a sunset subgraph, which converge.}
 \begin{ruledtabular}
 \begin{tabular}{lrrll}
 Kind & $L$ & Classes & Rate [$10^9$/s] & ns/sample \\
@@ -265,10 +263,10 @@ Sum & $L$ & $\delta X/|X|$ & $\rho_\tau$ & $T_{\rm dev}(10^{-5})$ & $\rho_n$ & $
 \fi
 \caption{\label{fig:cost}%
 The two costs of an order: the CPU time of the class build (dashed; the sum over the classes of the single-thread
-build times recorded in the ledger, in hours of one core of an Intel Xeon Platinum 8568Y+) and the GPU time of the sampling to a relative uncertainty
-of $10^{-5}$ (solid; the measured $T_{\rm dev}(10^{-5})$ of Table~\ref{tab:cost}, in hours of one NVIDIA H200 GPU,
+build times recorded in the ledger, in hours of one core of a host CPU) and the GPU time of the sampling to a relative uncertainty
+of $10^{-5}$ (solid; the measured $T_{\rm dev}(10^{-5})$ of Table~\ref{tab:cost}, in hours of one GPU,
 which scales as the inverse square of the target uncertainty). From seven loops on the sampling grows by a factor
-of \costgrowthrange\ per loop, the build by \cpugrowthrange, since the
+of \costgrowthrange\ per loop on average, the build by \cpugrowthrange, since the
 sector table of a class spans the $2^\ell$ subsets of its lines and the minimum over its terms grows with them. For
 $H_L$ and $C_L$ the sampling dominates through nine loops and the build at ten; for $B_L$, whose classes are many and
 small, the build dominates from nine loops on. Generated from the ledger~\check{S2}.}
@@ -310,7 +308,7 @@ where $a_G\sigma_G$ is the standard deviation per sample of the weighted contrib
 time per sample and $X_L$ the order sum: the device time that brings $X_L$ to the relative uncertainty $\epsilon$ is
 $T(\epsilon) = (\sum_G\kappa_G)^2/\epsilon^2$, and class $G$ receives the fraction $\kappa_G/\sum_{G'}\kappa_{G'}$ of it
 [Eq.~\eqref{eq:rho}]. Each histogram is normalized to the number of classes of its order (in the legends); the bins are a
-quarter of a decade wide, and $\kappa_G$ is in $\sqrt{\rm s}$ of H200 time, from the pooled per-class statistics. From one order to the next the
+quarter of a decade wide, and $\kappa_G$ is in $\sqrt{\rm s}$ of GPU time, from the pooled per-class statistics. From one order to the next the
 distributions move to the left by about \kappashift\ decades while the number of classes grows by a factor of
 \graphgrowthrange, so that $\sum_G\kappa_G$ grows only by a factor of \kappagrowthrange\ per loop. The resulting $T(10^{-5})$, $\costT{b8}$,
 $\costT{h9}$ and $\costT{c9}$ GPU hours for $B_8$, $H_9$ and $C_9$, reproduces the measured
@@ -351,8 +349,10 @@ $\costcpu{c9}$ CPU hours for $C_9$ against $\costTm{c9}$ GPU hours of sampling, 
 factor of \cpugrowthrange\ per loop and increasingly so with the order, so that at ten loops it exceeds the sampling
 and is run
 on CPU nodes, once per class, into the class cache of Sec.~\ref{sec:methods-construction}. For the three sums of the
-tenth order, $B_9$, $H_{10}$ and $C_{10}$, the build took \costtenthcpu\ core-hours, against \costtenthgpu\ GPU hours
-of sampling to the precisions of Table~\ref{tab:newsums}; in node-hours, with 32 cores per CPU node and the eight H200 GPUs of a GPU node, that is \costtenthnodecpu\ against \costtenthnodegpu.
+tenth order, $B_9$, $H_{10}$ and $C_{10}$, the build took \costtenthcpu\ CPU hours, against \costtenthgpu\ GPU hours
+of sampling to the precisions of Table~\ref{tab:newsums}. The weights of the other symmetry groups add little to
+this: for the ten-loop four-point classes, whose integrands took \costbtencpu\ CPU hours to build, they took between
+\grpCubicTenCpuHours\ and \grpUnumTenCpuHours\ CPU hours per model (Sec.~\ref{sec:methods-groups}).
 
 
 \paragraph{Route A against route B.}
@@ -370,7 +370,7 @@ in all, give coefficients whose uncertainties are \routeBratiomin\ to \routeBrat
 \begin{table*}
 \caption{\label{tab:effort}%
 Computing effort of complete fixed-dimension computations. The entries are not like for like: they differ in the
-quantities computed (individual graphs in Refs.~\cite{NMB1977,Phi4tools2024}, complete per-order sums here), in the
+quantities computed (individual graphs in \cite{NMB1977,Phi4tools2024}, complete per-order sums here), in the
 nature of the uncertainty (deterministic convergence estimates, VEGAS errors per graph, statistical errors per order),
 and in the hardware. This work: per loop order, the sums computed and their classes, the device time for a relative
 uncertainty of $10^{-5}$ of each sum (GPU h, Table~\ref{tab:cost}) and, from eight loops on, the CPU time of the class
@@ -389,13 +389,12 @@ Phi4tools~\cite{Phi4tools2024} & $\Gamma^{(4)}$ to seven loops, $\Gamma^{(2)}$ t
 
 \begin{table*}
 \caption{\label{tab:newsums}%
-Per-order sums at $N=1$ from all runs pooled in the ledger. Enters: the function and the power of $\ubar$ whose
+Per-order sums at $N=1$ from all runs pooled in the ledger. Term: the function and the power of $\ubar$ whose
 coefficient the sum gives. Graphs: the number of graphs of the list (without self-loops, one-vertex-reducible ones
-included; Table~\ref{tab:graphcounts}). Classes: the number of non-vanishing integrands, every one of them sampled. $\delta X_{\rm s}/|X|$ and
-$\chi^2/{\rm dof}$: where several seeds each cover the whole order, the $\chi^2$ of their order sums about the
-inverse-variance mean, and the relative error of the pool rescaled by the scatter, $(\delta X/|X|)\sqrt{\chi^2/{\rm dof}}$;
-the per-seed values are in the ledger. Previous: derived from the series of
-Ref.~\cite{Phi4tools2024} as in Table~\ref{tab:validation}. Cost: the integrand evaluations of all its runs, in Tf, as in
+included; Table~\ref{tab:graphcounts}). Classes: the number of non-vanishing integrands, every one of them sampled. $\delta X_{\rm s}/|X|$: where several seeds each cover the whole order, the relative error of the pool rescaled by
+their scatter, $(\delta X/|X|)\sqrt{\chi^2/{\rm dof}}$; $\chi^2/{\rm dof}$: the $\chi^2$ of the order sums of the
+seeds about their weighted mean, with weights $1/\sigma^2$; the per-seed values are in the ledger. Previous: derived from the series of
+\cite{Phi4tools2024} as in Table~\ref{tab:validation}. Cost: the integrand evaluations of all its runs, in Tf, as in
 Table~\ref{tab:validation}. The tenth- and eleventh-order sums were split
 into disjoint slices of their lists, run separately. Generated from the ledger~\check{S2}.}
 \input{generated/newsums}% body and notes written by `make -C ../../series`
@@ -411,7 +410,7 @@ coefficients follow algebraically. Second, the errors are of different kinds: de
 VEGAS errors per
 graph, and statistical errors of an order sum. Third, the hardware spans five decades. What the comparison does show is
 that a complete order, with all its graphs and subtractions and with an uncertainty of $10^{-5}$, now takes minutes
-to a day on one node of four GPUs through nine loops, and up to a few hundred GPU hours, split into independent jobs,
+to a day on four GPUs through nine loops, and up to a few hundred GPU hours, split into independent jobs,
 at ten, without any graph-specific work. Whether our values are more precise is a
 separate question: at six loops, with the computing time we allocated, ours are about as precise as the existing ones or
 more, and at seven loops more precise, by factors of about \precBseven, \precHseven\ and \precCseven\ for $B_7$, $H_7$ and $C_7$ (Table~\ref{tab:validation}).
@@ -433,7 +432,7 @@ for $H_L$, the generalized tadpoles, 21\,689 graphs remain for $B_8$, 1157 and 1
 8038 for $H_9$ and $C_9$ (Table~\ref{tab:graphcounts}); every one of them is a class, since twins were not merged.
 Their builds take \costcpus{b8}, \costcpus{h8}, \costcpus{c8}, \costcpus{h9} and \costcpus{c9} core-seconds. $H_8$
 reaches a relative uncertainty of \relHeight, so that the coefficient of $\ubar^8$ in $\eta$ is \etaEightGain\ times
-more precise than the value derived from Ref.~\cite{Phi4tools2024}, whose relative uncertainty, $5.4\times10^{-4}$, is
+more precise than the value derived from \cite{Phi4tools2024}, whose relative uncertainty, $5.4\times10^{-4}$, is
 the largest among the eighth-order coefficients (Table~\ref{tab:sota}). The improvement also matters for $\beta$:
 through the term $2\eta u$ of the Callan--Symanzik relation, the coefficient of $\ubar^{9}$ in $\beta$ depends on
 $H_8$ as well as on $B_8$. The sums of the tenth order, $B_9$, $H_{10}$ and $C_{10}$, with \nclBnine, \nclHten\ and
@@ -462,21 +461,21 @@ the ledger~\check{S2}.}
 
 \paragraph{Series coefficients.}
 Below the orders we compute anew, each order sum entering the polynomials $p_{X,k}(N)$ of Eq.~\eqref{eq:series-form}
-is the more precise of ours and the one derived from Ref.~\cite{Phi4tools2024} (at present \refinputs\ from
-Ref.~\cite{Phi4tools2024}, the exact values at one and two loops, and all the others from the ledger); with our own
+is the more precise of ours and the one derived from \cite{Phi4tools2024} (at present \refinputs\ from
+\cite{Phi4tools2024}, the exact values at one and two loops, and all the others from the ledger); with our own
 sums at every order the coefficients change by at most \ledgeronlyzmax\ of their standard deviations.
 Tables~\ref{tab:newpoly} and~\ref{tab:newpolynu} give the new polynomials. Their coefficients are correlated, so we also give the coefficients evaluated at $N=0$--$4$
 directly from the classes (Tables~\ref{tab:newcoeff}, \ref{tab:newcoeffeta} and~\ref{tab:newcoeffnu}). The full
 covariance of the coefficients of all the polynomials, propagated linearly from the per-class integrals and from the
-errors quoted in Ref.~\cite{Phi4tools2024}, is in the Supplemental Material, as the file
+errors quoted in \cite{Phi4tools2024}, is in the Supplemental Material, as the file
 \texttt{series/generated/polynomials.json} and, one row per coefficient, \texttt{polynomials.tsv}
 (Appendix~\ref{app:data}). The uncertainties of the
-previous values in Tables~\ref{tab:newcoeffeta} and~\ref{tab:newcoeffnu} are the errors quoted in Ref.~\cite{Phi4tools2024} for the coefficients of the
+previous values in Tables~\ref{tab:newcoeffeta} and~\ref{tab:newcoeffnu} are the errors quoted in \cite{Phi4tools2024} for the coefficients of the
 polynomials, added linearly.
 
 At $N=1$, with the quoted errors propagated through the Callan--Symanzik relations~\check{S2}, the coefficient of
-$\ubar^{8}$ in $\eta$ is \etaEight, against $0.0029093(16)$ from Ref.~\cite{Phi4tools2024}, a difference of
-\etaEightPull\ of its standard deviation (\routeBzphietaeight\ with the per-graph errors of Ref.~\cite{Phi4tools2024}
+$\ubar^{8}$ in $\eta$ is \etaEight, against $0.0029093(16)$ from \cite{Phi4tools2024}, a difference of
+\etaEightPull\ of its standard deviation (\routeBzphietaeight\ with the per-graph errors of \cite{Phi4tools2024}
 added in quadrature, see below), and that of $\ubar^{8}$ in $\nu$ is \nuEight, against $-0.0317852(17)$, a
 difference of \nuEightPull; ours are \etaEightGain\ and \nuEightGain\ times more precise. The new coefficients are in
 Tables~\ref{tab:newcoeff}--\ref{tab:newcoeffnu}: for instance, the coefficients of $\ubar^{9}$, $\ubar^{10}$ and
@@ -491,29 +490,78 @@ Against the leading large-order estimate of Sec.~\ref{sec:methods-validation} (T
 $1.025$, $1.022$, $1.030$, $1.043$ and $1.058$ for $\beta$ at $k=7$ to $11$, so the new orders lie within six per cent
 of the leading asymptote, with a shallow minimum at $k=8$; for $\eta_{\phi^2}$ the ratio lies between $0.81$ and $0.86$ from
 $k=6$ on, and for $\eta$, whose asymptotic regime sets in late, between $0.54$ and $0.65$~\check{S3}. The ratios are
-not yet asymptotic, since all of them should tend to 1. The subleading corrections to Eq.~\eqref{eq:largeorder} are
+not yet asymptotic, and those of $\beta$ move away from 1 at the highest known orders. Although this behaviour might
+appear surprising, the exactly solvable models of this family, in zero and in one dimension, share it:
+the ratios of the exact series of the anharmonic oscillator ($d=1$, $N=1$,
+\loexactdoneorders\ orders) and of the zero-dimensional model ($N=\loexactdzeroNmin$ to \loexactdzeroNmax,
+\loexactdzeroorders\ orders) to their own leading estimates, obtained in this scheme from the formula of
+Sec.~\ref{sec:methods-validation} with the instanton of each model, also tend to 1 (extrapolated to $1/k=0$ by the polynomial in $1/k$ through their last
+\loexactrichorders\ ratios, they reach it to $\loexactdoneextr$ and $\loexactdzeroextr$) along paths that are not
+monotonic (Fig.~\ref{fig:largeorder} shows those of the zero-dimensional model). In
+$d=3$ no exact series is available, and understanding how the ratios approach their limit requires the corrections in
+powers of $1/k$ to the leading large-order behaviour, $r_k=1+d_1/k+d_2/k^2+\dots$ for the ratio $r_k$, which follow from
+the expansion around the instanton beyond its leading order. Such a computation is performed in
+\cite{LargeOrderInPrep}, to the first \lofigcorrections{} corrections, resulting in Fig.~\ref{fig:largeorder}:
+with them, the continued ratios of $\beta$ rise beyond the known orders for $N=0$ to 3, for $N=1$ to a maximum near
+$k\approx\lofigmaxkNone$, and only then decrease towards 1. For a complete treatment, with all the details and the
+results for all the RG functions, we refer the reader to \cite{LargeOrderInPrep}.
+The subleading corrections to Eq.~\eqref{eq:largeorder} are
 powers of $1/k$, so we fitted the ratios of $\beta$ and $\eta_{\phi^2}$, at every $N$ from 0 to 4, with
-$c_0(1+d_1/k+d_2/k^2)$: the form reproduces them from $k=\lofitkmin$ on, to $\lofitresbeta$ for $\beta$ and
-$\lofitresphi$ for $\eta_{\phi^2}$, but with large coefficients, $d_1$ between $\lofitdonemin$ and $\lofitdonemax$
-and $d_2$ between $\lofitdtwomin$ and $\lofitdtwomax$, nearly equal for $\beta$ and $\eta_{\phi^2}$ at each $N$, and
-with a limit $c_0$ between $\lofitcomin$ and $\lofitcomax$ instead of 1: with corrections this large, orders this low
-cannot fix the limit, and the fit describes the known terms rather than extrapolating them. As a test of the new
+$c_0(1+c_1/k+c_2/k^2)$: the form reproduces them from $k=\lofitkmin$ on, to $\lofitresbeta$ for $\beta$ and
+$\lofitresphi$ for $\eta_{\phi^2}$, but with large coefficients, $c_1$ between $\lofitdonemin$ and $\lofitdonemax$
+and $c_2$ between $\lofitdtwomin$ and $\lofitdtwomax$, nearly equal for $\beta$ and $\eta_{\phi^2}$ at each $N$, and
+with a limit $c_0$ between $\lofitcomin$ and $\lofitcomax$ instead of 1: fitted over the same orders, the same form gives
+$\loexactdonefit$ for the series of the anharmonic oscillator, whose limit is exactly 1, so orders this low cannot fix the
+limit, and the fit describes the known terms rather than extrapolating them. As a test of the new
 coefficients, though, the fit is much sharper than the leading estimate: predicted from the lower orders alone, the coefficients
-of $\beta$ from $k=9$ on agree with the computed ones to $\lofitpredbeta$ at every $N$ ($\lofitpredbetaone$ at
-$N=1$) and those of $\eta_{\phi^2}$ to $\lofitpredphi$, against Monte Carlo errors of about $10^{-5}$, so that an error
+of $\beta$ at $k=10$ and 11 agree with the computed ones to $\lofitpredbeta$ at every $N$ ($\lofitpredbetaone$ at
+$N=1$) and that of $\eta_{\phi^2}$ at $k=10$ to $\lofitpredphi$, against Monte Carlo errors of about $10^{-5}$, so that an error
 of several times $\lofitpredbeta$ in a new coefficient of $\beta$ would stand out~\checks{S2,S3}.
 The leading coefficients of the \largeNorders\ order sums of the ledger,
 $L=\largeNLmin$--$\largeNLmax$, agree with the $1/N$ expansion (Sec.~\ref{sec:methods-validation}) within their errors: $\chi^2=\largeNchisq$ for \largeNorders\ degrees
-of freedom ($p=\largeNpvalue$), with no pull above \largeNzmax~\check{S5}. At the highest orders the leading
+of freedom ($p=\largeNpvalue$), with no pull above \largeNzmax~\check{S5}. Like the planar diagrams of matrix
+models~\cite{BrezinItzyksonParisiZuber1978}, these leading terms form a convergent series (at $N=\infty$,
+$\beta=-\ubar+\ubar^2$ exactly), so the factorial growth tested in Table~\ref{tab:largeorder} comes from the
+graphs that are subleading in $N$. At the highest orders the leading
 coefficients carry relative errors of tens of per cent (Tables~\ref{tab:newpoly} and~\ref{tab:newpolynu}), and the
 test resolves them only at that level.
 
 \begin{table}
 \caption{\label{tab:largeorder}%
 Large-order test at $N=1$: the coefficient of $\ubar^k$ in $\beta$, $\eta$ and $\eta_{\phi^2}$ divided by its leading
-large-order estimate (Sec.~\ref{sec:methods-validation}). Generated from the ledger~\checks{S2,S3}.}
+large-order estimate (Sec.~\ref{sec:methods-validation}), with the constants recomputed in \cite{LargeOrderInPrep}. Generated from the ledger~\checks{S2,S3}.}
 \input{generated/largeorder}% body written by `make -C ../../series`
 \end{table}
+
+\begin{figure}
+\centering
+% The bodies (\largeorderfitsbeta, \largeordercurvesbeta, \largeordermarksbeta) and the numbers of the caption are
+% generated/largeorderfig.tex, written by instanton/largeorderfig.py, which draws the same figure in the large-order
+% paper (Ref. LargeOrderInPrep); here it is a stored copy.
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\columnwidth, height=1.05\columnwidth, xmin=0, xmax=0.26, ymin=0.6, ymax=3,
+  xlabel={$1/k$}, ylabel={coefficient / leading estimate}, xtick={0,0.05,0.1,0.15,0.2,0.25},
+  xticklabel style={/pgf/number format/fixed}, legend pos=north west, legend columns=2, legend cell align=left,
+  legend style={font=\scriptsize, draw=none, fill=none, /tikz/every even column/.append style={column sep=0.8em}},
+  grid=major, grid style={gray!25}]
+\addplot[gray, thin, forget plot] coordinates {(0,1) (0.26,1)};
+\largeorderfitsbeta
+\largeordercurvesbeta
+\largeordermarksbeta
+\end{axis}
+\end{tikzpicture}
+\caption{\label{fig:largeorder}%
+From \cite{LargeOrderInPrep}. Coefficient of $\ubar^k$ in $\beta$ divided by its leading large-order estimate (Table~\ref{tab:largeorder}),
+against $1/k$: our series for $N=0$ to 4 ($k=\lofigkmin$--\lofigkmax), and, in a lighter tint of the same colour, the
+exact series of the zero-dimensional model for the same $N$ (\lofigdzeroorders\ orders), computed with the same
+formula in the same scheme. Dashed: our series continued to their limit with the first \lofigcorrections{}
+corrections computed in \cite{LargeOrderInPrep} imposed ($d_1=\lofigdoneNone$ for $N=1$), in inverse powers of
+$k$ through the known orders $k=\lofigfitkmin$--\lofigkmax; the bands are the envelope of six such continuations,
+through the last two, three and four known orders, in inverse powers of $k$ and as a factorial series: the spread of the forms of the fit, not an error. The stars mark the maxima of the dashed
+continuations, at $k\approx\lofigmaxkNzero$, \lofigmaxkNone, \lofigmaxkNtwo{} and \lofigmaxkNthree{} for $N=0$
+to 3; for $N=4$ the known ratios decrease at every order~\check{S3}, and the dashed continuation has no maximum.}
+\end{figure}
 
 
 
@@ -538,7 +586,7 @@ $N$ & $\beta_9$ & $\beta_{10}$ & $\beta_{11}$ \\
 \begin{table}
 \caption{\label{tab:newcoeffeta}%
 Coefficients $\eta_k$ of $\ubar^{k}$ in $\eta$ for $N=0$--$4$, in units of $10^{-3}$: $\eta_8$ from the polynomials of
-Ref.~\cite{Phi4tools2024} (their quoted errors added linearly) and from this work, and the new $\eta_9$ and $\eta_{10}$
+\cite{Phi4tools2024} (their quoted errors added linearly) and from this work, and the new $\eta_9$ and $\eta_{10}$
 (from $H_{10}$). Generated from the ledger~\check{S2}.}
 \footnotesize
 \begin{ruledtabular}
@@ -557,7 +605,7 @@ $N$ & $10^3\eta_8$~\cite{Phi4tools2024} & $10^3\eta_8$ & $10^3\eta_9$ & $10^3\et
 \begin{table}
 \caption{\label{tab:newcoeffnu}%
 Coefficients $\nu_k$ of $\ubar^{k}$ in $\nu$ for $N=0$--$4$, in units of $10^{-2}$: $\nu_8$ from the polynomials of
-Ref.~\cite{Phi4tools2024} (their quoted errors added linearly) and from this work, and the new $\nu_9$ and $\nu_{10}$
+\cite{Phi4tools2024} (their quoted errors added linearly) and from this work, and the new $\nu_9$ and $\nu_{10}$
 (from $H_{10}$ and $C_{10}$). Generated from the ledger~\check{S2}.}
 \footnotesize
 \begin{ruledtabular}
@@ -577,14 +625,14 @@ $N$ & $10^2\nu_8$~\cite{Phi4tools2024} & $10^2\nu_8$ & $10^2\nu_9$ & $10^2\nu_{1
 \caption{\label{tab:routes}%
 Route B at $N=1$. Top: the sums over the intermediate-scheme graphs at $L$ loops of $\Gamma^{(4)}(0)$, which
 have $L+1$ vertices, and of $\Gamma^{(2)}(0)$ and $\partial_{p^2}\Gamma^{(2)}(0)$, which have $L$, in the normalization of
-Ref.~\cite{Phi4tools2024}, from our runs and from the per-graph values of Ref.~\cite{Phi4tools2024} (their errors
+\cite{Phi4tools2024}, from our runs and from the per-graph values of \cite{Phi4tools2024} (their errors
 added in quadrature). Bottom: the ninth- and tenth-order coefficients from route A and from route B, which takes the sums of
-Ref.~\cite{Phi4tools2024} below eight vertices and ours from eight to ten. $z$: the difference in units of the
+\cite{Phi4tools2024} below eight vertices and ours from eight to ten. $z$: the difference in units of the
 combined uncertainty. Generated from the stored runs and the ledger~\check{S4}.}
 \footnotesize
 \begin{ruledtabular}
 \begin{tabular}{lrlll}
-Sum & $L$ & This work & Ref.~\cite{Phi4tools2024} & $z$ \\
+Sum & $L$ & This work & \cite{Phi4tools2024} & $z$ \\
 \hline
 \routesumrows
 \hline
@@ -598,19 +646,19 @@ Coefficient & & Route A & Route B & $z$ \\
 \paragraph{Two independent routes.}
 As a check on the subtraction and on the Callan--Symanzik relations, we also obtained the ninth- and tenth-order
 coefficients along route B (Sec.~\ref{sec:methods-validation}), from the intermediate-scheme vertex functions through
-the $Z$ factors and the reversion of the coupling series, as in Refs.~\cite{NMB1977,Phi4tools2024}. The graph
+the $Z$ factors and the reversion of the coupling series, as in \cite{NMB1977,Phi4tools2024}. The graph
 lists, the weights and the sampler are shared, but the integrands are the intermediate-scheme ones, and the route
 shares no subtraction with route A. We sampled the four-point graphs, the two-point graphs and their $p^2$
 derivatives with eight to ten vertices, and took the sums with fewer vertices from the per-graph values of
-Ref.~\cite{Phi4tools2024}. Table~\ref{tab:routes} compares the two
-routes. Our eight-vertex sums agree with those of Ref.~\cite{Phi4tools2024}, and the ninth- and tenth-order coefficients
-of the two routes agree within \routeBzmax\ standard deviations~\check{S4}. Because of the cancellations of route B
+\cite{Phi4tools2024}. Table~\ref{tab:routes} compares the two
+routes. Our eight-vertex sums agree with those of \cite{Phi4tools2024}, and the ninth- and tenth-order coefficients
+of the two routes agree, the largest difference being \routeBzmax\ standard deviations~\check{S4}. Because of the cancellations of route B
 (Sec.~\ref{sec:methods-cs}), its uncertainties are \routeBratiomin\ to \routeBratiomax\ times larger, \routeBrelmin\
-to \routeBrelmax\ relative, and the comparison is limited by them. With the eight-vertex sums of Ref.~\cite{Phi4tools2024} in place of ours, the
+to \routeBrelmax\ relative, and the comparison is limited by them. With the eight-vertex sums of \cite{Phi4tools2024} in place of ours, the
 differences become \routeBzphibeta, \routeBzphieta, \routeBzphietaphi\ and \routeBzphinu\ standard deviations for
 $\beta_9$, $\eta_9$, $\eta_{\phi^2,9}$ and $\nu_9$. Route B then carries the per-graph errors of
-Ref.~\cite{Phi4tools2024} added in quadrature, which for $\eta_8$ give an uncertainty \routeBquadratio\ times smaller
-than the one quoted there; measured with it, the $\eta_8$ of Ref.~\cite{Phi4tools2024} differs from ours by
+\cite{Phi4tools2024} added in quadrature, which for $\eta_8$ give an uncertainty \routeBquadratio\ times smaller
+than the one quoted there; measured with it, the $\eta_8$ of \cite{Phi4tools2024} differs from ours by
 \routeBzphietaeight\ standard deviations, and the difference carries over to $\eta_9$.
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -620,11 +668,11 @@ than the one quoted there; measured with it, the $\eta_8$ of Ref.~\cite{Phi4tool
 \begin{table*}
 \caption{\label{tab:exponents}%
 Fixed point and critical exponents from the resummed series (Sec.~\ref{sec:resummation-criteria}). For each $N$, in
-the chronological order of the series: the fixed-dimension estimates of Ref.~\cite{GuidaZinnJustin1998} (Table~1,
+the chronological order of the series: the fixed-dimension estimates of \cite{GuidaZinnJustin1998} (Table~1,
 $d=3$; series through $\ubar^7$; for $N=3$ the source prints $\omega=0.782\pm0.0013$, an uncertainty ten times
-smaller than those of the other $N$, which we read as $0.782(13)$, as does Ref.~\cite{PelissettoVicari2002});
+smaller than those of the other $N$, which we read as $0.782(13)$, as does \cite{PelissettoVicari2002});
 the eighth-order series ($\beta$, $\eta$ and $\nu$ through $\ubar^8$) with the coefficients of
-Ref.~\cite{Phi4tools2024} and with ours, in one row where the two give the same digits
+\cite{Phi4tools2024} and with ours, in one row where the two give the same digits
 (Sec.~\ref{sec:resummation-results}); our ninth-order series (through $\ubar^9$) and our tenth-order series ($\eta$ and
 $\nu$ through $\ubar^{10}$, $\beta$ through $\ubar^{11}$), all resummed with the same method; and non-perturbative
 values: self-avoiding walks for $N=0$ ($\eta=2-\gamma/\nu$, $\omega=\Delta_1/\nu$), the conformal bootstrap for $N=1$
@@ -642,7 +690,7 @@ $N$ & Series & $\ubar^*$ & $\nu$ & $\eta$ & $\omega$ \\
 \end{table*}
 
 Resummed as described in Sec.~\ref{sec:methods-resummation}, the series give the fixed point and the exponents of
-Table~\ref{tab:exponents}. The eighth-order coefficients of Ref.~\cite{Phi4tools2024} and ours give
+Table~\ref{tab:exponents}. The eighth-order coefficients of \cite{Phi4tools2024} and ours give
 exponents that differ by at most $\rsABdiff$, $\rsABmax$ of the resummation errors, with the same central parameters:
 the more precise eighth-order coefficient of $\eta$ changes nothing at this level, and the table gives the two in one
 row where their digits coincide. From the eighth to the tenth order the resummation errors decrease, for $N=1$ from
@@ -651,7 +699,7 @@ $\rsEtaDNone$ for $\eta$ and from $\rsOmegaBNone$ to $\rsOmegaDNone$ for $\omega
 factors of \rsGainNu\ for $\nu$ and \rsGainEta\ for $\eta$, and by factors that grow with $N$, \rsGainUstar\ for
 $\ubar^*$ and \rsGainOmega\ for $\omega$ (the error of $\omega$ does not decrease for $N=0$). The coefficient of
 $\ubar^{11}$ in $\beta$ moves the tenth-order $\ubar^*$ for $N=1$ from $\rsUstarDtenNone$ (with $\beta$ through
-$\ubar^{10}$) to $\rsUstarDNone$. Our estimates agree with those of Ref.~\cite{GuidaZinnJustin1998} within the errors
+$\ubar^{10}$) to $\rsUstarDNone$. Our estimates agree with those of \cite{GuidaZinnJustin1998} within the errors
 of the latter for every entry, and they share their pattern of deviations from the non-perturbative values: the ninth
 and tenth orders do not remove those deviations, but make them more visible.
 
@@ -669,7 +717,8 @@ $\rsBenchMCOmegaNthree$~\cite{Hasenbusch2020}, where the seven-loop resummation 
 settled~\cite{GuidaZinnJustin1998}, and the same holds, to a lesser degree, for $\nu$. The Monte Carlo values are not
 subject to the asymptotic nature of the series, and the conformal bootstrap, where it determines the same exponents,
 agrees with them to their quoted errors (Table~\ref{tab:exponents}). In these cases, then, our error estimates, which
-measure only the apparent convergence of the resummation, do not cover its systematic error.
+measure only the apparent convergence of the resummation, do not capture a systematic error, whose likely origin is
+discussed next.
 
 \paragraph{Limitations and cross-checks.}
 The deviations of Table~\ref{tab:exponents} point to a limitation specific to fixed dimension: the RG functions are
@@ -689,5 +738,320 @@ combined with a homographic transformation of the expansion parameter, with the 
 criteria of recent resummations of the $\varepsilon$ expansion~\cite{KompanietsPanzer2017,Shapoval2026}; and variational
 perturbation theory~\cite{KleinertBook}, which in its strong-coupling form works with the bare coupling and determines the
 approach exponent $\omega$ self-consistently, and has been applied to the seven-loop series~\cite{Kleinert1999}. We have
-not applied them here: the first two share the assumption of analyticity at $\ubar^*$, and the comparison with the
-non-perturbative values already shows the size of the systematic error.
+not applied them here: the first two share the assumption of analyticity at $\ubar^*$, and the non-perturbative values
+already show the size of the systematic error.
+
+% ---------------------------------------------------------------------------------------------------------------
+\subsection{The cubic, \texorpdfstring{$O(n)\times O(m)$ and $U(n)\times U(m)$}{O(n) x O(m) and U(n) x U(m)} models}
+\label{sec:results-groups}
+
+For two theories with two couplings (Sec.~\ref{sec:methods-groups}) we computed the weights of
+Eq.~\eqref{eq:groupweights} for all the \grpCubicClasses\ classes whose integrals are in the ledger: the cubic model,
+$u\,E^{(1)}_{abcd}+v\,\delta_{abcd}$ ($\delta_{abcd}=1$ for $a=b=c=d$, 0 otherwise), describing magnets with cubic
+anisotropy~\cite{CarmonaPelissettoVicari2000}, and the $O(n)\times O(2)$ model describing
+frustrated magnets with noncollinear order~\cite{PelissettoRossiVicari2001}, with the quartic terms
+$(u/4!)(\sum_a\phi_a^2)^2+(v/4!)\sum_{a,b}[(\phi_a\cdot\phi_b)^2-\phi_a^2\phi_b^2]$ of $m=2$ fields $\phi_a$ of $n$
+components ($v>0$ on the chiral, noncollinear side). In both, every class satisfies the exact identities of
+Sec.~\ref{sec:methods-validation}~\check{T1}. The
+$O(n)\times O(3)$ and $U(n)\times U(m)$ models follow below. In the couplings $\ubar=(N+8)u/6$ and $\bar v=3v/2$ of
+\cite{CarmonaPelissettoVicari2000}, we computed the $\beta$ functions of the cubic model to total degree
+\grpCubicBetaDegree\ and $\eta$, $\eta_{\phi^2}$ and $\nu$ to \grpCubicEtaDegree, as for $O(N)$; for
+$O(n)\times O(2)$, $\beta$ to degree \grpOnmBetaDegree\ and $\eta$,
+$\eta_{\phi^2}$ to \grpOnmEtaDegree, in the couplings $\ubar=(mn+8)u/6$ and $\bar v=3v/2$ of
+\cite{PelissettoRossiVicari2001}. The series reproduce the exact one- and two-loop
+terms~\cite{CarmonaPelissettoVicari2000,PelissettoRossiVicari2001}, reduce to the $O(N)$ series at $v=0$ and to the
+Ising one at $u=0$~\check{T2}, and agree with the six-loop series of
+\cite{CarmonaPelissettoVicari2000,PelissettoRossiVicari2001} at three to five loops (largest $|z|$
+\grpCPVmaxpull) and with those of \cite{Phi4tools2024}, $\beta$ to seven loops and $\eta$, $\eta_{\phi^2}$ to eight
+(largest $|z|$ \grpPhimaxpull\ and \grpPhiEtamaxpull, once two misprints of its Table~4 are corrected)~\checks{T3,T4}.
+At six loops, the highest order of those series, our $\beta$ functions of the cubic model revise those of
+\cite{CarmonaPelissettoVicari2000}: every coefficient lies below theirs by about $\grpCPVsixrel$ in relative terms,
+three of our standard deviations ($z=\grpCPVsixpull$ on average). The six-loop coefficients of \cite{Phi4tools2024},
+which are independent of ours and agree with ours, differ from those of \cite{CarmonaPelissettoVicari2000} by as
+much: the shift lies in the six-loop integrals from which the series of \cite{CarmonaPelissettoVicari2000} were
+built. Of the coefficients that involve the cubic coupling, \grpCubicNewBeta\ of
+$\beta$ and \grpCubicNewEta\ of $\eta$ and $\eta_{\phi^2}$ are new. Table~\ref{tab:groupsnc} gives the series of
+$\partial\beta_{\bar v}/\partial\bar v$ at $\bar v=0$, whose value at the $O(N)$ fixed point decides its stability
+against the cubic perturbation; the complete tables of all the models of this section, with their
+errors and as polynomials in $N$, and the per-order sums with their covariances are in the Supplemental Material
+(Appendix~\ref{app:data}).
+
+\begin{table}
+\caption{\label{tab:groupsnc}%
+The series $\partial\beta_{\bar v}/\partial\bar v\,(\ubar,0)=\sum_ib^{(v)}_{i0}\,\ubar^i$ of the cubic model, whose value
+at the $O(N)$ fixed point is $\omega_2$ there: the coefficients $R_N^{-i}\,b^{(v)}_{i0}$, $R_N=9/(N+8)$, in the
+normalization of \cite{CarmonaPelissettoVicari2000}. Rows $i\le2$ are exact; the rows marked $\dagger$ are
+beyond \cite{Phi4tools2024}. Generated from the ledger~\checks{T1,T5}.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{rlll}
+$i$ & $N=2$ & $N=3$ & $N=4$ \\
+\hline
+\rowsinput{generated/groupsnc}%
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}
+\caption{\label{tab:groupsres}%
+The cubic model resummed, from six to ten loops: $N_c$, the number of components at which the $O(N)$ and the cubic
+fixed points exchange stability; $\omega_2$ at the $O(3)$ fixed point and at the cubic one ($N=3$); and
+$\Delta\nu=\nu_{\mathrm{cubic}}-\nu_{O(3)}$ with the same resummation parameters at both. The
+errors are those of the resummation, including that of the fixed point; at ten loops, for $N_c$ and the two $\omega_2$
+the statistical errors are at most \grpResStatRatio\ times as large. Below, the six-loop fixed-dimension analysis
+(CPV)~\cite{CarmonaPelissettoVicari2000} (final estimates), the
+six-loop $\varepsilon$ expansion~\cite{AdzhemyanEtAl2019}, the conformal bootstrap (CB)~\cite{ChesterEtAl2021} and
+Monte Carlo (MC)~\cite{Hasenbusch2023}. Generated from the ledger~\checks{T5,T6}.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+$L$ & $N_c$ & $\omega_2$, $O(3)$ & $\omega_2$, cubic & $10^4\Delta\nu$ \\
+\hline
+\rowsinput{generated/groupsres}%
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph{Resummation of the cubic model.}
+The fixed-dimension series of the cubic model have been resummed to six loops~\cite{CarmonaPelissettoVicari2000}. We
+resummed ours at six to ten loops with the method of Sec.~\ref{sec:methods-resummation}, extended to two couplings
+as in \cite{CarmonaPelissettoVicari2000}: a function $F(\ubar,\bar v)$ is resummed along rays from the origin of the
+$(\ubar,\bar v)$ plane: at a fixed ratio $\zeta=\bar v/\ubar$, as the series in $\ubar$ of $F(\ubar,\zeta\ubar)$, with
+the singularity of its Borel transform at $-1/a(\zeta)$, where
+$a(\zeta)=a_1(R_N+\zeta)$ for $\zeta\ge0$, $a_1(R_N+\zeta/N)$ for $-2NR_N/(N+1)<\zeta<0$, and
+$a_1=48\pi/(9A)$, the constant $a$ of Sec.~\ref{sec:methods-resummation} at $N=1$~\cite{CarmonaPelissettoVicari2000}. Unlike Table~\ref{tab:exponents}, these series take the ledger at
+every order, also at three to six loops; the $O(3)$ values of that table change by less than the errors quoted there. The
+cubic fixed point is the common zero of the
+resummed $\beta_{\ubar}$ and $\beta_{\bar v}$, with one $(b,\alpha)$ for both; $\omega_1>\omega_2$ are the eigenvalues
+of the matrix of their derivatives there, and $\eta$ and $\nu$ are resummed along the ray through the fixed point,
+$\zeta=\bar v^*/\ubar^*$. The
+grid, the criteria and the errors are those of Sec.~\ref{sec:resummation-criteria}, and the error of the fixed point
+enters every other quantity as its largest change over the fixed points of the region $R$. At the $O(N)$ fixed point
+$\omega_2=\partial\beta_{\bar v}/\partial\bar v$, and $N_c$, where it vanishes, separates the values of $N$ at which the
+$O(N)$ fixed point is stable from those at which the cubic one is. Three exact results control the
+procedure~\check{T6}. At $N=2$ the cubic fixed point is the Ising one mapped by
+$(\ubar,\bar v)\to(\ubar+5\bar v/3,-\bar v)$, which the code reproduces to $\grpResNtwoDev$; at the Ising fixed point
+$\omega_2=-\alpha_I/\nu_I$~\cite{CarmonaPelissettoVicari2000}, for which we find $\grpResIsingOmega$ against
+$\grpResIsingOmegaExact$; and for $N\to\infty$ the cubic fixed point is reached from $N$ decoupled Ising models by the
+square of their summed energy operator, and at large $N$ this operator takes the dimension $3-\Delta_\varepsilon$ in
+place of $\Delta_\varepsilon=3-1/\nu_I$: hence $\nu=1/\Delta_\varepsilon=\nu_I/(1-\alpha_I)$~\cite{CarmonaPelissettoVicari2000}
+and $\omega_2=2(3-\Delta_\varepsilon)-3=\alpha_I/\nu_I$, for which we find $\grpResInfNu$ and $\grpResInfOmega$ against
+$\grpResInfNuExact$ and $\grpResInfOmegaExact$. With the procedure of
+\cite{CarmonaPelissettoVicari2000}, which averages over boxes of parameters, our six-loop series give their
+results: for $N=3$, $(\ubar^*,\bar v^*)=(\grpResCPVUstar,\grpResCPVVstar)$ against
+$(\grpLitCPVsixUstar,\grpLitCPVsixVstar)$, and $N_c=\grpResCPVNc$ against $\grpLitCPVsixNc$~\check{T6}; at ten loops
+it gives $N_c=\grpResCPVtenNc$ (one standard deviation over the boxes, two in
+\cite{CarmonaPelissettoVicari2000}).
+
+At ten loops $N_c=\grpResNc$ (Table~\ref{tab:groupsres}), below 3 at every order from six loops on by at least
+\grpResNcAbove\ standard deviations: the $O(3)$ fixed point is unstable, with $\omega_2=\grpResOmegaOthree$, which
+satisfies the bootstrap bound $\omega_2<\grpLitCBbound$~\cite{ChesterEtAl2021} by \grpResBoundSigma\ standard
+deviations and differs from the Monte Carlo value $\grpLitMCOmegaOthree$~\cite{Hasenbusch2023} by
+$z=\grpResPullMCOmegaOthree$. For $N=3$ the cubic fixed point is at $(\ubar^*,\bar v^*)=(\grpResNThreeUstar,
+\grpResNThreeVstar)$, against $(\grpLitCPVNThreeUstar,\grpLitCPVNThreeVstar)$ at six
+loops~\cite{CarmonaPelissettoVicari2000}, with $\omega_1=\grpResNThreeOmegaOne$ and $\omega_2=\grpResNThreeOmegaTwo$
+($z=\grpResPullMCOmegaTwo$ from Monte Carlo). Its exponents, $\nu=\grpResNThreeNu$ and $\eta=\grpResNThreeEta$, cannot
+be told apart from those of the $O(3)$ fixed point within these errors. Their differences are known much better,
+because the errors of the resummation largely cancel when both fixed points are resummed with the same parameters:
+$\nu_{\mathrm{cubic}}-\nu_{O(3)}=\grpResDnu$ ($z=\grpResPullMCDnu$ from Monte Carlo) and
+$\eta_{\mathrm{cubic}}-\eta_{O(3)}=\grpResDeta$, consistent with the Monte Carlo bounds~\cite{Hasenbusch2023}. For $N=4$,
+$\omega_2=\grpResNFourOmegaTwo$, $\nu=\grpResNFourNu$ and $\eta=\grpResNFourEta$ differ from the Monte Carlo
+values~\cite{Hasenbusch2023} by $z=\grpResPullMCOmegaTwoNfour$, $\grpResPullMCNuNfour$ and $\grpResPullMCEtaNfour$: the
+exponents deviate as at the $O(N)$ fixed points (Sec.~\ref{sec:resummation-results}). From six to ten loops the error
+of $N_c$ decreases by a factor of \grpResGainNc\ and, for $N=3$, those of the cubic fixed point by factors of
+\grpResGainFp\ and that of its $\omega_2$ by \grpResGainOmegaTwo, but those of its $\nu$ and $\eta$ only by
+\grpResGainNu\ and \grpResGainEta, as for $O(N)$; the decrease is not monotonic (Table~\ref{tab:groupsres}).
+
+Our $N_c$ lies below the six-loop $\varepsilon$-expansion value $\grpLitEpsNc$~\cite{AdzhemyanEtAl2019}, by
+\grpResPullEps\ combined standard deviations, and the Monte Carlo $\omega_2$ at the $O(3)$ fixed point, with our slope
+$d\omega_2/dN$, would place $N_c$ near $\grpResNcMC$, below ours. Both perturbative errors measure the stability of
+a resummation, not its systematic error (Sec.~\ref{sec:resummation-results}), and our $\omega_2$ at the $O(3)$ fixed
+point still moves towards the Monte Carlo value from one order to the next (Table~\ref{tab:groupsres}), so that the
+last digits of $N_c$ are not settled. What the series establish firmly is $N_c<3$, that is, the instability of the
+$O(3)$ fixed point to cubic anisotropy: it holds at every order from six to ten loops, by a margin much larger than
+the change of $N_c$ over those orders. Two limitations remain. With two couplings the resummation involves
+choices---the rays, the singularity of \cite{CarmonaPelissettoVicari2000} and one $(b,\alpha)$ for both $\beta$
+functions---which the controls above test but do not fix uniquely. And the other fixed points of interest lie where
+the series are not Borel summable: that of the cubic model for $N\to0$, the randomly diluted Ising
+model~\cite{CarmonaPelissettoVicari2000,PelissettoVicari2000}, and the chiral fixed points of the $O(2)\times O(2)$ and
+$O(3)\times O(2)$ models~\cite{PelissettoRossiVicari2001}. We leave the first to future work and discuss the others below.
+
+\begin{table*}
+\caption{\label{tab:groupspe}%
+The pseudo-$\varepsilon$ series $n^+(m,3)=\sum_kc_k\tau^k$ of the $U(n)\times U(m)$ model, the value of $n$ above
+which it has a stable fixed point~\cite{CalabreseParruccini2004}: our coefficients $c_k$, with their statistical
+errors, and those of \cite{CalabreseParruccini2004}, from six-loop $\beta$ functions. Rows $k\le1$ are exact; the
+rows marked $\dagger$ are beyond \cite{CalabreseParruccini2004}. Generated from the ledger~\checks{T5,T9}.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{rllllll}
+& \multicolumn{2}{c}{$m=2$} & \multicolumn{2}{c}{$m=3$} & \multicolumn{2}{c}{$m=4$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$k$ & This work & \cite{CalabreseParruccini2004} & This work & \cite{CalabreseParruccini2004} & This work
+& \cite{CalabreseParruccini2004} \\
+\hline
+\rowsinput{generated/groupspe}%
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\paragraph{The randomly diluted Ising model.}
+Ising spins on a randomly diluted lattice are described, through the replica method, by the cubic model with $N\to0$, in which $u<0$ is proportional to minus the variance of the
+disorder~\cite{PelissettoVicari2000}. At
+$M=1$ the $MN$ model of \cite{PelissettoVicari2000} is the cubic model, and its couplings, $u=(16\pi/3)R_{MN}\bar u$
+and $v=(16\pi/3)R_M\bar v$ with $R_K=9/(8+K)$ and $u$, $v$ the coefficients of the vertex, are our $\bar u$ and $\bar v$:
+the cubic series at $N=0$ are those of the diluted Ising model, $\eta$, $\eta_{\phi^2}$ and $\nu$ to ten loops and
+$\beta$ to total degree \grpCubicBetaDegree, four loops beyond \cite{PelissettoVicari2000}. They agree with its
+six-loop series at three to five loops (largest $|z|$ \grpPVdilmaxpull); at six loops our $\beta$ functions revise
+them as they revise those of \cite{CarmonaPelissettoVicari2000} at $N=0$ ($z=\grpPVdilsixpull$ on average), the two
+published series being built from the same six-loop integrals~\check{T9}.
+
+\paragraph{\texorpdfstring{$O(n)\times O(3)$}{O(n) x O(3)}.}
+The six-loop series of this model, that of frustrated magnets with nonplanar order, were analysed in
+\cite{Parruccini2003}, which does not print them, and its $\varepsilon$ expansion is known to six
+loops~\cite{KompanietsKudlisSokolov2020}. In the couplings of $O(n)\times O(2)$ with $m=3$, $\bar u=(3n+8)u/6$ and
+$\bar v=3v/2$, we computed $\beta$ to total degree \grpOnmThreeBetaDegree\ and $\eta$, $\eta_{\phi^2}$ to \grpOnmThreeEtaDegree, as for $m=2$, from
+\grpOnmThreeClasses\ classes, every one of which satisfies the exact identities at $v=0$ and $n=1$. Since the model is
+symmetric under $n\leftrightarrow m$, at $n=2$ its series are those of $O(n)\times O(2)$ at $n=3$, which they
+reproduce to $\grpOthreeOtwoDev$~\check{T9}.
+
+\paragraph{\texorpdfstring{$U(n)\times U(m)$}{U(n) x U(m)}.}
+The $U(n)\times U(m)$ model has a complex $n\times m$ matrix field $\Phi$ with the quartic terms
+$(u_0/4)(\mathrm{Tr}\,\Phi^\dagger\Phi)^2+(v_0/4)\,\mathrm{Tr}\,(\Phi^\dagger\Phi)^2$; for $n=m=N_f$ it describes the
+finite-temperature chiral transition of QCD with $N_f$ light flavours, if the axial anomaly is negligible
+there~\cite{PisarskiWilczek1984,ButtiPelissettoVicari2003}. Its fixed-dimension series are published to six loops for
+$n=m$: $\beta$~\cite{ButtiPelissettoVicari2003} and, for $n=m=2$, $\eta$ and
+$\eta_{\phi^2}$~\cite{PelissettoVicari2013}. The six-loop $\beta$ functions for any $n$ and $m$ were computed for
+\cite{ButtiPelissettoVicari2003} but not printed there~\cite{CalabreseParruccini2004}, and the $\varepsilon$
+expansion is known to six loops~\cite{AdzhemyanEtAl2022}. In the couplings $\bar u=(mn+4)u/3$ and $\bar v=(m^2+4)v/3$, those of
+\cite{ButtiPelissettoVicari2003} at $n=m$, we computed $\beta$ to total degree \grpUnumBetaDegree\ and $\eta$,
+$\eta_{\phi^2}$ and $\nu$ to \grpUnumEtaDegree, as polynomials in $n$ for $m=2$, 3, 4 and~6, from the weights of all
+\grpUnumClasses\ classes with $n$ and $m$ symbolic (Sec.~\ref{sec:methods-groups}). At $n=m=2$ the model is
+$O(4)\times O(2)$, with $u_O=u+v/2$ and $v_O=-v$~\cite{BasilePelissettoVicari2005}, and the two series, which the
+program reaches by different paths, a complex field summed over its arrangements and a real $4\times2$ matrix, agree
+coefficient by coefficient to $\grpUtwoOfourDev$ through total degree \grpOnmBetaDegree\ in $\beta$ and
+\grpOnmEtaDegree\ in $\eta$, $\eta_{\phi^2}$ and $\nu$~\check{T9}. At $n=m$ our $\beta$ functions agree with those of
+\cite{ButtiPelissettoVicari2003} at three to five loops (largest $|z|$ \grpBPVmaxpull), and at six loops they
+revise them in the same direction as our cubic series revise those of
+\cite{CarmonaPelissettoVicari2000}, every coefficient below theirs
+($z=\grpBPVsixpull$ on average for $n=m=2$), the series of \cite{ButtiPelissettoVicari2003} being built from the
+same six-loop integrals. Our $\eta$ and $\eta_{\phi^2}$ of
+$U(2)\times U(2)$ agree with those of \cite{PelissettoVicari2013} to six loops (largest $|z|$ \grpPVmaxpull),
+once a misprint of its Eq.~(A1) is corrected: the coefficient of $\bar u\bar v^4$ in $\eta$ is $\grpPVsignOurs$, and
+is printed as $\grpPVsignTheirs$~\check{T9}.
+
+The fixed point that is stable near four dimensions exists for $n$ above a marginal value $n^+(m,d)$, which there is
+$5m+2\sqrt6\sqrt{m^2-1}+O(\varepsilon)$~\cite{CalabreseParruccini2004}. \cite{CalabreseParruccini2004}
+obtained $n^+(m,3)$ as a series in the pseudo-$\varepsilon$ parameter $\tau$ from six-loop $\beta$ functions for any
+$n$ and $m$: $\tau$ multiplies the linear terms of both $\beta$ functions, and the fixed point and $n^+$ follow order by
+order in $\tau$. Our polynomials in $n$ give it to $\tau^{\grpCPorder}$ (Table~\ref{tab:groupspe}): its \grpCPterms\
+published terms are reproduced to within half a unit of their last digit, and \grpCPnew\ terms are new, with
+statistical errors, from the highest orders of $\beta$, that grow quickly with $k$~\check{T9}.
+
+\input{sections/groupsfp}% Fig. fig:groupsfp: to drop it, comment out this line and the sentence citing it below
+
+\paragraph{Resummation of the other models.}
+We resummed the series of $U(n)\times U(2)$ and $O(n)\times O(2)$ with the procedure used for the cubic model, at any
+point of the plane of the couplings: $F(\ubar,\bar v)$ is the value at $\xi=1$ of the resummed series in $\xi$ of
+$F(\xi\ubar,\xi\bar v)$, whose Borel transform has its leading singularity at $\xi=-1/a_q$, with
+$a_q=(8\pi/A)\,q_{\max}$, $A$ the action of the instanton (Sec.~\ref{sec:methods-resummation}) and $q_{\max}$ the
+larger of the two effective quartic couplings, which in the unbarred couplings are $q_1=u+v$ and
+$q_2=u+v/\min(n,m)$ for $U(n)\times U(m)$ (as in \cite{ButtiPelissettoVicari2003} for $n=m$) and $q_1=u$ and
+$q_2=u-v/2$ for $O(n)\times O(2)$~\cite{PelissettoRossiVicari2001};
+for $\ubar>0$ this is the resummation along rays used above. As in
+\cite{CarmonaPelissettoVicari2000,PelissettoRossiVicari2001,ButtiPelissettoVicari2003}, the series are taken to
+be Borel summable where neither effective coupling is negative, $\rho=q_{\min}/q_{\max}\ge0$; for $-1<\rho<0$ the leading singularity is still on the negative axis and we map it, as
+\cite{PelissettoRossiVicari2001,PelissettoVicari2013} do, although the series are not Borel summable there. At
+$\bar v=0$ the procedure gives the $O(N)$ fixed points of the cubic analysis to $\grpFpAxisDev$, and the resummed $\beta$
+functions of $U(2)\times U(2)$ and $O(4)\times O(2)$ agree to $\grpFpUtwoOfourDev$~\check{T10}. We measure the support
+for a fixed point at an order by its share, a quantitative form of the criterion of \cite{PelissettoRossiVicari2001},
+which accepts a fixed point in the regions of the plane of the couplings where several approximants of each $\beta$
+function vanish: the fraction of the
+\grpFpPairs\ pairs $(b,\alpha)$ with integer
+$0\le b\le12$, $-2\le\alpha\le10$ at which the resummed $\beta$ functions have, inside a fixed window around the point,
+a common zero where both eigenvalues of the stability matrix have a positive real part. A fixed point is selected at
+an order when the criteria of Sec.~\ref{sec:resummation-criteria} give it central parameters $(b^*,\alpha^*)$; as for
+the cubic model, this requires that the Newton method find the zeros of the three highest truncations, each from the
+one above, at every pair of a neighbourhood of $\pm1$ in $b$ and $\alpha$, which a zero of the highest truncation alone
+does not ensure (the starting points of the search are given in Appendix~\ref{app:reproducibility}). For
+\grpFpTestsSeries\ of the series, at every order, \grpFpTestsClause, and in no window does a pair
+have stable zeros in two separate places, so that no share counts two fixed points~\check{T10}. On the finer grid of
+\grpFpGridPairs\ pairs with half-integer steps the shares of the point of
+\cite{PelissettoVicari2013} are \grpFpGridPVShares\%, against \grpFpPVShares\% on the \grpFpPairs, and those of
+\grpFpGridOthers\ change by at most \grpFpGridDev\ percentage points between the two grids~\check{T10}.
+Figure~\ref{fig:groupsfp} shows the fixed points and their shares by loop order, and $n^+(2,3)$; the
+values at every order, with their errors, the stability exponents (the real part of a complex pair, as at
+points outside the summable region), $\eta$ and $\nu$ where a point is selected, and the shares, are in the
+Supplemental Material
+(Appendix~\ref{app:data}). Of these fixed points the text discusses eight, named in Table~\ref{tab:groupsfpnames}: the
+four that lie well inside the region where the series are Borel summable (a fifth, of $U(8)\times U(3)$, lies close to
+its edge and is selected only at \grpFpUeightThreeSelected\ loops; it is shown without discussion), three of
+$O(n)\times O(2)$ outside it and one of $U(2)\times U(2)$ outside it. The figure shows the others without discussion, among them the fixed points of
+$O(n)\times O(3)$, resummed in the same way with $q_2=u-(1-1/\min(n,3))\,v$~\cite{Parruccini2003}, and those of
+$U(n)\times U(3)$. A model that can be written in two ways appears in more than one panel: $U(2)\times U(2)$, which is
+$O(4)\times O(2)$~\cite{BasilePelissettoVicari2005}, has in (e) the colour of $n=4$, its fixed point with $\bar v<0$
+being the chiral point of $n=4$ in (a) and \fpnamePV\ the one of $n=4$ in (b). Each of these two fixed points is thus found and counted twice, once in each
+set of couplings. The resummed $\beta$ functions are the same in both, but the windows, rectangles in each plane of
+couplings, and the starting points of the search are not images of one another, so that the two counts need not
+coincide: they are equal at every order for \fpnamePV\ and agree to within \grpFpSameModelDev\ of the \grpFpPairs\
+pairs for the other, which gives the accuracy of a share. $O(3)\times O(2)$ with $\bar v<0$ is drawn in (b) as $n=3$ and in (c) as $n=2$.
+
+\begin{table}
+\caption{\label{tab:groupsfpnames}%
+The fixed points of Fig.~\ref{fig:groupsfp} that the text discusses, with their names: the model, the signs of
+$\ubar^*$ and $\bar v^*$ and $\rho=q_{\min}/q_{\max}$ at the highest order at which the point is selected ($\rho\ge0$:
+inside the summable region), the panel of Fig.~\ref{fig:groupsfp}, the loop orders at which the point is selected and
+its shares from six to ten loops (one number when it is the same at every order). Generated from the
+ledger~\checks{T5,T10}.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{llcllll}
+& Model & $(\ubar^*,\bar v^*)$ & $\rho$ & Fig. & $L$ & Share [\%] \\
+\hline
+\rowsinput{generated/groupsfptab}%
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The four fixed points that lie well inside the region where the series are Borel summable, \fpnameUsix,
+\fpnameUeight, \fpnameOseven\ and \fpnameOeight\ of $U(6)\times U(2)$, $U(8)\times U(2)$, $O(7)\times O(2)$ and
+$O(8)\times O(2)$, persist from order to order, each selected at every order on a share of at least
+\grpFpRobustShare\%: at ten loops $\nu=\grpFpUsixNu$, $\grpFpUeightNu$, $\grpFpOsevenNu$ and $\grpFpOeightNu$, with
+$\omega_2=\grpFpUsixOmegaTwo$, $\grpFpUeightOmegaTwo$, $\grpFpOsevenOmegaTwo$ and $\grpFpOeightOmegaTwo$, the errors
+being those of the resummation, without the statistical ones of the series~\check{T10}.
+With the Pad\'e approximants of \cite{CalabreseParruccini2004}, the pseudo-$\varepsilon$ series of
+Table~\ref{tab:groupspe} gives $n^+(2,3)=\grpFpNplus$, stable within this error from the truncation at
+$\tau^{\grpFpNplusFrom}$ on, against
+$\grpLitCPNplus$ from its first six terms~\cite{CalabreseParruccini2004}; the error includes the statistical one,
+$\grpFpNplusStat$, which is comparable to that of the approximants~\check{T10}. Since $n=2$ lies below $n^+(2,3)$,
+the fixed point that is stable near four dimensions does not exist for $U(2)\times U(2)$ in three dimensions: the
+stable fixed point of $U(2)\times U(2)$ discussed below, \fpnamePV, is therefore not its continuation, but a fixed
+point without a four-dimensional counterpart, which the $\varepsilon$ expansion cannot
+detect~\cite{PelissettoVicari2013}.
+
+Of the three fixed points of $O(n)\times O(2)$ outside the summable region, the two chiral ones, \fpnameCtwo\ and
+\fpnameCthree\ of $O(2)\times O(2)$ and $O(3)\times O(2)$~\cite{PelissettoRossiVicari2001}, are still found at ten
+loops, on a smaller share than at six (\grpFpOtwoChShareTen\% and \grpFpOthreeChShareTen\%, against
+\grpFpOtwoChShareSix\% and \grpFpOthreeChShareSix\%); they have been argued to be artefacts of the
+resummation~\cite{DelamotteEtAl2010}, the conformal bootstrap finds features of its bounds compatible with
+\fpnameCthree~\cite{NakayamaOhtsuki2015}, and a recent bootstrap bound favours their
+absence~\cite{ReehorstEtAl2025}. The third, \fpnameNtwo, a zero of $O(2)\times O(2)$ at $\bar u<0$ and $\bar v<0$, is
+found on a growing share (\grpFpOtwoColShares\% at six to ten loops). It is not the fixed point of two decoupled $XY$
+models, which lies on the line $\bar v=-3\bar u/2$ with $\bar u>0$, inside the summable region ($\rho=1/2$) and outside
+the window. A falling share shows that the higher orders do not confirm a fixed point, not that it is absent, and a
+growing share outside the summable region does not establish one~\check{T10}.
+
+The fixed point of $U(2)\times U(2)$ that the text discusses, \fpnamePV, is the stable one found at six loops in this
+scheme~\cite{BasilePelissettoVicari2005,PelissettoVicari2013}, which lies where the series are not Borel summable.
+Resummed with the procedure used here for the cubic model, the series of $U(2)\times U(2)$ do not confirm \fpnamePV\ at
+\grpFpPVUnselected\ loops. At six loops the procedure reproduces it, at $(\ubar^*,\bar
+v^*)=(\grpFpPVUstarSix,\grpFpPVVstarSix)$ against $(\grpLitPVMzmU,\grpLitPVMzmV)$; it selects it up to
+\grpFpPVLastSelected\ loops, on a share that falls from six to ten loops as \grpFpPVShares\% (at ten loops
+\grpFpPVTenPairs\ of the \grpFpPairs\ pairs), and at \grpFpPVUnselected\ loops it selects none~\check{T10}. Note that this
+does not settle whether the fixed point exists: \cite{BasilePelissettoVicari2005,PelissettoVicari2013} find it
+also in the minimal-subtraction scheme without $\varepsilon$ expansion, where by the condition of
+\cite{ButtiPelissettoVicari2003,BasilePelissettoVicari2005} it lies near the edge of the region of Borel
+summability; we do not pursue the analysis in that scheme here. The conformal bootstrap finds features compatible
+with a continuous transition of $U(2)\times U(2)$ in a universality class not seen in the $\varepsilon$
+expansion~\cite{NakayamaOhtsuki2015,KousvosStergiou2023}. A dedicated analysis of the fixed points outside the
+summable region is left to future work.

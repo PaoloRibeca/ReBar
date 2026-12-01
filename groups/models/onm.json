@@ -1,0 +1,27 @@
+{
+ "name": "onm",
+ "title": "O(n) x O(2), n spin components (N below): u E_u + v E_v; ubar = (2n+8)u/6, vbar = 3v/2 (Pelissetto, Rossi and Vicari 2001)",
+ "statement": "The O(n) x O(m) model with m = 2, the frustrated magnets: u E_u + v E_v (../theories/groups/OnxOm.json). Tables in the normalisation of Pelissetto, Rossi and Vicari, PRB 63 (2001) 140414: ubar = (mn+8)u/6, vbar = 3v/2, R = 9/(mn+8), beta_ubar = -ubar + sum b^(u)_ij ubar^i vbar^j, beta_vbar = vbar (-1 + sum b^(v)_ij ubar^i vbar^j). Symmetric under n <-> m (G7, T8), which matters only for sums with m free.",
+ "group": "OnxOm.json",
+ "fixed": {"m": 2},
+ "variable": "n",
+ "values": [1, 2, 3, 4, 6, 8],
+ "couplings": ["u", "v"],
+ "normalisation": {"k": "(m*n+8)/6", "R": "9/(m*n+8)", "kv": "3/2"},
+ "tables": {
+  "bu": {"function": "beta_ubar", "shift": [0, 0], "R": 1, "from": 2,
+         "name": "R^(1-i) b^(u)_ij: beta_ubar = -ubar + sum b^(u)_ij ubar^i vbar^j"},
+  "bv": {"function": "beta_vbar", "shift": [0, 1], "R": 0, "from": 1,
+         "name": "R^-i b^(v)_ij: beta_vbar = vbar (-1 + sum b^(v)_ij ubar^i vbar^j)"},
+  "ephi": {"function": "eta", "shift": [0, 0], "R": 0, "from": 0,
+           "name": "R^-i e^(phi)_ij: eta = sum e^(phi)_ij ubar^i vbar^j"},
+  "et": {"function": "eta_phi2", "shift": [0, 0], "R": 0, "from": 0,
+         "name": "R^-i e^(t)_ij: eta_phi2 = sum e^(t)_ij ubar^i vbar^j"},
+  "nu": {"function": "nu", "shift": [0, 0], "R": 0, "from": 0,
+         "name": "R^-i n_ij: nu = sum n_ij ubar^i vbar^j"}
+ },
+ "orders": "b1-b10 h2-h10 c1-c10",
+ "make": {"production": "b1-b10 h2-h10 c1-c10", "counter": "onm"},
+ "symmetric": ["n", "m"],
+ "literature": [["PRV", "prv-onm.tsv"]]
+}

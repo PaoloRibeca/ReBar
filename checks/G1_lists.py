@@ -29,13 +29,13 @@ graphs have the counts of thesis Table 3.1 through eight loops and the new ones 
 independent canonicalisers, one in the generator's string format and one on Nickel indices, agree on every graph, and
 all graphs of every list are distinct.
 
-Inputs: graphs/lists/* (the generator's GAU strings, through ten loops) and integrator/data/lists/* (the Nickel
+Inputs: graphs/lists/* (the generator's GAU strings, through ten loops) and integrators/tropical/data/lists/* (the Nickel
 lists the integrator reads, through nine loops).
 What runs:
   (a) checks/tools/graphscan (compiled here) on every list: parse, vertex degrees, connectedness, one-particle
       irreducibility, loops, legs and self-loops of every graph, the canonical Nickel index of every graph (branch
       and bound), the number of distinct input strings and of distinct canonical forms;
-  (b) the integrator's own graph code on every Nickel list with at most 9 vertices (integrator/tools/lists/listcheck,
+  (b) the integrator's own graph code on every Nickel list with at most 9 vertices (integrators/tropical/tools/lists/listcheck,
       compiled with src/graph.cpp: its parser and degree check, is_1pi, an exact branch-and-bound canonicaliser, and
       src/graph.cpp's brute-force canonical form over all V! labellings for V <= 7);
   (c) graphs/tools/gaugraph.py's canonical Nickel index (Python) of every graph with L <= 7 and of every 997th

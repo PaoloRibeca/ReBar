@@ -26,7 +26,7 @@
 Claim (paper, Sec. II C and III A): with the same Philox keys and counters the GPU and the CPU draw the same points
 in the same Hepp sectors, so that per class the sample counts agree exactly and the means differ only by the
 round-off of the per-sample weights (device exp/log and FMA contraction): within 100 units of the double-precision
-round-off of the per-sample terms and within 1e-4 of the statistical error (integrator/tools/golden_check.py),
+round-off of the per-sample terms and within 1e-4 of the statistical error (integrators/tropical/tools/golden_check.py),
 on one GPU, on each GPU alone and with the work split over all of them.
 
 Inputs: results/checks/golden-cpu/<kind>_L<L>.json (CPU references: samples 0..65535 of every class, seed 2026);
@@ -36,9 +36,9 @@ copied from the campaigns' result tarballs (whose complete records are kept outs
 What runs:
   (a) golden_check.py --require-backend cuda on every stored GPU output (the numbers came from the GPUs: no host
       fallback, no dead device, every device's start-up self-test passed), with --min-devices 2 for the forced splits;
-  (b) this machine's CPU: `rebar_cpu run --gen --pilot 65536 --samples 0 --seed 2026` for b 3-4, h 3-4, c 3-4 and
+  (b) this machine's CPU: `rebar-integrate.tropical-cpu run --gen --pilot 65536 --samples 0 --seed 2026` for b 3-4, h 3-4, c 3-4 and
       golden_check.py against the golden files (round-off level expected: another libm);
-  (c) with a GPU (integrator/bin/rebar_gpu and a usable device): the same golden runs on the GPU, --require-backend cuda.
+  (c) with a GPU (integrators/tropical/bin/rebar-integrate.tropical-gpu and a usable device): the same golden runs on the GPU, --require-backend cuda.
 PASS: (a), (b) and (c) pass.  Without a GPU, (c) cannot run: SKIP after (a) and (b) have passed (exit 2).
 """
 import glob, json, os, re, shutil, sys, tempfile
@@ -114,7 +114,7 @@ def main():
     if not ok:
         C.verdict("N2", False, summary)
     # (c) a GPU here?
-    gpu = os.path.join(C.INTEGRATOR, "bin", "rebar_gpu")
+    gpu = os.path.join(C.INTEGRATOR, "bin", "rebar-integrate.tropical-gpu")
     usable = False
     if os.access(gpu, os.X_OK):
         st, so, se = C.run([gpu, "devices"], timeout=600)
@@ -123,7 +123,7 @@ def main():
         except ValueError:
             usable = False
     if not usable:
-        C.verdict("N2", True, summary, skip="a GPU (integrator/bin/rebar_gpu and a usable CUDA device) for the live part")
+        C.verdict("N2", True, summary, skip="a GPU (integrators/tropical/bin/rebar-integrate.tropical-gpu and a usable CUDA device) for the live part")
     d = tempfile.mkdtemp(prefix="rebar-N2-gpu-")
     try:
         for kind, L in LIVE:

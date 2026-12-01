@@ -25,7 +25,7 @@
 """run.py -- run the checks and write REPORT.md.
 
 usage: run.py [--quick] [--list] [--report FILE] [ID ...]
-  ID ...     the checks to run (G1 ... S5; default: all)
+  ID ...     the checks to run (G1 ... T6, L1 ... L22; default: all)
   --quick    only the checks marked QUICK (each about a minute or less once the CPU binary exists)
   --list     print the checks (id, quick, claim) and exit
   --report   where to write the report (default checks/REPORT.md)
@@ -38,13 +38,13 @@ import ast, datetime, glob, os, platform, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ORDER = "GINS"
+ORDER = "GINSTL"
 
 
 def checks():
     """{id: (path, claim, quick)} from the module-level constants CLAIM and QUICK of each script (not executed)."""
     out = {}
-    for p in glob.glob(os.path.join(HERE, "[A-Z][0-9]_*.py")):
+    for p in glob.glob(os.path.join(HERE, "[A-Z][0-9]_*.py")) + glob.glob(os.path.join(HERE, "[A-Z][0-9][0-9]_*.py")):
         cid = os.path.basename(p).split("_")[0]
         claim, quick = "", False
         with open(p) as fh:

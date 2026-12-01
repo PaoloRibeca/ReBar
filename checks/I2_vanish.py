@@ -30,11 +30,11 @@ self-loops (L >= 2) and, for H_L, generalized tadpoles (both legs on one vertex,
 to five loops, and for C_L that of the 1VR graphs up to seven.
 
 Inputs: b: the generator of rebar (`--gen --selfloops`, Gamma(4) with self-loops, L = 2-5); h and c:
-integrator/data/lists/gamma2_L<L>_with_selfloops.txt (L = 2-5); c: gamma2_L6.txt, gamma2_L7.txt (13 and 52 1VR
+integrators/tropical/data/lists/gamma2_L<L>_with_selfloops.txt (L = 2-5); c: gamma2_L6.txt, gamma2_L7.txt (13 and 52 1VR
 graphs, no self-loops).
-What runs: `rebar_cpu check --what vanish` on every order: every class is built with the production options and the
+What runs: `rebar-integrate.tropical-cpu check --what vanish` on every order: every class is built with the production options and the
 number of terms left by the pruning is printed with the 1VR and self-loop flags of src/graph.cpp; then
-`rebar_cpu info --drop-selfloops` on the h lists (the production shortcut skips exactly the self-loop graphs).
+`rebar-integrate.tropical-cpu info --drop-selfloops` on the h lists (the production shortcut skips exactly the self-loop graphs).
 PASS: every 1VR or self-loop graph has 0 terms (b, h, c); for h every generalized tadpole has 0 terms; no other
 graph has 0 terms; --drop-selfloops drops exactly the self-loop graphs.
 """
@@ -57,7 +57,7 @@ def gtadpole(nk):
 def main():
     exe = C.cpu_binary()
     if not exe:
-        C.verdict("I2", True, "nothing run", skip="the CPU binary (make -C integrator cpu VARIANTS=e16 failed)")
+        C.verdict("I2", True, "nothing run", skip="the CPU binary (make -C integrators/tropical cpu VARIANTS=e16 failed)")
     jobs = [("b", L, ["--gen", "--selfloops"]) for L in range(2, 6)]
     jobs += [(k, L, ["--list", os.path.join(C.LISTS, "gamma2_L%d_with_selfloops.txt" % L)]) for k in "hc" for L in range(2, 6)]
     jobs += [("c", L, ["--list", os.path.join(C.LISTS, "gamma2_L%d.txt" % L)]) for L in (6, 7)]

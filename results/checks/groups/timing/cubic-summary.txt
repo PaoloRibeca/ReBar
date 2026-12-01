@@ -1,0 +1,6 @@
+# cubic (checked form), run-checked.sh wall time of this run 79 s
+# order	chunks done/all	classes	failed	pass-2 chunks	CPU s	largest RSS MB	checks ok/failed
+b7	1/1	3150	0	0	1.66	10	N1 3150/0 N2 3150/0 v0 3150/0
+b8	4/4	21689	0	0	16.72	16	N1 21689/0 N2 21689/0 v0 21689/0
+b9	48/48	166047	0	0	175.54	18	N1 166047/0 N2 166047/0 v0 166047/0
+b10	563/563	1377678	0	0	2286.39	36	N1 1377678/0 N2 1377678/0 v0 1377678/0

@@ -30,7 +30,7 @@ at L <= 7 and Gamma(2) at L <= 8.
 Inputs: graphs/lists/<L>-loop-4 (L = 1-7) and <L>-loop-2 (L = 2-8, of which the graphs without self-loops);
 the Phi4tools lists paclet/Resources/INTEGRANDS/int4pt0<L+1>.txt and int2pt0<L>.txt of
 github.com/g-spada/Phi4tools at tag v1.0.2 = commit abd3b8b85ff66e0fb51dfb1e72f773ccfc33b43b, kept verbatim in
-integrator/data/lists/ (gamma4_L6, L7 = int4pt07, 08; gamma2_L6, L7 = int2pt06, 07) and results/checks/phi4tools/
+integrators/tropical/data/lists/ (gamma4_L6, L7 = int4pt07, 08; gamma2_L6, L7 = int2pt06, 07) and results/checks/phi4tools/
 (the others), with the SHA-256 recorded below.
 What runs: the SHA-256 of every Phi4tools file; every graph of our lists converted to its canonical Nickel index by
 graphs/tools/gaugraph.py (the self-loop graphs of the <L>-loop-2 lists left out); the two sets compared.  With

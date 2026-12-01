@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # rebar-merge.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
-# Validates contributions (the JSON of one rebar_cpu / rebar_gpu run, version >= 0.3.0, read streaming) against the
+# Validates contributions (the JSON of one run of the integrator, version >= 0.3.0, read streaming) against the
 # ledger and folds them in: archives each run as received (ledger-archive/<order>/<id>.json.xz), folds its per-class
 # registers into the order's stats (Welford registers merged pairwise), adds the exact weights of new classes,
 # records the seed and a manifest entry, and recomputes the order's statistics, chunk by chunk of list positions.
@@ -33,8 +33,10 @@ usage: rebar-merge.py [--ledger DIR] [--archive DIR] [--id ID | --label LABEL] [
        rebar-merge.py [--ledger DIR] --rebuild [ORDER ...]       recompute orders.json's statistics from the stats
        rebar-merge.py [--ledger DIR] --check [ORDER ...]         verify the ledger's invariants
        rebar-merge.py [--ledger DIR] [--archive DIR] --replay    rebuild the ledger from the archived runs, compare
+       rebar-merge.py [--ledger DIR] --drop ORDER ...            remove orders from the ledger (registers, manifest,
+                                                                 seeds; never the archive), to rebuild them by merges
 
-A run is the JSON of a rebar_cpu / rebar_gpu run (plain or .xz, read streaming, any size).  Several files are merged as
+A run is the JSON of a run of the integrator (plain or .xz, read streaming, any size).  Several files are merged as
 one batch: each is validated against the ledger's state and the files of the batch accepted before it, chunk by
 chunk of list positions (memory bounded by a chunk); every accepted run is archived as received
 (<archive>/<order>/<id>.json.xz, default <ledger>/../ledger-archive; never deleted) and checked to decompress to its
@@ -45,17 +47,19 @@ order's statistics recomputed.  With several files, --id is a template: {n} is t
 The id defaults to <date>-<devices>-<order>-<label>-seed<seed> (date of the run's utc, devices e.g. h200x5 or cpu2,
 label 'run'); a file already at ledger/<order>/runs/<id>.json (where rebar-refine.sh writes) keeps its name.  Rules
 (a failure refuses the contribution unless --force; warnings do not):
-  1. known program and version (>= 0.3.0), kind b/h/c, production settings (fp64, salted-v1 streams, omega_scale 0.7,
+  1. known program and version (>= 0.3.0), kind b/h/c/s/o/x, production settings (fp64, salted-v1 streams, omega_scale 0.7,
      omega_shift2 2), no emulated devices, no --dedup;
-  2. every class is in the order's list (integrator/data/lists; without a list, in the classes the ledger already has),
+  2. every class is in the order's list (integrators/tropical/data/lists; without a list, in the classes the ledger already has),
      no duplicates; its salt is FNV-1a(kind|L|nickel), its prefactor Gamma(pw) pi^(-L/2) and the order's, its 1VR
      flag the list's, its weight polynomial S c_k / 3^m exactly (integers c_k) and the ledger's, S its value at N = 1;
      a complete contribution has the same class set as the earlier complete ones;
   3. the seed is unused for this (kind, L) in seeds.json (or reserved for this id by rebar-refine.sh);
   4. known kernel build signature, and on GPUs a passed start-up self-test on every device that produced samples;
   5. classes with non-finite samples (nbad > 0) are excluded from the pool and listed;
-  6. chi^2 of the per-class values against the pooled ledger (same classes): p > 1e-6, and the largest |z| with
-     Bonferroni-corrected p > 1e-6; the report names the worst classes (all of it goes into the manifest).
+  6. chi^2 of the per-class values against the pooled ledger (same classes), z = (v - V)/sqrt(e_eff^2 + E_eff^2) with
+     each error inflated by its own uncertainty, e_eff^2 = e^2 (1 + (kappa - 1)/(4 n)) (kappa the class's kurtosis,
+     n its samples; see inflation()): p > 1e-6, and the largest |z| with Bonferroni-corrected p > 1e-6; the report
+     names the worst classes (all of it goes into the manifest).
 The same id merged again: identical file (the same SHA-256) -> nothing to do; anything else -> refused (the state is
 folded: a run cannot be taken out or replaced)."""
 import heapq, math, os, re, shutil, sys, tempfile
@@ -114,8 +118,12 @@ def run_rules(R):
     """Rules 1 and 4, from the run-level fields: (fails of rule 1, fails of rule 4, warnings, notes)."""
     f1, f4, warns, info = [], [], [], []
     if not RL.PROGRAM_RE.match(R.get("program") or ""):
-        f1.append("program %r is not rebar_cpu / rebar_gpu (nor rbar_cpu / rbar_gpu, the name recorded before 2026-10-27), "
-                  "with an optional limit-variant suffix such as -e18" % R.get("program"))
+        f1.append("program %r is not rebar-integrate.tropical-cpu / rebar-integrate.tropical-gpu (nor rebar_cpu / "
+                  "rebar_gpu or rbar_cpu / rbar_gpu, the names recorded before 0.5.0), with an optional limit-variant "
+                  "suffix such as -e18" % R.get("program"))
+    elif not RL.program_of_version(R.get("program"), R.get("version")):
+        f1.append("program %r is not a name of version %s (rebar_ledger.PROGRAMS: rbar_* through 0.4.3, rebar_* at "
+                  "0.4.3, rebar-integrate.tropical-* from 0.5.0)" % (R.get("program"), R.get("version")))
     if vtuple(R.get("version")) < (0, 3, 0):
         f1.append("version %s < 0.3.0 (no weight polynomials)" % R.get("version"))
     elif R.get("version") not in RL.KNOWN_VERSIONS:
@@ -129,7 +137,10 @@ def run_rules(R):
     if (R.get("args") or {}).get("dedup"):
         f1.append("--dedup run: merged Whitney twins are different classes")
     if R.get("build_signature") not in RL.KNOWN_SIGNATURES:
-        f4.append("build signature %s is not known good" % R.get("build_signature"))
+        f4.append("build signature %s is not known good: once this build's start-up self-tests are trusted, add the entry "
+                  "\"%s\",   # %s %s %s to KNOWN_SIGNATURES in series/rebar_ledger.py and merge again (--force merges "
+                  "without registering it)" % (R.get("build_signature"), R.get("build_signature"), R.get("program"),
+                                               R.get("version"), R.get("build") or ""))
     bi = R.get("backend_info") or {}
     if R.get("backend") == "cuda":
         for d in bi.get("devices", []):
@@ -140,19 +151,39 @@ def run_rules(R):
         if bi.get("fallback_samples"):
             warns.append("%g samples were computed on the host after a device failure" % bi["fallback_samples"])
     else:
-        info.append("cpu backend: no device self-test (the CPU golden checks of integrator/ apply)")
+        info.append("cpu backend: no device self-test (the CPU golden checks of integrators/tropical/ apply)")
     return f1, f4, warns, info
 
 
+def inflation(kappa, n):
+    """The factor 1 + (kappa - 1)/(4 n) on the squared error of a class in the merge test: the error inflated by its
+    own uncertainty.  The error e = s/sqrt(n) is estimated from the same n samples as the value; the sample variance
+    s^2 has Var(s^2) = (kappa - 1) sigma^4 / n (kappa = mu4/sigma^4 the kurtosis of the weight), so the relative
+    standard deviation of s, and of e, is about sqrt((kappa - 1)/n)/2, and e_eff^2 = e^2 + (e sqrt((kappa - 1)/(4 n)))^2
+    = e^2 (1 + (kappa - 1)/(4 n)) adds that one standard deviation in quadrature.  A class at the sample floor of a
+    pilot with a heavy-tailed weight (kappa ~ 10^3-10^4 at n = 16384) carries an error uncertain by 10-20%, and
+    underestimated on average, which the plain z = (v - V)/sqrt(e^2 + E^2) takes at face value; a class with millions
+    of samples (kappa/n ~ 1e-4) is inflated by 1e-5 or less, so the ten-loop tests do not move.  Without a kurtosis,
+    or with kappa < 1 or n < 2, the factor is 1 (the stored registers never change: the inflation is in the test)."""
+    if not isinstance(kappa, (int, float)) or not math.isfinite(kappa) or kappa < 1 or not isinstance(n, (int, float)) or n < 2:
+        return 1.0
+    return 1.0 + (kappa - 1.0) / (4.0 * n)
+
+
 class Consistency:
-    """Rule 6, accumulated class by class: z = (v - V)/sqrt(e^2 + E^2) of the classes in common with the pool."""
+    """Rule 6, accumulated class by class: z = (v - V)/sqrt(e_eff^2 + E_eff^2) of the classes in common with the pool,
+    both errors inflated by their own uncertainty (inflation(): e_eff^2 = e^2 (1 + (kappa - 1)/(4 n)); the pool's
+    kurtosis and n are those of its registers).  The report shows the errors as stored, the test uses the inflated
+    ones; the order-sum test and the Bonferroni test use the same e_eff."""
     def __init__(self):
         self.chi2, self.k, self.seq, self.top = 0, 0, 0, []
         self.s_c = self.s_p = self.v_c = self.v_p = 0.0
 
     def add(self, c, p):
         v, e = c["pref"] * c["mean_w"], c["pref"] * c["sd_w"] / math.sqrt(c["n"])
-        d = math.sqrt(e * e + p["error"] ** 2)
+        e2 = e * e * inflation(c.get("kurtosis"), c["n"])
+        E2 = p["error"] ** 2 * inflation(p.get("kurtosis"), p.get("n"))
+        d = math.sqrt(e2 + E2)
         if d > 0:
             z = (v - p["value"]) / d
             self.chi2 += z ** 2
@@ -163,9 +194,9 @@ class Consistency:
                 heapq.heappop(self.top)
         w = RL.poly(c["weight_poly"], 1)
         self.s_c += w * v
-        self.v_c += (w * e) ** 2
+        self.v_c += w * w * e2
         self.s_p += w * p["value"]
-        self.v_p += (w * p["error"]) ** 2
+        self.v_p += w * w * E2
 
     def result(self):
         """(report lines, failed, detail for the manifest)"""
@@ -189,7 +220,8 @@ class Consistency:
 
 
 def consistency(R, pool, excluded):
-    """chi^2 of a run-like contribution's classes against an in-memory pool {nickel: record}; (lines, failed)."""
+    """chi^2 of a run-like contribution's classes against an in-memory pool {nickel: record} (value, error, and
+    kurtosis and n for the inflation, as pool_order / iter_classes give them); (lines, failed)."""
     acc = Consistency()
     for c in R["classes"]:
         p = pool.get(c["nickel"])
@@ -319,9 +351,11 @@ def check_order(ctx, items, refused, write):
                         it.frac.append(nk)
                 if s[0] is not None and nk not in it.excl:
                     R = s[0]
-                    sd = math.sqrt(R[RL.M2] / (R[RL.N_] - 1)) if R[RL.N_] > 1 else float("nan")
+                    n = R[RL.N_]
+                    sd = math.sqrt(R[RL.M2] / (n - 1)) if n > 1 else float("nan")
+                    kappa = n * R[RL.M4] / (R[RL.M2] * R[RL.M2]) if R[RL.M4] is not None and R[RL.M2] > 0 else None
                     pp = ref if ref is not None else c["pref"]
-                    it.cons.add(c, {"value": pp * R[RL.MEAN], "error": pp * sd / math.sqrt(R[RL.N_])})
+                    it.cons.add(c, {"value": pp * R[RL.MEAN], "error": pp * sd / math.sqrt(n), "kurtosis": kappa, "n": n})
                 elif s[0] is None and known is not None and known and nk not in known:
                     it.unknown.append(nk)
                 if nk in it.excl:
@@ -503,7 +537,7 @@ def _merge_order(ctx, items, seeds, order, force, dry, note, archive, overrides,
     entry["rows"] = ctx.C
     if ctx.extra:
         entry["extra"] = ctx.extra
-    txn.pending.update(ctx.txn.pending)
+    txn.adopt(ctx.txn)
     ctx.txn = txn
     RL.order_statistics(ctx, pending=True)
     return status, len(accepted)
@@ -604,7 +638,7 @@ def stage(it, ledger, label, get_order):
         it.say("refused: %s has no 'classes': not a run JSON" % path)
         return 2
     if R["kind"] not in RL.KINDS or X.spool is None:
-        it.say("refused: kind %r is not b, h or c (or L %r is not a number of loops)" % (R["kind"], R["L"]))
+        it.say("refused: kind %r is not one of %s (or L %r is not a number of loops)" % (R["kind"], "/".join(RL.KINDS), R["L"]))
         return 2
     order = X.order
     if not it.cid:
@@ -667,25 +701,107 @@ def check(ledger, names):
 
 
 POLICY_KEYS = ("kind", "L", "list", "list_sha256", "graphs", "target_rel", "closed", "rows")
+TEST_KEYS = ("check", "check_detail")     # the merge test of a run; "scatter" of an order sums them
+
+
+def skeleton(orders, names, archive_of):
+    """The orders.json of a ledger to rebuild from the archive: the named orders with their policy keys and no
+    contributions, the others as they are; with the archived runs of the named orders in manifest order and the
+    manifest fields a merge cannot know (merged_utc, note, the arguments' paths)."""
+    sk = {"format": RL.FORMAT3, "orders": {}}
+    items, ov = [], {}
+    for o, e in orders["orders"].items():
+        if o not in names:
+            sk["orders"][o] = e
+            continue
+        sk["orders"][o] = {k: e[k] for k in POLICY_KEYS if k in e}
+        sk["orders"][o]["contributions"] = []
+        sk["orders"][o]["status"] = RL.order_status(sk["orders"][o])
+        for c in e.get("contributions", []):
+            items.append((archive_of(o, c["id"]), c["id"]))
+            ov[c["id"]] = {"merged_utc": c.get("merged_utc"), "note": c.get("note"), "args": c.get("args")}
+    return sk, items, ov
+
+
+def drop(ledger, names, archive=None):
+    """Remove the named orders from the ledger, to rebuild them from scratch by ordinary merges: their register files
+    (<order>/stats-*.tsv, weights-*.tsv), their manifest and statistics in orders.json (the entry keeps its policy
+    keys only, as a planned order) and their seeds in seeds.json.  The archive (ledger-archive/<order>/) is never
+    touched: it keeps the superseded runs as the record (a run merged again with the same id must be the same file).
+    Used once for the equation-of-state orders of 2026-11, folded before rule 2 (doc/LEDGER.md, "Heavy tails")."""
+    orders, seeds = RL.load_orders(ledger), RL.load_seeds(ledger)
+    bad = [o for o in names if o not in orders["orders"]]
+    if bad:
+        print("refused: no order %s in %s" % (", ".join(bad), ledger))
+        return 2
+    for o in names:
+        e = orders["orders"][o]
+        d = os.path.join(ledger, o)
+        files = sorted(f for f in os.listdir(d) if re.match(r"^(stats|weights)-\d+\.tsv$", f)) if os.path.isdir(d) else []
+        for f in files:
+            os.remove(os.path.join(d, f))
+        if os.path.isdir(d) and not os.listdir(d):
+            os.rmdir(d)
+        new = {k: e[k] for k in POLICY_KEYS if k in e}
+        new["contributions"] = []
+        new["status"] = RL.order_status(new)
+        orders["orders"][o] = new
+        ns = len(seeds.get("orders", {}).pop(o, {}))
+        print("dropped %s: %d contribution(s), %d register file(s), %d seed(s) removed; the archive %s is untouched"
+              % (o, len(e.get("contributions", [])), len(files), ns, RL.archive_path(ledger, o, "", archive)[:-8]))
+    RL.save_orders(ledger, orders)
+    RL.save_seeds(ledger, seeds)
+    return 0
+
+
+def _without_tests(orders):
+    """orders.json without the merge tests (the replay recomputes them with the current statistic)"""
+    import json
+    o = json.loads(json.dumps(orders))
+    for e in o["orders"].values():
+        e.pop("scatter", None)
+        for c in e.get("contributions", []):
+            for k in TEST_KEYS:
+                c.pop(k, None)
+    return json.dumps(o, sort_keys=True)
+
+
+def compare_tests(recorded, replayed):
+    """The merge tests of the ledger's manifests against the replay's, run by run: (tests, how many differ, (largest
+    relative difference in chi^2, order, run), [runs whose verdict differs]).  A test recorded by an earlier form of
+    the statistic (rule 6 before the errors were inflated by their own uncertainty) differs in its numbers; its
+    verdict (p and Bonferroni p against P_MIN) must not."""
+    ntests, ndiff, worst, verdicts = 0, 0, (0.0, None, None), []
+    for o, e in recorded["orders"].items():
+        rep = {c["id"]: c for c in replayed["orders"].get(o, {}).get("contributions", [])}
+        for c in e.get("contributions", []):
+            a, b = c.get("check_detail") or {}, (rep.get(c["id"]) or {}).get("check_detail") or {}
+            if not a.get("dof"):
+                continue
+            ntests += 1
+            if a == b:
+                continue
+            ndiff += 1
+            rel = abs(a["chi2"] - b.get("chi2", float("nan"))) / a["chi2"] if a["chi2"] else float("inf")
+            if not rel <= worst[0]:
+                worst = (rel, o, c["id"])
+            bad = lambda d: not d or d.get("p", 0) < P_MIN or d.get("p_bonferroni", 0) < P_MIN
+            if bad(a) != bad(b):
+                verdicts.append(c["id"])
+    return ntests, ndiff, worst, verdicts
 
 
 def replay(ledger, archive=None, out=None, keep=False):
     """Rebuild the ledger from the archived runs, in manifest order (each order one batch: the state does not depend
     on the batches), into out (default: a temporary directory), and compare it with the ledger: every stats and
-    weights file and orders.json, byte for byte."""
+    weights file and orders.json, byte for byte.  The merge tests of the manifests are recomputed with the current
+    statistic: tests recorded by an earlier form of it may differ in their numbers (reported: how many, the largest
+    relative difference in chi^2), but every verdict must agree."""
     import json
     orders = RL.load_orders(ledger)
     out = out or tempfile.mkdtemp(prefix="rebar-replay-")
     os.makedirs(out, exist_ok=True)
-    sk = {"format": RL.FORMAT3, "orders": {}}
-    items, ov = [], {}
-    for o, e in orders["orders"].items():
-        sk["orders"][o] = {k: e[k] for k in POLICY_KEYS if k in e}
-        sk["orders"][o]["contributions"] = []
-        sk["orders"][o]["status"] = RL.order_status(sk["orders"][o])
-        for c in e.get("contributions", []):
-            items.append((RL.archive_path(ledger, o, c["id"], archive), c["id"]))
-            ov[c["id"]] = {"merged_utc": c.get("merged_utc"), "note": c.get("note"), "args": c.get("args")}
+    sk, items, ov = skeleton(orders, set(orders["orders"]), lambda o, cid: RL.archive_path(ledger, o, cid, archive))
     RL.write_if_changed(os.path.join(out, "orders.json"), RL.dump_json(sk))
     shutil.copyfile(os.path.join(ledger, "seeds.json"), os.path.join(out, "seeds.json"))
     missing = [p for p, _ in items if not os.path.exists(p)]
@@ -697,7 +813,7 @@ def replay(ledger, archive=None, out=None, keep=False):
     for d, _, fs in os.walk(ledger):
         rel = os.path.relpath(d, ledger)
         for f in fs:
-            if f == "orders.json" and rel == "." or re.match(r"^(stats|weights)-\d+\.tsv$", f):
+            if re.match(r"^(stats|weights)-\d+\.tsv$", f):
                 a, b = os.path.join(d, f), os.path.join(out, rel, f)
                 if not os.path.exists(b) or RL.sha256_file(a) != RL.sha256_file(b):
                     diffs.append(os.path.join(rel, f))
@@ -706,8 +822,25 @@ def replay(ledger, archive=None, out=None, keep=False):
         for f in fs:
             if re.match(r"^(stats|weights)-\d+\.tsv$", f) and not os.path.exists(os.path.join(ledger, rel, f)):
                 diffs.append(os.path.join(rel, f) + " (only in the replay)")
-    print("replay of %d archived runs into %s: %s" % (len(items), out, "identical to the ledger, bit for bit (stats, weights, orders.json)"
-          if not diffs else "%d file(s) differ: %s" % (len(diffs), ", ".join(diffs[:10]))))
+    tests = ""
+    a, b = os.path.join(ledger, "orders.json"), os.path.join(out, "orders.json")
+    if not os.path.exists(b):
+        diffs.append("orders.json")
+    elif RL.sha256_file(a) != RL.sha256_file(b):
+        replayed = RL.load_orders(out)
+        if _without_tests(orders) != _without_tests(replayed):
+            diffs.append("orders.json")
+        else:
+            ntests, ndiff, worst, verdicts = compare_tests(orders, replayed)
+            tests = ("; %d of %d merge tests were recorded by an earlier form of the statistic: chi^2 differs by at most "
+                     "%.2e relative (%s, %s)" % (ndiff, ntests, worst[0], worst[1], worst[2]))
+            if verdicts:
+                diffs.append("orders.json (the verdict of the merge test of %s differs)" % ", ".join(verdicts[:5]))
+            else:
+                tests += ", every verdict agrees"
+    print("replay of %d archived runs into %s: %s" % (len(items), out, ("identical to the ledger, bit for bit (stats, weights, orders.json)"
+          if not tests else "identical to the ledger, bit for bit (stats, weights, orders.json apart from the merge tests)" + tests)
+          if not diffs else "%d file(s) differ: %s%s" % (len(diffs), ", ".join(diffs[:10]), tests)))
     if not keep and not diffs:
         shutil.rmtree(out, ignore_errors=True)
     return 1 if diffs or st > 1 else 0
@@ -732,7 +865,7 @@ def main(argv):
             dry = True
         elif a == "--rebuild":
             rb = True
-        elif a in ("--check", "--replay"):
+        elif a in ("--check", "--replay", "--drop"):
             mode = a[2:]
         elif a == "--archive":
             archive = next(it)
@@ -747,6 +880,11 @@ def main(argv):
         return check(ledger, set(files))
     if mode == "replay":
         return replay(ledger, archive, files[0] if files else None, keep=bool(files))
+    if mode == "drop":
+        if not files:
+            print("refused: --drop needs the orders to remove (e.g. --drop s5 s6 s7 s8 o4 o5 o6 o7 x2 x3 x4 x5)")
+            return 2
+        return drop(ledger, files, archive)
     if not files:
         print(__doc__)
         return 2

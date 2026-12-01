@@ -31,15 +31,17 @@ classes in common, p > 1e-6, and the largest |z| with Bonferroni-corrected p > 1
 
 Inputs: ledger/orders.json (the statistics of every order and the manifest: per run its SHA-256, coverage and merge
 test), ledger/<order>/weights-*.tsv and stats-*.tsv (format 3: the exact weights and the folded registers); for (b)
-the archive of the merged runs, ledger-archive/<order>/<id>.json.xz next to the ledger (outside git, deposited on
-Zenodo).
+the archive of the merged runs, ledger-archive/<order>/<id>.json.xz next to the ledger (outside git, not distributed with
+the repository).
 What runs:
   (a) series/rebar-merge.py --check, the invariants: every file's SHA-256 as recorded; per order the sum of n over
       the classes equal to the samples folded by its runs, the sum of k (from their coverage) to the classes they
       folded; the statistics of orders.json equal to those recomputed from the stats; weights for every class;
   (b) series/rebar-merge.py --replay: the ledger rebuilt from the archived runs, in manifest order, into a temporary
       directory, every rule and merge test run again, and compared with the ledger byte for byte (every stats and
-      weights file, and orders.json with the manifest and its merge tests); SKIP when the archive is absent;
+      weights file, and orders.json with the manifest; a merge test recorded by an earlier form of the statistic
+      may differ in its numbers, which the tool reports, never in its verdict: check S7); SKIP when the archive is
+      absent;
   (c) the merge test of every run that had classes in common with the pool before it (its manifest entry,
       check_detail: chi^2, dof, p, largest |z|, Bonferroni p; recomputed by (b)), and no forced merge;
   (d) the scatter between seeds of every order with such tests (orders.json scatter: the sum of their chi^2 over the

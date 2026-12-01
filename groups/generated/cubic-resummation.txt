@@ -1,0 +1,104 @@
+# The cubic model resummed (groups/resummation.py): errors are those of the resummation, including the fixed point; statistical standard deviations from 200 draws (seed 20261103)
+
+Ising fixed point (0, vbar*): omega2 = G_u(0, vbar*) against 3 - 2/nu_I = -0.17475
+  L= 6  vbar* 1.4173(70)   omega1 0.784(21)    omega2 -0.1752(91)  (shift -0.1752(83))  eta 0.0309(35)   nu 0.6298(18)
+  L= 7  vbar* 1.4141(48)   omega1 0.791(17)    omega2 -0.1750(59)  (shift -0.1750(53))  eta 0.0312(25)   nu 0.6299(12)
+  L= 8  vbar* 1.4116(33)   omega1 0.796(15)    omega2 -0.1748(38)  (shift -0.1748(33))  eta 0.0324(25)   nu 0.62995(77)
+  L= 9  vbar* 1.4106(21)   omega1 0.799(12)    omega2 -0.1749(27)  (shift -0.1749(25))  eta 0.0329(19)   nu 0.62994(53)
+  L=10  vbar* 1.4093(22)   omega1 0.803(14)    omega2 -0.1748(26)  (shift -0.1748(23))  eta 0.0333(18)   nu 0.62997(51)
+
+Cubic fixed point, N = 3 (L: ubar*, vbar*, omega1, omega2, eta, nu; [statistical s.d.])
+  L= 6  ustar 1.317(22)  vstar 0.100(28)  omega1 0.781(12)  omega2 0.0112(26)  eta 0.0326(29)  nu 0.7037(35)  [eta 6.7e-08 nu 2.3e-07 omega1 1.7e-06 omega2 5.2e-07 ustar 1.8e-06 vstar 3.8e-06]
+  L= 7  ustar 1.3129(85)  vstar 0.1048(90)  omega1 0.7818(66)  omega2 0.0120(14)  eta 0.0331(20)  nu 0.7050(23)  [eta 1.2e-07 nu 4.1e-07 omega1 4.5e-06 omega2 1.2e-06 ustar 3.8e-06 vstar 7.2e-06]
+  L= 8  ustar 1.3114(50)  vstar 0.1066(56)  omega1 0.7820(22)  omega2 0.0122(12)  eta 0.0343(17)  nu 0.7058(16)  [eta 2.8e-07 nu 9.1e-07 omega1 8.6e-06 omega2 3.4e-06 ustar 9.9e-06 vstar 1.8e-05]
+  L= 9  ustar 1.3103(19)  vstar 0.1080(24)  omega1 0.78181(86)  omega2 0.01244(57)  eta 0.0347(14)  nu 0.7065(16)  [eta 5.9e-07 nu 2.3e-06 omega1 2.1e-05 omega2 7.3e-06 ustar 2.3e-05 vstar 4.1e-05]
+  L=10  ustar 1.30993(83)  vstar 0.1087(11)  omega1 0.78168(80)  omega2 0.01266(38)  eta 0.0352(14)  nu 0.7070(14)  [eta 1.5e-06 nu 5.5e-06 omega1 2.8e-05 omega2 2.6e-05 ustar 6.6e-05 vstar 1.1e-04]
+  L=10 parts: ustar b=10.5 alpha=6 delta 8.3e-04 sigma 2.1e-04 spread 4.2e-04 fp 0.0e+00 |R| 54; vstar b=10.5 alpha=6 delta 1.1e-03 sigma 4.0e-04 spread 6.6e-04 fp 0.0e+00 |R| 54; omega1 b=11 alpha=4.5 delta 5.6e-04 sigma 1.9e-04 spread 6.1e-04 fp 1.9e-04 |R| 82; omega2 b=11 alpha=2.5 delta 7.0e-05 sigma 4.1e-05 spread 1.2e-04 fp 2.6e-04 |R| 88; eta b=4.5 alpha=9 delta 4.0e-04 sigma 1.8e-04 spread 1.4e-03 fp 1.4e-05 |R| 290; nu b=7.5 alpha=7.5 delta 4.1e-04 sigma 2.2e-04 spread 1.3e-03 fp 3.7e-05 |R| 228
+
+Cubic fixed point, N = 4 (L: ubar*, vbar*, omega1, omega2, eta, nu; [statistical s.d.])
+  L= 6  ustar 0.882(25)  vstar 0.638(22)  omega1 0.783(12)  omega2 0.0735(34)  eta 0.0320(31)  nu 0.7152(48)  [eta 6.0e-08 nu 1.1e-07 omega1 1.7e-06 omega2 8.3e-08 ustar 2.1e-06 vstar 3.4e-06]
+  L= 7  ustar 0.8752(70)  vstar 0.6440(89)  omega1 0.7843(70)  omega2 0.0743(23)  eta 0.0325(22)  nu 0.7159(27)  [eta 1.1e-07 nu 2.6e-07 omega1 3.6e-06 omega2 4.8e-07 ustar 4.3e-06 vstar 6.7e-06]
+  L= 8  ustar 0.8738(42)  vstar 0.6452(36)  omega1 0.7854(29)  omega2 0.0754(13)  eta 0.0337(19)  nu 0.7164(19)  [eta 2.1e-07 nu 5.3e-07 omega1 1.2e-05 omega2 1.1e-06 ustar 8.0e-06 vstar 1.2e-05]
+  L= 9  ustar 0.8719(21)  vstar 0.6470(19)  omega1 0.7853(14)  omega2 0.0758(11)  eta 0.0340(14)  nu 0.7167(13)  [eta 6.8e-07 nu 1.3e-06 omega1 1.8e-05 omega2 1.9e-06 ustar 2.8e-05 vstar 4.1e-05]
+  L=10  ustar 0.8712(11)  vstar 0.6477(10)  omega1 0.78540(67)  omega2 0.0764(11)  eta 0.0345(14)  nu 0.7172(12)  [eta 1.6e-06 nu 4.7e-06 omega1 8.8e-05 omega2 9.9e-06 ustar 6.7e-05 vstar 9.7e-05]
+  L=10 parts: ustar b=9 alpha=6 delta 1.1e-03 sigma 5.2e-04 spread 1.0e-03 fp 0.0e+00 |R| 80; vstar b=9 alpha=6 delta 1.0e-03 sigma 5.4e-04 spread 1.0e-03 fp 0.0e+00 |R| 80; omega1 b=5.5 alpha=5 delta 5.6e-04 sigma 7.8e-05 spread 1.2e-04 fp 1.1e-04 |R| 53; omega2 b=5.5 alpha=6 delta 4.3e-04 sigma 2.1e-04 spread 1.0e-03 fp 6.1e-05 |R| 160; eta b=4 alpha=9 delta 4.0e-04 sigma 1.9e-04 spread 1.4e-03 fp 9.8e-06 |R| 276; nu b=7 alpha=7.5 delta 3.6e-04 sigma 2.0e-04 spread 1.1e-03 fp 1.3e-04 |R| 198
+
+Cubic fixed point, N = 2 (L: ubar*, vbar*, omega1, omega2, eta, nu; [statistical s.d.])
+  L= 6  ustar 2.362(12)  vstar -1.4173(70)  omega1 0.784(25)  omega2 -0.175(11)  eta 0.0309(37)  nu 0.6298(22)
+  L= 7  ustar 2.3569(80)  vstar -1.4141(48)  omega1 0.791(18)  omega2 -0.1750(66)  eta 0.0312(26)  nu 0.6299(13)
+  L= 8  ustar 2.3526(55)  vstar -1.4116(33)  omega1 0.796(15)  omega2 -0.1748(38)  eta 0.0324(25)  nu 0.62995(77)
+  L= 9  ustar 2.3510(35)  vstar -1.4106(21)  omega1 0.799(12)  omega2 -0.1749(27)  eta 0.0329(19)  nu 0.62994(53)
+  L=10  ustar 2.3488(36)  vstar -1.4093(22)  omega1 0.803(14)  omega2 -0.1748(26)  eta 0.0333(18)  nu 0.62997(51)
+  L=10 parts: ustar b=6 alpha=6.5 delta 1.7e-03 sigma 9.2e-04 spread 3.6e-03 fp 0.0e+00 |R| 134; vstar b=6 alpha=6.5 delta 1.0e-03 sigma 5.5e-04 spread 2.2e-03 fp 0.0e+00 |R| 134; omega1 b=8 alpha=7 delta 4.0e-03 sigma 2.1e-03 spread 1.1e-02 fp 2.3e-03 |R| 163; omega2 b=6 alpha=8.5 delta 5.8e-04 sigma 3.3e-04 spread 1.4e-03 fp 1.2e-03 |R| 147; eta b=5 alpha=9 delta 4.5e-04 sigma 2.2e-04 spread 1.7e-03 fp 1.4e-04 |R| 288; nu b=8.5 alpha=7 delta 1.2e-04 sigma 6.2e-05 spread 2.7e-04 fp 2.5e-04 |R| 144
+
+Cubic fixed point, N = inf (L: ubar*, vbar*, omega1, omega2, eta, nu; [statistical s.d.])
+  L= 6  ustar 0.1739(59)  vstar 1.4173(70)  omega1 0.784(25)  omega2 0.180(20)  eta 0.0309(37)  nu 0.7093(57)
+  L= 7  ustar 0.1729(17)  vstar 1.4141(48)  omega1 0.791(18)  omega2 0.1775(85)  eta 0.0312(26)  nu 0.7086(28)
+  L= 8  ustar 0.17276(82)  vstar 1.4120(25)  omega1 0.796(15)  omega2 0.1764(38)  eta 0.0325(24)  nu 0.7083(15)
+  L= 9  ustar 0.17277(47)  vstar 1.4108(19)  omega1 0.799(13)  omega2 0.1758(17)  eta 0.0329(19)  nu 0.70816(72)
+  L=10  ustar 0.17295(28)  vstar 1.4096(20)  omega1 0.804(13)  omega2 0.1753(11)  eta 0.0333(18)  nu 0.70804(44)
+  L=10 parts: ustar b=8 alpha=6.5 delta 2.8e-04 sigma 8.8e-05 spread 1.4e-04 fp 0.0e+00 |R| 136; vstar b=8 alpha=6.5 delta 1.2e-03 sigma 5.2e-04 spread 2.0e-03 fp 0.0e+00 |R| 136; omega1 b=8 alpha=7 delta 4.0e-03 sigma 2.1e-03 spread 1.1e-02 fp 2.1e-03 |R| 163; omega2 b=4.5 alpha=6 delta 1.5e-04 sigma 4.9e-05 spread 8.8e-05 fp 9.9e-04 |R| 64; eta b=5 alpha=9 delta 4.5e-04 sigma 2.2e-04 spread 1.7e-03 fp 1.3e-04 |R| 288; nu b=5.5 alpha=4 delta 3.9e-05 sigma 1.1e-05 spread 1.8e-05 fp 2.5e-04 |R| 56
+
+Cubic minus O(3), the same (b, alpha):
+  L= 6  nu -0.0005(15)  eta -0.00007(39)
+  L= 7  nu -0.00047(83)  eta -0.00005(24)
+  L= 8  nu -0.00049(25)  eta -0.000039(80)
+  L= 9  nu -0.000519(73)  eta -0.000034(45)
+  L=10  nu -0.000503(88)  eta -0.000022(46)
+
+O(N) fixed point: ubar*, omega2 = G_v(ubar*, 0) (shift: from ubar G_v)
+  N=2    L= 6  ubar* 1.4066(47)    omega2 0.1031(56)    shift 0.1031(59)     [stat ustar 1.2e-06 omega2 3.3e-07]
+  N=2    L= 7  ubar* 1.4049(31)    omega2 0.1039(43)    shift 0.1039(46)     [stat ustar 2.4e-06 omega2 7.0e-07]
+  N=2    L= 8  ubar* 1.4038(12)    omega2 0.1049(23)    shift 0.1050(26)     [stat ustar 5.6e-06 omega2 2.0e-06]
+  N=2    L= 9  ubar* 1.40340(67)   omega2 0.1054(20)    shift 0.1055(21)     [stat ustar 1.1e-05 omega2 5.0e-06]
+  N=2    L=10  ubar* 1.40298(50)   omega2 0.1064(22)    shift 0.1064(22)     [stat ustar 4.0e-05 omega2 2.1e-05]
+  N=2.8  L= 6  ubar* 1.3948(32)    omega2 0.0097(31)    shift 0.0096(31)   
+  N=2.8  L= 7  ubar* 1.3942(19)    omega2 0.0094(16)    shift 0.0094(16)   
+  N=2.8  L= 8  ubar* 1.39402(67)   omega2 0.00929(54)   shift 0.00928(50)  
+  N=2.8  L= 9  ubar* 1.39401(25)   omega2 0.00927(19)   shift 0.00927(19)  
+  N=2.8  L=10  ubar* 1.39409(13)   omega2 0.009291(98)  shift 0.009291(99) 
+  N=2.85 L= 6  ubar* 1.3940(32)    omega2 0.0042(31)    shift 0.0041(31)   
+  N=2.85 L= 7  ubar* 1.3935(18)    omega2 0.0039(15)    shift 0.0039(15)   
+  N=2.85 L= 8  ubar* 1.39332(62)   omega2 0.00373(54)   shift 0.00374(53)  
+  N=2.85 L= 9  ubar* 1.39334(25)   omega2 0.00368(21)   shift 0.00368(21)  
+  N=2.85 L=10  ubar* 1.39341(13)   omega2 0.00367(17)   shift 0.00368(19)  
+  N=2.9  L= 6  ubar* 1.3932(31)    omega2 -0.0012(29)   shift -0.0012(29)  
+  N=2.9  L= 7  ubar* 1.3928(18)    omega2 -0.0016(13)   shift -0.0016(13)  
+  N=2.9  L= 8  ubar* 1.39261(57)   omega2 -0.00179(56)  shift -0.00175(49) 
+  N=2.9  L= 9  ubar* 1.39266(22)   omega2 -0.00187(25)  shift -0.00187(25) 
+  N=2.9  L=10  ubar* 1.39279(14)   omega2 -0.00187(30)  shift -0.00187(31) 
+  N=2.95 L= 6  ubar* 1.3924(31)    omega2 -0.0065(27)   shift -0.0065(27)  
+  N=2.95 L= 7  ubar* 1.3920(17)    omega2 -0.0070(12)   shift -0.0069(12)  
+  N=2.95 L= 8  ubar* 1.39190(56)   omega2 -0.00728(60)  shift -0.00720(56) 
+  N=2.95 L= 9  ubar* 1.39196(19)   omega2 -0.00730(42)  shift -0.00730(41) 
+  N=2.95 L=10  ubar* 1.39204(15)   omega2 -0.00741(44)  shift -0.00748(37) 
+  N=3    L= 6  ubar* 1.3917(30)    omega2 -0.0118(26)   shift -0.0118(25)    [stat ustar 1.2e-06 omega2 2.6e-07]
+  N=3    L= 7  ubar* 1.3913(16)    omega2 -0.0123(13)   shift -0.0123(12)    [stat ustar 2.3e-06 omega2 3.2e-07]
+  N=3    L= 8  ubar* 1.39117(58)   omega2 -0.01266(69)  shift -0.01254(61)   [stat ustar 4.9e-06 omega2 6.3e-07]
+  N=3    L= 9  ubar* 1.39126(18)   omega2 -0.01276(54)  shift -0.01276(53)   [stat ustar 9.1e-06 omega2 1.1e-06]
+  N=3    L=10  ubar* 1.39134(18)   omega2 -0.01285(64)  shift -0.01299(50)   [stat ustar 1.4e-05 omega2 1.9e-06]
+  N=4    L= 6  ubar* 1.3745(29)    omega2 -0.1095(47)   shift -0.1095(44)    [stat ustar 1.1e-06 omega2 1.9e-07]
+  N=4    L= 7  ubar* 1.37492(82)   omega2 -0.1133(36)   shift -0.1130(36)    [stat ustar 1.7e-06 omega2 7.9e-07]
+  N=4    L= 8  ubar* 1.37527(50)   omega2 -0.1146(32)   shift -0.1119(37)    [stat ustar 3.1e-06 omega2 2.3e-06]
+  N=4    L= 9  ubar* 1.37548(89)   omega2 -0.1164(37)   shift -0.1164(50)    [stat ustar 4.7e-06 omega2 8.8e-06]
+  N=4    L=10  ubar* 1.3757(12)    omega2 -0.1172(35)   shift -0.1168(45)    [stat ustar 7.8e-06 omega2 2.9e-05]
+
+N_c (omega2 = 0 at the O(N) fixed point):
+  L= 6  N_c 2.889(26) [stat 2.4e-06]  d omega2/dN -0.1081  shift 2.8889
+  L= 7  N_c 2.886(12) [stat 3.0e-06]  d omega2/dN -0.1089  shift 2.8856
+  L= 8  N_c 2.8838(51) [stat 5.7e-06]  d omega2/dN -0.1104  shift 2.8841
+  L= 9  N_c 2.8832(23) [stat 9.8e-06]  d omega2/dN -0.1109  shift 2.8832
+  L=10  N_c 2.8831(27) [stat 1.7e-05]  d omega2/dN -0.1107  shift 2.8832
+
+N = 2 control (the cubic fixed point is the Ising one mapped; differences):
+  L= 6  ustar 1.3e-13  vstar -1.9e-13  omega1 2.0e-10  omega2 -8.3e-10  eta 1.3e-15  nu -4.8e-15  same parameters for eta, nu: True
+  L= 7  ustar 4.2e-13  vstar -6.1e-13  omega1 4.7e-10  omega2 -1.8e-09  eta 3.7e-15  nu -1.9e-14  same parameters for eta, nu: True
+  L= 8  ustar 1.3e-12  vstar -1.9e-12  omega1 4.0e-09  omega2 3.8e-10  eta 1.2e-14  nu -5.5e-14  same parameters for eta, nu: True
+  L= 9  ustar 2.7e-12  vstar -4.0e-12  omega1 2.2e-08  omega2 -5.5e-08  eta 2.7e-14  nu -1.1e-13  same parameters for eta, nu: True
+  L=10  ustar 6.2e-12  vstar -8.1e-12  omega1 7.3e-09  omega2 9.3e-06  eta 1.0e-13  nu -7.7e-14  same parameters for eta, nu: True
+
+N = infinity control: exact nu 0.70790, omega2 0.17475 (extrapolation residue 0.0e+00)
+
+CPV's procedure (mean (standard deviation) over the combinations of their boxes):
+  p=6  O(N): N=2 ubar* 1.4078(24) omega2 0.1030(32), N=3 ubar* 1.3927(17) omega2 -0.0127(29), N=4 ubar* 1.37479(52) omega2 -0.1109(15);  N_c 2.882(26) (1225);  cubic: N=3 ustar 1.3213(90) vstar 0.0961(95) omega1 0.7816(25) omega2 0.0098(13), N=4 ustar 0.8818(66) vstar 0.6384(63) omega1 0.782(19) omega2 0.075(17)
+  p=10  O(N): N=2 ubar* 1.40345(39) omega2 0.10590(62), N=3 ubar* 1.391449(84) omega2 -0.01317(19), N=4 ubar* 1.37616(33) omega2 -0.11568(81);  N_c 2.8820(10) (1225);  cubic: N=3 ustar 1.31097(80) vstar 0.10729(99) omega1 0.78142(18) omega2 0.01234(18), N=4 ustar 0.87221(84) vstar 0.64675(73) omega1 0.78522(22) omega2 0.07586(54)

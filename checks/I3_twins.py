@@ -27,8 +27,8 @@ Claim (paper, Sec. II B 2, "Twins"): 2-isomorphic graphs (twins: the same cycle 
 integrals; their subtracted integrands, summed over the positions of the insertion, agree pointwise under the matroid
 map of the lines: all 3 pairs at four loops and all 25 non-vanishing pairs at five loops for B_L.
 
-Inputs: integrator/data/lists/gamma4_L4.txt, gamma4_L5.txt (and gamma4_L6.txt, beyond the claim).
-What runs: `rebar_cpu check --what twins`: for every pair of graphs of a list with isomorphic cycle matroids
+Inputs: integrators/tropical/data/lists/gamma4_L4.txt, gamma4_L5.txt (and gamma4_L6.txt, beyond the claim).
+What runs: `rebar-integrate.tropical-cpu check --what twins`: for every pair of graphs of a list with isomorphic cycle matroids
 (src/graph.cpp matroid_iso), both classes are built and evaluated in long double at 64 random points with the lines of
 the second mapped by the matroid isomorphism; EQUAL means |fA - fB| <= 1e-15 sum|terms| and <= 1e-11 max|f|.
 PASS: at L = 4 and 5 every pair is EQUAL, with 3 pairs at L = 4 and 25 pairs with terms (non-vanishing) at L = 5;
@@ -48,7 +48,7 @@ EXPECT = {4: 3, 5: 25}     # non-vanishing pairs quoted by the paper
 def main():
     exe = C.cpu_binary()
     if not exe:
-        C.verdict("I3", True, "nothing run", skip="the CPU binary (make -C integrator cpu VARIANTS=e16 failed)")
+        C.verdict("I3", True, "nothing run", skip="the CPU binary (make -C integrators/tropical cpu VARIANTS=e16 failed)")
     ok, cells = True, []
     for L in (4, 5, 6):
         st, so, se = C.run([exe, "check", "--what", "twins", "--kind", "b", "--loops", str(L), "--list", os.path.join(C.LISTS, "gamma4_L%d.txt" % L)])

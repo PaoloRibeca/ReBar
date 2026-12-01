@@ -24,8 +24,8 @@ The tools are in [`../tools/`](../tools/):
 The version that people cite is the one in `CURRENT`, set by hand when a release is made (`tools/release package
 0.5.0` writes it; commit it before `ci-begin`). Every build is also stamped automatically by `tools/build-info`
 with the number of files committed over the whole history, which grows with every commit, the date of the last
-commit and its short hash (`+` when the tree had uncommitted changes): `rebar_cpu version` prints, for instance,
-`rebar_cpu 0.4.3 build 0.4.3-4167 2026-10-28 63420a4 variant e16 (...)`, and every run JSON records the stamp as
+commit and its short hash (`+` when the tree had uncommitted changes): `rebar-integrate.tropical-cpu version` prints, for instance,
+`rebar-integrate.tropical-cpu 0.4.3 build 0.4.3-4167 2026-10-28 63420a4 variant e16 (...)`, and every run JSON records the stamp as
 `build` next to `version`. Two builds of one release are thus told apart, and a run can be traced to its commit.
 The stamp is read at `make` time: after a commit, `make clean` before rebuilding gives the new one (`tools/release`
 always rebuilds).

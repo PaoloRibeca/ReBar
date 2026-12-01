@@ -27,10 +27,10 @@ Claim (paper, Sec. II B 2 "Constructing the integrands"): the built classes of a
 file by a CPU-only job (`rebar build --class-cache FILE`) and loaded by every later run; a run with and without the
 cache gives bitwise the same results.
 
-Inputs: integrator/data/lists/gamma4_L5.txt (b), gamma2_L5.txt (h), gamma2_L4.txt (c).
-What runs, for each order: `rebar_cpu build --class-cache F`; `rebar_cpu run ... --class-cache F` (it must report that
+Inputs: integrators/tropical/data/lists/gamma4_L5.txt (b), gamma2_L5.txt (h), gamma2_L4.txt (c).
+What runs, for each order: `rebar-integrate.tropical-cpu build --class-cache F`; `rebar-integrate.tropical-cpu run ... --class-cache F` (it must report that
 every class came from F) and the same run without the cache (same seed 4242, pilot 1024, 1e5 samples, 2 threads);
-integrator/tools/jsoncmp.py A B --checkpoint with tolerance 0: every per-class and order number of the two JSONs
+integrators/tropical/tools/jsoncmp.py A B --checkpoint with tolerance 0: every per-class and order number of the two JSONs
 (timings excluded) and the checkpoint rows (sample counters, plan, accumulator bit patterns).
 PASS: for every order the cached run used only cached classes and jsoncmp reports AGREE.
 """
@@ -48,7 +48,7 @@ ORDERS = [("b", 5, "gamma4_L5.txt", ["--drop-1vr"]), ("h", 5, "gamma2_L5.txt", [
 def main():
     exe = C.cpu_binary()
     if not exe:
-        C.verdict("I4", True, "nothing run", skip="the CPU binary (make -C integrator cpu VARIANTS=e16 failed)")
+        C.verdict("I4", True, "nothing run", skip="the CPU binary (make -C integrators/tropical cpu VARIANTS=e16 failed)")
     d = tempfile.mkdtemp(prefix="rebar-I4-")
     ok, cells = True, []
     try:

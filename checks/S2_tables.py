@@ -28,7 +28,7 @@ the paper inputs from papers/ten-loop/generated/ (values.tex, newsums.tex, valid
 series/ from the ledger and nothing else, so that regenerating them reproduces them exactly.
 
 Inputs: the ledger (orders.json and the per-class statistics, read through series/rebar_ledger.py),
-integrator/tools/refs.py; series/coefficients.py, checks.py, tables.py, largeorder.py, costfig.py, resum.py, polynomials.py; papers/ten-loop/generated/*.tex
+integrators/tropical/tools/refs.py; series/coefficients.py, checks.py, tables.py, largeorder.py, costfig.py, resum.py, polynomials.py; papers/ten-loop/generated/*.tex
 (as distributed); papers/ten-loop/sections/*.tex and papers/ten-loop/main.tex.
 What runs: the chain of `make -C series` (coefficients.py --json, checks.py --json, tables.py, largeorder.py
 --tex, costfig.py --tex, resum.py --tex, polynomials.py --tex), into a temporary directory, without touching the repository.

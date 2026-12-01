@@ -9,7 +9,7 @@ driver.
     make -C series check        # self-tests (about 20 s; the eight-loop reproduction reads the run archive)
     make -C series status       # the orders of the ledger
     python3 series/rebar-merge.py RUN.json                       # fold a run into the ledger
-    series/rebar-refine.sh --bin integrator/bin/rebar_gpu --seconds 36000 [--order b8]   # a new run, then merge
+    series/rebar-refine.sh --bin integrators/tropical/bin/rebar-integrate.tropical-gpu --seconds 36000 [--order b8]   # a new run, then merge
 
 | File | What it does |
 |---|---|
@@ -19,7 +19,9 @@ driver.
 | `coefficients.py` | per-order sums as polynomials in $N$ and at $N = 0$–4; the Callan–Symanzik relations; $\beta$, $\eta$, $\eta_{\phi^2}$, $\nu$ in $\bar u$ at $N = 0$–4 with errors, and their numerator polynomials; comparison with Phi4tools |
 | `checks.py` | large-order ratio test of $\beta$; `--sumrules` runs the zero-dimensional sum rules of `graphs/tools` on the orders' lists |
 | `tables.py` | writes `../papers/ten-loop/generated/values.tex` (macros), `newsums.tex`, `validation.tex` |
-| `largeorder.py` | the large-order test: every coefficient against its leading large-order estimate, the subleading fit and the prediction of each new coefficient from the lower orders (`largeorder.tex`, `largeorder-fit.tex`) |
+| `largeorder.py` | the large-order test: every coefficient against its leading large-order estimate, the subleading fit and the prediction of each new coefficient from the lower orders (`largeorder.tex`, `largeorder-fit.tex`), with the constants of `data/instanton-d3.json`; the same estimate in $d=0$ and 1 against the exact series of `data/exact-d0-d1.json` (their extrapolation and the same fit) |
+| `data/instanton-d3.json` | the constants of the leading large-order estimate in $d=3$ (the action, $I_1$, $I_6$, $H_3$ and the renormalized one-loop determinants, with all their certified digits, 146 to 148 and 117; provenance in the file), our own recomputation (in ball arithmetic; `instanton/` of the large-order paper computes them again, to 30 and 12 digits, and check L5 compares; S3 checks their use), the only place they are typed; decimal strings, so that more digits need no change of code |
+| `data/exact-d0-d1.json` | the exact series of $\beta$ of the zero-dimensional $O(N)$ model ($N=0$–4, 100 orders) and of the anharmonic oscillator ($d=1$, $N=1$, 250 orders), to 30 significant digits, with the closed-form constants of the leading estimate in $d=0$ and 1 (provenance in the file: the series are computed in the large-order paper) |
 | `costfig.py` | the measured costs: Table tab:cost, this work's row of the effort table, Figs. 1 and 2 and the cost numbers of the text (`costhist.tex`) |
 | `routeb.py` | route B: the RG functions from the intermediate-scheme vertex functions through the $Z$ factors, against Phi4tools and route A (`routes.tex`) |
 | `polynomials.py` | the numerator polynomials $p_{X,k}(N)$ by exact algebra on polynomials in $N$, their full covariance from the per-class integrals, and the large-$N$ test (`newpoly.tex`, `generated/polynomials.json`, `.tsv`) |
@@ -29,9 +31,9 @@ driver.
 
 ## Running the integrator for the ledger
 
-Build it once (`integrator/README.md`, `TECHNICAL.md`): `make -C integrator cpu` (OpenMP; `VARIANTS=e16` builds only
-the 16-line variant, enough to 8 loops, in a few minutes) or `make -C integrator` for `bin/rebar_gpu` (CUDA 12.x; it
-re-executes `bin/rebar_gpu-e18` by itself for the 9-loop orders, so keep both; the 10-loop orders need the e20
+Build it once (`integrators/tropical/README.md`, `TECHNICAL.md`): `make -C integrators/tropical cpu` (OpenMP; `VARIANTS=e16` builds only
+the 16-line variant, enough to 8 loops, in a few minutes) or `make -C integrators/tropical` for `bin/rebar-integrate.tropical-gpu` (CUDA 12.x; it
+re-executes `bin/rebar-integrate.tropical-gpu-e18` by itself for the 9-loop orders, so keep both; the 10-loop orders need the e20
 variant, built with `VARIANTS=e20`). Version 0.4.0 or later:
 `rebar-refine.sh` relies on `--round-s` and `--resume`.
 
@@ -41,7 +43,7 @@ variant, built with `VARIANTS=e20`). Version 0.4.0 or later:
    `BIN run --resume FILE --seconds T`;
 2. otherwise picks the order (the one named, else the `open` order with the largest relative error), reserves a seed
    above every seed used so far, and runs
-   `BIN run --kind K --loops L --list integrator/data/lists/<list> [--drop-1vr] --pilot 16384 --alloc time --seconds T --seed S --round-s 900 --out ledger/<order>/runs/<id>.json`
+   `BIN run --kind K --loops L --list integrators/tropical/data/lists/<list> [--drop-1vr] --pilot 16384 --alloc time --seconds T --seed S --round-s 900 --out ledger/<order>/runs/<id>.json`
    (`--drop-1vr` for b and h; for c the one-vertex-reducible graphs are built and dropped as vanishing);
 3. merges the result with `rebar-merge.py` (a run that ended at its time box with its plan incomplete is a valid
    contribution: its counters are consistent).
@@ -55,7 +57,7 @@ Neyman rule by measured cost; it does not use the pooled errors of the ledger (s
 
 ## From sums to coefficients
 
-Conventions of `integrator/README.md` ("What it computes"): $u = g/8\pi$, $\bar u = (N+8)u/6$,
+Conventions of `integrators/tropical/README.md` ("What it computes"): $u = g/8\pi$, $\bar u = (N+8)u/6$,
 $\tilde b = \sum_L (-1)^{L+1} B_L u^{L+1}$, $h = \sum_L (-1)^L H_L u^L$, $c = \sum_L (-1)^{L+1} C_L u^L$,
 
 $$
@@ -67,7 +69,7 @@ $k = (N+8)/6$. The numerators $p_{\beta,n}(N) = (N+8)^{n-1}\beta_n$, $p_{\eta,n}
 interpolation at integer $N$ (one extra point checks the degree).
 
 Each per-order sum comes from one source, fixed at $N = 1$: the exact low orders ($B_1$, $B_2$, $H_2$, $C_1$, $C_2$), Phi4tools
-through `integrator/tools/refs.py`, or the ledger. The default (`--source best`) takes the smallest error; at present
+through `integrators/tropical/tools/refs.py`, or the ledger. The default (`--source best`) takes the smallest error; at present
 that is the ledger for $B_7$ to $B_{10}$, $H_5$ to $H_{10}$, $C_7$ to $C_{10}$ and Phi4tools or exact values for every other
 order. `--source ledger` prefers the ledger wherever it has the order, `--source refs` uses no Monte Carlo at all: fed
 with refs.py's sums the Callan–Symanzik algebra returns Phi4tools' $\beta$, $\eta$, $\nu$ to $6\times10^{-16}$ (`make check`).

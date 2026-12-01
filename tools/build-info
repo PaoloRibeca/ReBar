@@ -6,7 +6,7 @@
 # <count> is the number of files committed over the whole history, which grows with every commit and so tells two
 # builds of one release apart; <date> is that of the last commit; <commit> its short hash, with '+' when the working
 # tree has uncommitted changes.  The integrator's Makefile passes the stamp to the compiler (RB_BUILD_INFO), and
-# `rebar_cpu version` prints it.  Outside a git checkout, or in a shallow clone, or without releases/CURRENT, it
+# `rebar-integrate.tropical-cpu version` prints it.  Outside a git checkout, or in a shallow clone, or without releases/CURRENT, it
 # prints nothing and exits 1: a wrong stamp is worse than none.  Needs bash, git and gawk.
 set -eu
 root=.

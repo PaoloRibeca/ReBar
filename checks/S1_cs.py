@@ -26,11 +26,11 @@
 
 Claim (paper, App. A; series/README.md "From sums to coefficients"): with u = g/8pi, ubar = (N+8)u/6 and
     eta = 2h/(1+h),  beta_u = -u + 2 eta u + (2 - eta) btilde,  1/nu = (2 - eta)(1 - c),
-the per-order sums B_L, H_L, C_L that integrator/tools/refs.py derives from Phi4tools' series of beta, eta and nu
+the per-order sums B_L, H_L, C_L that integrators/tropical/tools/refs.py derives from Phi4tools' series of beta, eta and nu
 (Sberveglieri and Spada, JHEP 05 (2024) 073, App. D), fed to the relations of series/coefficients.py, give back
 Phi4tools' coefficients to round-off (1e-15 relative).
 
-Inputs: integrator/tools/refs.py (Phi4tools' O(N) series, transcribed), series/coefficients.py (the relations).
+Inputs: integrators/tropical/tools/refs.py (Phi4tools' O(N) series, transcribed), series/coefficients.py (the relations).
 What runs: (a) coefficients.compute(policy="refs"): beta, eta, nu in ubar through ubar^8 at N = 0..4, against
 refs.py's own transcription of Phi4tools; (b) an independent exact implementation of the same relations in
 rational arithmetic (written here) on the exact low orders B1 = (N+8)/12, B2 = (5N+22)/54, H2 = (N+2)/243,

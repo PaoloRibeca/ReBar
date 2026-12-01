@@ -11,7 +11,7 @@
     high powers by up to 1e-5 relative, and it leaves noise where a power is absent).
 
     Inputs: per order the source coefficients.py chooses (--source as there; best: exact for B1, B2, H2, C1, C2, else
-    the smaller error at N = 1 of Phi4tools, through integrator/tools/refs.py, and of the ledger), as polynomials in N:
+    the smaller error at N = 1 of Phi4tools, through integrators/tropical/tools/refs.py, and of the ledger), as polynomials in N:
       ledger  X_L(N) = sum_c w_c(N) v_c over the pooled classes (rebar_ledger.iter_classes): the coefficient of N^j is
               the sum over the distinct weight polynomials W of W_j times the sum of the values of the classes that
               have it, the W_j exact fractions (rebar_ledger.weight_fractions, each equal to the ledger's double) and
@@ -97,7 +97,7 @@ import rebar_ledger as RL  # noqa: E402
 import coefficients as CO  # noqa: E402
 
 sys.path.insert(0, RL.TOOLS)
-import refs as RF  # noqa: E402  (integrator/tools/refs.py)
+import refs as RF  # noqa: E402  (integrators/tropical/tools/refs.py)
 sys.path.pop(0)
 
 FUNCS = CO.FUNCS
@@ -305,8 +305,8 @@ def refs_inputs():
     return ref, eps
 
 
-def ledger_sums(ledger, Ns=NS):
-    """{(kind, L): order} for the ledger's orders with data, one pass over the classes of each: 'poly' the sum
+def ledger_sums(ledger, Ns=NS, kinds=RL.RG_KINDS):
+    """{(kind, L): order} for the ledger's orders of these kinds with data, one pass over the classes of each: 'poly' the sum
     polynomial (exact fractions), 'cov' its covariance (floats), 'atN' {N: (value, error)} exactly as
     coefficients.at_N computes them (same operations, same order), 'classes', 'groups' (distinct weight
     polynomials), 'inexact' (groups whose weights could not be recovered as fractions; then their doubles), 'deg' (the
@@ -316,7 +316,7 @@ def ledger_sums(ledger, Ns=NS):
     out = {}
     for o in sorted(orders["orders"], key=RL._key):
         e = orders["orders"][o]
-        if not e.get("contributions"):
+        if not e.get("contributions") or e["kind"] not in kinds:
             continue
         kind, L = e["kind"], e["L"]
         groups, acc, n = {}, {N: [0.0, 0.0] for N in Ns}, 0
@@ -792,6 +792,8 @@ def large_n_tests(res, LN=None):
     pred = predicted_sums(LN)
     worst = 0.0
     for key, p in sorted(exact_inputs().items()):
+        if key[0] not in RL.RG_KINDS:         # the exact s, o, x orders have no large-N prediction here
+            continue
         L = key[1]
         q = p.coef(L)
         a, b = pred[key]
@@ -823,15 +825,17 @@ def large_n_tests(res, LN=None):
 
 
 def large_n_macros(T):
-    """the numbers of the text on the large-N test (methods.tex, item "Large N"), as (macro name, LaTeX)"""
+    """the numbers of the text on the large-N test (methods.tex, item "Large N"), as (macro name, LaTeX); the largest
+    pull and the agreement with Phi4tools are bounds of the text ("no pull above", "to"), rounded up"""
     import tables as TB
     c = T["ledger"]
     if not c["rows"]:
         return []
     Ls = [r[3] for r in c["rows"]]
     return [("largeNorders", "%d" % c["dof"]), ("largeNLmin", "%d" % min(Ls)), ("largeNLmax", "%d" % max(Ls)),
-            ("largeNchisq", "%.1f" % c["chi2"]), ("largeNpvalue", "%.2f" % c["p"]), ("largeNzmax", "%.1f" % c["zmax"]),
-            ("largeNphi", "$%s$" % TB.sci(T["phi4tools"]["worst"], 1))]
+            ("largeNchisq", "%.1f" % c["chi2"]), ("largeNpvalue", "%.2f" % c["p"]),
+            ("largeNzmax", TB.fixed_up(c["zmax"], 1)),
+            ("largeNphi", "$%s$" % TB.sci(TB.up(T["phi4tools"]["worst"], 1), 1))]
 
 
 # ------------------------------------------------------------------------------------------------- outputs
@@ -889,7 +893,7 @@ def write_tex(res, path):
          "% and \\newpolyphinu (eta_phi2,8-10, nu_8-10), each the body of a table.  Exact coefficients (no Monte Carlo",
          "% input: the top coefficients of p_nu,k, 2^-(k+1)) are printed as such; powers beyond a polynomial's degree are",
          "% empty.  The coefficients are correlated: their covariance is in results/coefficients/<date>/polynomials.json.",
-         "% WRITTEN BY series/polynomials.py --tex from the ledger and integrator/tools/refs.py: do not edit by hand.",
+         "% WRITTEN BY series/polynomials.py --tex from the ledger and integrators/tropical/tools/refs.py: do not edit by hand.",
          "\\newcommand*{\\newpolybetaeta}{%"] + tex_table(res, A) + ["}", "\\newcommand*{\\newpolyphinu}{%"] + \
         tex_table(res, B) + ["}", "% The large-N test of the sums (methods.tex, item \"Large N\"; check S5): the orders of the ledger compared,",
                              "% their range of L, chi^2 and its probability, the largest |pull|, and the largest relative difference of the",
@@ -949,9 +953,11 @@ def large_n_json(T):
             "degrees_as_predicted": c["degrees"] and T["polynomials"]["exact"]}
 
 
-def latest_run():
+def latest_run(kinds=RL.RG_KINDS):
+    """the latest run of the orders of the RG kinds (the kinds s, o, x of the equation of state do not enter here)"""
     orders = RL.load_orders(RL.LEDGER)
-    utc = [c["utc"] for e in orders["orders"].values() for c in e.get("contributions", []) if c.get("utc")]
+    utc = [c["utc"] for e in orders["orders"].values() if e.get("kind") in kinds
+           for c in e.get("contributions", []) if c.get("utc")]
     return max(utc) if utc else None
 
 

@@ -36,7 +36,9 @@ H10 C7 C8 C9 C10 (digits spelled out: \\valBeight, \\valHten, \\valCnine): \\val
 suffix Nzero .. Nfour (\\betaNineNzero); the relative error at N = 1 with the suffix Rel (\\betaNineRel); eta also in units of 1e-3 with the suffix K (\\etaNineNzeroK), nu in
 units of 1e-2 with the suffix C (\\nuNineNzeroC).  Large order: \\ratioEight \\ratioNine (|beta_(k+1)/beta_k| / a(k+b+1) at
 N = 1, k = 8, 9), \\rawratioEight \\rawratioNine (|beta_(k+1)/beta_k|).  \\ledgerDate: date of the latest run in the
-ledger.  Negative and scientific values carry their own $...$ (the macros are used in text mode)."""
+ledger.  Negative and scientific values carry their own $...$ (the macros are used in text mode).  The numbers the
+text quotes as bounds (\\fourrelmax \\fourbiasbound \\hfourbiasbound \\ledgeronlyzmax \\valzmax \\valNzmax
+\\wmaxmaxseven \\rmsmaxlow \\rmsmaxhigh \\rcohmax) are rounded up."""
 import math
 import os, os, sys, time
 
@@ -50,8 +52,8 @@ ORDERS = ["b7", "b8", "b9", "b10", "h7", "h8", "h9", "h10", "c7", "c8", "c9", "c
 COEFS = [("eta", 8, "etaEight"), ("eta", 9, "etaNine"), ("beta", 9, "betaNine"), ("beta", 10, "betaTen"),
          ("nu", 8, "nuEight"), ("nu", 9, "nuNine"), ("eta_phi2", 8, "etaPhiEight"), ("eta_phi2", 9, "etaPhiNine"),
          ("eta", 10, "etaTen"), ("nu", 10, "nuTen"), ("eta_phi2", 10, "etaPhiTen"), ("beta", 11, "betaEleven")]
-SUM = {"b": "B", "h": "H", "c": "C"}
-GREEK = {"b": r"$\beta$", "h": r"$\eta$", "c": r"$\nu$"}
+SUM = {"b": "B", "h": "H", "c": "C", "s": "G^{(6)}", "o": "G^{(8)}", "x": "G^{(10)}"}
+GREEK = {"b": r"$\beta$", "h": r"$\eta$", "c": r"$\nu$", "s": "$r_6$", "o": "$r_8$", "x": "$r_{10}$"}
 ABSENT = "---"
 
 
@@ -73,6 +75,19 @@ def sci(x, nd=2):
     return ABSENT if t is None else "%s\\times10^{%d}" % t
 
 
+def up(x, nd=1):
+    """a bound: x > 0 rounded up to nd significant digits (never below x, to 1e-9 of the last digit), for sci() or %g"""
+    if x <= 0:
+        return x
+    e = int(math.floor(math.log10(x))) - nd + 1
+    return math.ceil(x / 10 ** e - 1e-9) * 10 ** e
+
+
+def fixed_up(x, nd):
+    """a bound: x rounded up to nd decimals, as a string (1.341 -> '1.35' for nd = 2)"""
+    return "%.*f" % (nd, math.ceil(x * 10 ** nd - 1e-9) / 10 ** nd)
+
+
 def thousands(n):
     s = "%d" % n
     return s if len(s) < 5 else ",".join([s[max(0, i - 3):i] for i in range(len(s), 0, -3)][::-1]).replace(",", "\\,")
@@ -82,8 +97,10 @@ def is_prov(e):
     return any(v.startswith("0.3.") for v in e.get("versions", []))
 
 
-def latest_run_date(orders):
-    utc = [c["utc"] for e in orders["orders"].values() for c in e.get("contributions", []) if c.get("utc")]
+def latest_run_date(orders, kinds=RL.RG_KINDS):
+    """the date of the latest run of the orders of these kinds (the RG sums: the eos kinds s, o, x are another paper's)"""
+    utc = [c["utc"] for e in orders["orders"].values() if e.get("kind") in kinds
+           for c in e.get("contributions", []) if c.get("utc")]
     if not utc:
         return ABSENT
     t = time.strptime(max(utc)[:10], "%Y-%m-%d")
@@ -101,7 +118,7 @@ def values_tex(orders, coef, chk):
         e = orders["orders"].get(o, {})
         has = bool(e.get("contributions"))
         p = is_prov(e)
-        val = prov(math_if(RL.fmt_ve(e["sum"], e["err"])), p) if has else ABSENT
+        val = prov(math_if(fmt_err(e["sum"], e["err"])), p) if has else ABSENT
         rel = prov("$%s$" % sci(e["rel_err"]), p) if has else ABSENT
         smp = prov("$%s$" % sci(e["samples"]), p) if has else ABSENT
         L += ["\\newcommand{\\val%s}{%s}" % (name, val), "\\newcommand{\\rel%s}{%s}" % (name, rel),
@@ -147,7 +164,7 @@ def contribution_note(o, e):
     if len(full) < 2 or not ol:
         return None
     k, p = len(full), is_prov(e)
-    sums = ", ".join(prov(math_if(RL.fmt_ve(c["sum"], c["err"])), p) for c in full)
+    sums = ", ".join(prov(math_if(fmt_err(c["sum"], c["err"])), p) for c in full)
     birge = math.sqrt(ol["chi2"] / ol["dof"])
     mean = sum(c["sum"] for c in full) / k
     sd = math.sqrt(sum((c["sum"] - mean) ** 2 for c in full) / (k - 1))
@@ -182,7 +199,7 @@ def ref_cell(kind, L, ref):
     if not ref:
         return ABSENT
     v, er = ref
-    return math_if("%.10g" % v if er <= 1e-9 * abs(v) else RL.fmt_ve(v, er))
+    return math_if("%.10g" % v if er <= 1e-9 * abs(v) else fmt_err(v, er))
 
 
 
@@ -224,10 +241,10 @@ def text_macros(orders, coef):
         w = {o: v[1] ** -2 for o, v in dev.items()}
         m = sum(dev[o][0] * w[o] for o in dev) / sum(w.values()); sd = sum(w.values()) ** -0.5
         x = math.floor(math.log10(sd))
-        L.append("\\newcommand{\\fourrelmax}{$%s$}" % sci(max(v[2] for v in dev.values()), 2))
+        L.append("\\newcommand{\\fourrelmax}{$%s$}" % sci(up(max(v[2] for v in dev.values()), 2), 2))
         L.append("\\newcommand{\\fourjointdev}{$(%+.1f\\pm%.1f)\\times10^{%d}$}" % (m / 10 ** x, sd / 10 ** x, x))
-        L.append("\\newcommand{\\fourbiasbound}{$%s$}" % sci(abs(m) + 1.96 * sd, 2))
-        L.append("\\newcommand{\\hfourbiasbound}{$%s$}" % sci(abs(dev["h4"][0]) + 1.96 * dev["h4"][1], 2))
+        L.append("\\newcommand{\\fourbiasbound}{$%s$}" % sci(up(abs(m) + 1.96 * sd, 2), 2))
+        L.append("\\newcommand{\\hfourbiasbound}{$%s$}" % sci(up(abs(dev["h4"][0]) + 1.96 * dev["h4"][1], 2), 2))
     else:
         for name in ("fourrelmax", "fourjointdev", "fourbiasbound", "hfourbiasbound"):
             L.append("\\newcommand{\\%s}{%s}" % (name, ABSENT))
@@ -244,7 +261,8 @@ def text_macros(orders, coef):
           if orders["orders"].get(RL.order_name(k, l), {}).get("pull") is not None]
     if zs:
         chi2 = sum(z * z for z in zs)
-        L += ["\\newcommand{\\valncmp}{%d}" % len(zs), "\\newcommand{\\valzmax}{%.2f}" % max(abs(z) for z in zs),
+        L += ["\\newcommand{\\valncmp}{%d}" % len(zs),
+              "\\newcommand{\\valzmax}{%s}" % fixed_up(max(abs(z) for z in zs), 2),
               "\\newcommand{\\valchisq}{%.1f}" % chi2, "\\newcommand{\\valpval}{%.2f}" % RL.chi2_sf(chi2, len(zs))]
     # the same comparisons with the classes recombined at N = 0, 2, 3 and 4 (check N4 prints them): the range of their
     # chi^2 and the largest |z|
@@ -260,14 +278,14 @@ def text_macros(orders, coef):
             chis.append(sum(z * z for z in zN)); zmaxN = max(zmaxN, max(abs(z) for z in zN))
     if chis:
         L += ["\\newcommand{\\valNchisqmin}{%.1f}" % min(chis), "\\newcommand{\\valNchisqmax}{%.1f}" % max(chis),
-              "\\newcommand{\\valNzmax}{%.2f}" % zmaxN]
+              "\\newcommand{\\valNzmax}{%s}" % fixed_up(zmaxN, 2)]
     else:
         L += ["\\newcommand{\\%s}{%s}" % (n, ABSENT) for n in ("valNchisqmin", "valNchisqmax", "valNzmax")]
     # every run merged into the ledger against the pool of the runs before it (rebar-merge.py records the per-class
     # chi^2 and the deviation of the order sum on the common classes): a test of the error bars that needs no reference
-    # and grows with every run
-    tested = [(o, c["check_detail"]) for o, e in orders["orders"].items() for c in e.get("contributions", [])
-              if (c.get("check_detail") or {}).get("dof")]
+    # and grows with every run (the RG kinds only: the runs of the kinds s, o, x belong to the equation-of-state paper)
+    tested = [(o, c["check_detail"]) for o, e in orders["orders"].items() if e.get("kind") in RL.RG_KINDS
+              for c in e.get("contributions", []) if (c.get("check_detail") or {}).get("dof")]
     if tested:
         chi = sum(d["chi2"] for _, d in tested); dof = sum(d["dof"] for _, d in tested); n = len(tested)
         zr = [(d["chi2"] - d["dof"]) / math.sqrt(2 * d["dof"]) for _, d in tested]
@@ -301,7 +319,7 @@ def text_macros(orders, coef):
     L.append("\\newcommand{\\refinputs}{%s}" % ((", ".join(parts[:-1]) + " and " + parts[-1]) if len(parts) > 1 else
                                                  (parts[0] if parts else "none")))
     lo = coef.get("ledger_only")
-    L.append("\\newcommand{\\ledgeronlyzmax}{%s}" % ("%.2g" % lo["max_shift_in_sigma"] if lo else ABSENT))
+    L.append("\\newcommand{\\ledgeronlyzmax}{%s}" % ("%.2g" % up(lo["max_shift_in_sigma"], 2) if lo else ABSENT))
     return L
 
 
@@ -350,32 +368,27 @@ def class_macros():
             if e2 > 0 and shift / math.sqrt(e2) > coh[0]:
                 coh = (shift / math.sqrt(e2), o)
     L = []
+    # the text quotes as bounds ("up to", "at most") the largest weight at seven loops and the rms scales: rounded up
     for key, tag, word in (("kurt", "7", "seven"), ("wmax", "7", "seven"), ("kurt", "8", "high"), ("wmax", "8", "high")):
         v, o = tails[key + tag]
+        v = up(v, 2) if key + tag == "wmax7" else v
         L.append("\\newcommand{\\%smax%s}{%s}" % (key, word, "$%s$" % sci(v, 2) if o else ABSENT))
         L.append("\\newcommand{\\%smax%sorder}{%s}" % (key, word, name(o) if o else ABSENT))
     for kind in "bhc":
         c, m = rmax7.get(kind, (0, 0.0))
         L.append("\\newcommand{\\rmaxcount%sseven}{%d}" % (SUM[kind], c))
         L.append("\\newcommand{\\rmaxmax%sseven}{%s}" % (SUM[kind], two(m) if m else ABSENT))
-    L.append("\\newcommand{\\rmsmaxlow}{%s}" % (two(rms_low) if rms_low else ABSENT))
+    L.append("\\newcommand{\\rmsmaxlow}{%s}" % (two(up(rms_low, 2)) if rms_low else ABSENT))
     L.append("\\newcommand{\\rmscounthigh}{%d}" % n_rms_high)
-    L.append("\\newcommand{\\rmsmaxhigh}{%s}" % (two(rms_high[0]) if rms_high[1] else ABSENT))
+    L.append("\\newcommand{\\rmsmaxhigh}{%s}" % (two(up(rms_high[0], 2)) if rms_high[1] else ABSENT))
     L.append("\\newcommand{\\rmsmaxhighorder}{%s}" % (name(rms_high[1]) if rms_high[1] else ABSENT))
-    L.append("\\newcommand{\\rcohmax}{%s}" % (two(coh[0]) if coh[1] else ABSENT))
+    L.append("\\newcommand{\\rcohmax}{%s}" % (two(up(coh[0], 2)) if coh[1] else ABSENT))
     L.append("\\newcommand{\\rcohmaxorder}{%s}" % (name(coh[1]) if coh[1] else ABSENT))
     return L
 
 def fmt_err(v, er):
-    """v(er) with two digits of the error when the printed error starts with 1 (0.002910571(13), not 0.00291057(1)),
-    else one: a leading digit from 1 to 1.95 keeps two digits, one from 1.95 to 9.5 rounds to one, and one from 9.5 up
-    rounds up to the next decade and prints as (10) (2.98470(10), not 2.9847(1))"""
-    if not er or er <= 0 or not math.isfinite(er):
-        return RL.fmt_ve(v, er, 1)
-    dec = math.floor(math.log10(er)); lead = er / 10 ** dec
-    if lead >= 9.5:
-        return RL.fmt_ve(v, 10.0 ** (dec + 1), 2)
-    return RL.fmt_ve(v, er, 2 if lead < 1.95 else 1)
+    """v(er) in the form of the papers (rebar_ledger.fmt_err)"""
+    return RL.fmt_err(v, er)
 
 
 def tf_cell(e):
@@ -399,7 +412,7 @@ def newsums_tex(orders):
         has = bool(e.get("contributions"))
         p = is_prov(e)
         f, sh = RL.ENTERS[kind]
-        val = prov(math_if(RL.fmt_ve(e["sum"], e["err"])), p) if has else ABSENT
+        val = prov(math_if(fmt_err(e["sum"], e["err"])), p) if has else ABSENT
         sc, chi = scatter_cells(e) if has else (ABSENT, ABSENT)
         ref = RL.references(1).get((kind, L))
         rows.append("$%s_{%d}$ & %s, $\\ubar^{%d}$ & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
@@ -408,9 +421,9 @@ def newsums_tex(orders):
             prov("$%s$" % sci(e["rel_err"]), p) if has else ABSENT, tf_cell(e) if has else ABSENT, sc, chi))
     out = ["% generated/newsums.tex -- body of Table tab:newsums (new and improved per-order sums at N=1).",
            "% WRITTEN BY series/tables.py (make -C series) from ledger/orders.json: do not edit by hand.",
-           "% Previous: values derived from Phi4tools through the Callan-Symanzik relations (integrator/tools/refs.py).",
+           "% Previous: values derived from Phi4tools through the Callan-Symanzik relations (integrators/tropical/tools/refs.py).",
            "\\begin{ruledtabular}", "\\begin{tabular}{llrrllllll}",
-           "Sum & Enters & Graphs & Classes & Previous & This work & $\\delta X/|X|$ & Cost [Tf] & $\\delta X_{\\rm s}/|X|$ & $\\chi^2/{\\rm dof}$ \\\\",
+           "Sum & Term & Graphs & Classes & Previous & This work & $\\delta X/|X|$ & Cost [Tf] & $\\delta X_{\\rm s}/|X|$ & $\\chi^2/{\\rm dof}$ \\\\",
            "\\hline"]
     out += rows + ["\\end{tabular}", "\\end{ruledtabular}"]
     return "\n".join(out) + "\n"
@@ -420,7 +433,7 @@ def validation_tex(orders):
     out = ["% generated/validation.tex -- body of Table tab:validation (per-order sums at N=1 against the references).",
            "% WRITTEN BY series/tables.py (make -C series) from ledger/orders.json: do not edit by hand.",
            "% This work: all contributions of the ledger pooled class by class. Reference: exact (L = 2) or derived from",
-           "% Phi4tools through the Callan-Symanzik relations (integrator/tools/refs.py); z = pull.",
+           "% Phi4tools through the Callan-Symanzik relations (integrators/tropical/tools/refs.py); z = pull.",
            "\\begin{ruledtabular}", "\\begin{tabular}{lrlrlllr}",
            "Sum & $L$ & Reference & Classes & This work & $\\delta X/|X|$ & Cost [Tf] & $z$ \\\\"]
     for kind in "bhc":
@@ -435,7 +448,7 @@ def validation_tex(orders):
             z = prov("$%+.2f$" % e["pull"], p) if e.get("pull") is not None else ABSENT
             out.append("%s & %d & %s & %s & %s & %s & %s & %s \\\\" % (
                 "$%s_L$" % SUM[kind] if first else "", L, ref_cell(kind, L, ref), thousands(e["classes"]),
-                prov(math_if(RL.fmt_ve(e["sum"], e["err"])), p), prov("$%s$" % sci(e["rel_err"]), p),
+                prov(math_if(fmt_err(e["sum"], e["err"])), p), prov("$%s$" % sci(e["rel_err"]), p),
                 tf_cell(e), z))
             first = False
     out += ["\\end{tabular}", "\\end{ruledtabular}"]

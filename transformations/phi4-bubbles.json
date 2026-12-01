@@ -1,0 +1,16 @@
+{
+ "format": "rebar-transformation 1",
+ "name": "phi4-bubbles",
+ "theory": "phi4-zm",
+ "statement": "The one-loop bubble, two lines G between the same two points, replaced by one line of a new kind whose propagator is the bubble itself: a rule of the kind choose in the materialized form. The output is a list of graphs over the lines G and B (or BR), each with the exact weight of the graph it comes from; where bubbles share a line (three lines between two points) one of them is replaced, as the strategy picks, and every choice has the same value.",
+ "form": "materialized",
+ "lines": {
+  "B": {"definition": "J(p) = int d^dk/(2 pi)^d G(k) G(p - k), the product of the two propagators of the bubble integrated over its loop, p the momentum through it; the factor 1/2 of the exchange of its two lines stays in the weight of the graph, which is carried unchanged", "zero_dimensional": "1", "description": "the bubble as a line: in zero dimensions every propagator and every integral is 1, so that J is 1 and a graph is worth its weight, before and after the replacement"},
+  "BR": {"definition": "J(p) - J(0), the bubble subtracted at zero momentum as the rule zero-momentum of phi4-renormalization.json subtracts a part with four legs", "zero_dimensional": "0", "description": "the renormalized bubble as a line, allowed only where the forests of that rule factorize around it (the side condition); in zero dimensions J does not depend on p and the line is 0"}
+ },
+ "rules": {
+  "bubble": {"kind": "choose", "pattern": {"cycle": 2, "colour": "G"}, "replacement": {"line": "B"}, "compatibility": "no-common-line", "strategies": ["most-loops-removed", "canonical-order", "first-only"], "description": "every bubble a candidate; two bubbles are compatible if they have no line in common; most-loops-removed replaces a largest compatible set, canonical-order takes the bubbles one by one in the canonical order of the graph with the chosen ones marked, first-only replaces the first of them alone"},
+  "bubble-renormalized": {"kind": "choose", "pattern": {"cycle": 2, "colour": "G"}, "replacement": {"line": "BR"}, "compatibility": "no-common-line", "strategies": ["most-loops-removed", "canonical-order", "first-only"], "side_condition": {"rules": "phi4-renormalization.json", "rule": "zero-momentum", "statement": "a bubble is replaced by its renormalized line only if every other candidate part of the rule (dots aside) contains it, lies inside it or is vertex-disjoint from it; otherwise it is left to the decoration"}, "description": "the side condition of a materialized renormalization evaluated match by match: a structural rule, no value is claimed for its output"}
+ },
+ "implemented": ["transformations/src/graphs_main.cpp (rebar-temper.graphs: the matcher, the side condition, the strategies, the canonical names)", "checks/I6_temper.py (the zero-dimensional test of the strategies, the same graphs covered, the side condition)"]
+}

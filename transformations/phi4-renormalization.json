@@ -1,0 +1,13 @@
+{
+ "format": "rebar-transformation 1",
+ "name": "phi4-renormalization",
+ "theory": "phi4-zm",
+ "statement": "Renormalization as a transformation of graphs: a rule names the subgraphs that are renormalization parts, what replaces them, and how the replacements combine. The output is the graph decorated with its forests, not a list of new graphs: an integrator that accepts the decoration expands it (integrators/tropical/kinds.json).",
+ "form": "decoration",
+ "rules": {
+  "bare": {"subgraphs": "none", "description": "no subtraction: the bare integrand"},
+  "zero-momentum": {"subgraphs": "1PI", "legs": [2, 4], "degree": {"4": [0], "2": [2, 0]}, "forests": "nested-or-vertex-disjoint", "description": "the R-bar operation with subtractions at zero momentum: a part is a proper subset of the lines that is connected and bridgeless and has two or four legs (external legs and lines of the graph outside it); degree[legs][dots inside] is the order in the external momenta to which its Taylor expansion is subtracted, and a subgraph with more dots inside than the list provides is not a part for that configuration of the dots; the graph is replaced by the sum over the forests of parts, nested or vertex-disjoint, of the graph with every part of the forest replaced by minus its Taylor expansion"},
+  "intermediate": {"subgraphs": "sunsets", "legs": [2], "degree": {"2": [0, 0, 0]}, "forests": "nested-or-vertex-disjoint", "selfloops": "vanish", "description": "the intermediate scheme: the only parts are the sunsets (three lines between two vertices, the whole graph excepted), subtracted at zero momentum whatever the dots, and a graph with a self-loop vanishes (the tadpole is zero)"}
+ },
+ "implemented": ["integrators/tropical/src/build.cpp (build_class: parts, forests, Taylor operators, pruning)", "checks/I5_schemes.py (the parts and the forests enumerated from this file)"]
+}

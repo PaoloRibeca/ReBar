@@ -24,12 +24,12 @@
 """N1 -- the Philox4x32-10 generator reproduces the Random123 known answers.
 
 Claim (paper, Sec. II C): the random numbers are Philox4x32-10 (Salmon et al., SC'11), one key per class; the
-implementation shared by the CPU and the GPU kernel (integrator/include/rbar/philox.h) reproduces the known-answer
+implementation shared by the CPU and the GPU kernel (integrators/tropical/include/rbar/philox.h) reproduces the known-answer
 vectors of Random123 (tests/kat_vectors, philox4x32 10 rounds; github.com/DEShawResearch/random123, commit
 9545ff6413f258be2f04c1d319d99aaef7521150).
 
 Inputs: none (the three Random123 vectors are transcribed below).
-What runs: `rebar_cpu check --what philox` (the binary compares its outputs with the vectors itself), and an
+What runs: `rebar-integrate.tropical-cpu check --what philox` (the binary compares its outputs with the vectors itself), and an
 independent Python implementation of Philox4x32-10 (written here from the published algorithm) on the same inputs.
 PASS: the binary prints the three expected outputs and reports no mismatch, and the Python implementation gives the
 same three outputs.
@@ -70,12 +70,12 @@ def main():
     exe = C.cpu_binary()
     if not exe:
         C.verdict("N1", okpy, "Python implementation %s the 3 vectors" % ("reproduces" if okpy else "does NOT reproduce"),
-                  skip="the CPU binary (make -C integrator cpu VARIANTS=e16 failed)")
+                  skip="the CPU binary (make -C integrators/tropical cpu VARIANTS=e16 failed)")
     st, so, se = C.run([exe, "check", "--what", "philox"])
-    print("rebar_cpu check --what philox (exit status %d):\n%s" % (st, so.rstrip()))
+    print("rebar-integrate.tropical-cpu check --what philox (exit status %d):\n%s" % (st, so.rstrip()))
     got = [tuple(int(x, 16) for x in m.groups()) for m in re.finditer(r"philox KAT: (\w+) (\w+) (\w+) (\w+)\s+OK", so)]
     okbin = st == 0 and got == [r for _, _, r in KAT]
-    C.verdict("N1", okbin and okpy, "rebar_cpu: %d/3 known answers; independent Python Philox4x32-10: %d/3"
+    C.verdict("N1", okbin and okpy, "rebar-integrate.tropical-cpu: %d/3 known answers; independent Python Philox4x32-10: %d/3"
               % (sum(1 for g, (_, _, r) in zip(got, KAT) if g == r), sum(1 for p, (_, _, r) in zip(py, KAT) if p == r)))
 
 

@@ -1,0 +1,90 @@
+{
+ "_comment": "The constants of the leading large-order estimate in d = 3 (series/largeorder.py), in its normalization, the only place they are typed. Each value is a decimal string of its certified significant digits ('digits'): every digit but the last is certain, the last uncertain by 'error' (a number of units of it); series/largeorder.py reads them, and more digits need no change of code. Check L5 compares them with what instanton/ computes (integrals-d3.json, numerics' determinants) and with the values of U. D. Jentschura ('confirmed'), S3 with largeorder.py and resum.py.",
+ "provenance": "High-precision computation in C++ with FLINT/Arb (a separate program, not part of ReBar). The instanton and its integrals by Taylor-series integration in ball arithmetic, to 146-148 digits: the balls, two runs at different settings and the same solver in d = 1 against the exact values (173 digits) support them. The determinants by Gel'fand-Yaglom partial waves with the tail in l fitted to its asymptotic expansion, to 117 digits: the same code in d = 1 against the exact determinants (139 digits and more), the zero-mode closed forms, and the sum over l with its tail on the potential sech^2 against its exact value (120 digits) support them; the tail of the instanton's own potential has no exact check. The integrals agree with Giorgini et al., Phys. Rev. D 110, 036003 (2024), to all of its digits and with ReBar's 30 digits (instanton/data/integrals-d3.json); the determinants with ReBar's double-precision ones (instanton/numerics, 'double_precision' below) and with U. D. Jentschura's private communication ('confirmed' below).",
+ "constants": {
+  "Phi0": {
+   "value": "4.337387679976994356522109173841761465745284082970785762761882558415947364399340803422700384054752994702911515084113747255874870865983421665673281720",
+   "error": "1e-147",
+   "digits": 148,
+   "source": "Phi(0), the instanton at its centre"
+  },
+  "A": {
+   "value": "18.89725130254619050529724799376322776380717889131628985702815158924544918212716723389599110611510241004683310326890559516871703512102795848605696583",
+   "error": "1e-146",
+   "digits": 148,
+   "source": "I2 = int Phi^2, the action divided by -g (normalization g phi^4/4)"
+  },
+  "AA": {
+   "value": "113.3835078152771430317834879625793665828430733478977391421689095354726950927630034033759466366906144602809986196134335710123022107261677509163417950",
+   "error": "1e-145",
+   "digits": 148,
+   "source": "6 I2, the action in the coupling g0/4! (A = I2 in the normalization g phi^4/4 of instanton/)"
+  },
+  "I1": {
+   "value": "31.691521838323486451591907257120270170457351985790745758122769708466866938412286800226449791346092571347133412952571467440579446244600217855434677",
+   "error": "1e-144",
+   "digits": 146,
+   "source": "int Phi"
+  },
+  "I4": {
+   "value": "75.58900521018476202118899197505291105522871556526515942811260635698179672850866893558396442446040964018733241307562238067486814048411183394422786331",
+   "error": "1e-146",
+   "digits": 148,
+   "source": "int Phi^4"
+  },
+  "I6": {
+   "value": "659.8683515445672381886395405825447192675157488982634573036808262184702153717394931723277961910016215189343999672248625154888216546325383503305350666",
+   "error": "1e-145",
+   "digits": 148,
+   "source": "int Phi^6"
+  },
+  "J1": {
+   "value": "203.71244300828774512810344140610347637028045795669407716189108114704810499037216543660089741236592338221174471112491856209175774477729400195492232",
+   "error": "1e-143",
+   "digits": 146,
+   "source": "int x^2 Phi"
+  },
+  "H3": {
+   "value": "13.563311978346826418551997863381855347536346041949602613154462896246903359898444635242198664289367954128944233409489757448281067309692694822314254",
+   "error": "1e-144",
+   "digits": 146,
+   "source": "J1 - 6 I1, J1 = int x^2 Phi^3"
+  },
+  "DBAR1": {
+   "value": "10.5457401392315677266607573241460708615671110379952794090361085859809948719290117044593558010521871330210561790022830",
+   "error": "9e-115",
+   "digits": 117,
+   "source": "|Omega_R^L|, the renormalized longitudinal one-loop determinant (Omega_R^L < 0)"
+  },
+  "DBAR13": {
+   "value": "1.45712975127611446990069721853795018283988784726299361738619853169190196686592098128649868966160936731528409925824280",
+   "error": "2e-116",
+   "digits": 117,
+   "source": "Omega_R^T, the renormalized transverse one-loop determinant"
+  }
+ },
+ "double_precision": {
+  "_comment": "instanton/numerics, integrals identities (Gel'fand-Yaglom, double precision)",
+  "DBAR1": "10.5457401391(9)",
+  "DBAR13": "1.457129751275(32)"
+ },
+ "classic": {
+  "_comment": "the values typed before, after R. Guida's ribeta.asymptotics.m (Brezin-Parisi); DBAR1 differs from the recomputed value from its fifth significant digit",
+  "DBAR1": "10.544",
+  "DBAR13": "1.4571",
+  "I1": "31.691522",
+  "AA": "113.383507815",
+  "I6": "659.868352",
+  "H3": "13.563312"
+ },
+ "confirmed": {
+  "_comment": "U. D. Jentschura, private communication (2026)",
+  "AA": "113.383507815277",
+  "DBAR1": "10.5457401392",
+  "DBAR13": "1.4571297513",
+  "I1": "31.6915218383",
+  "I6": "659.8683515446",
+  "H3": "13.5633119783",
+  "A": "18.89725130254619"
+ }
+}

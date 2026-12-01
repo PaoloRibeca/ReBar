@@ -56,23 +56,69 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEDGER = os.environ.get("REBAR_LEDGER") or os.path.join(ROOT, "ledger")     # REBAR_LEDGER: another ledger (tests)
-LISTS = os.path.join(ROOT, "integrator", "data", "lists")
-TOOLS = os.path.join(ROOT, "integrator", "tools")
-KINDS = ("b", "h", "c")
-KNOWN_VERSIONS = ("0.3.0", "0.4.0", "0.4.1", "0.4.2", "0.4.3")
+LISTS = os.path.join(ROOT, "integrators", "tropical", "data", "lists")
+TOOLS = os.path.join(ROOT, "integrators", "tropical", "tools")
+RG_KINDS = ("b", "h", "c")       # the Callan-Symanzik sums B_L, H_L, C_L of beta, eta, eta_phi2 (coefficients.py)
+EOS_KINDS = ("s", "o", "x")      # the zero-momentum 6-, 8- and 10-point functions: sextic, octic, ten-point ("x" as the
+                                 # roman numeral; "d" would clash with the p^2-derivative kinds int2d, bare2d), the
+                                 # sums G6_L, G8_L, G10_L of r_6, r_8, r_10 (r2k.py, doc/EOS-CONVENTIONS.md)
+KINDS = RG_KINDS + EOS_KINDS
+LEGS = {"b": 4, "h": 2, "c": 2, "s": 6, "o": 8, "x": 10}
+LISTS_OF = {"b": "gamma4", "h": "gamma2", "c": "gamma2", "s": "gamma6", "o": "gamma8", "x": "gamma10"}
+KNOWN_VERSIONS = ("0.3.0", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.5.0")
 # kernel build signatures of the limit variants (the signature covers RB_MAXE, RB_MAXLOOP, RB_MAXATOMS and the kernel):
 #   e16 (16 lines, 768 atoms); e18 (18 lines) with 2048, 4096 and 8192 atoms; e20 (20 lines, 16384 atoms)
 import re as _re
-PROGRAM_RE = _re.compile(r"^(rebar|rbar)_(cpu|gpu)(-e\d+)?(-v\d+)?$")   # rebar_gpu, rebar_gpu-e18, rebar_cpu-e20, build tags;
-                                                                     # rbar_* is the name the runs before 2026-10-27 record
-KNOWN_SIGNATURES = ("ca352d68edca3efe", "f1d51e636e9875c9", "f56a68de64161b7e", "2c95533b955221d6", "81c3bb8b3e25914c")
+# The names of the integrator, by the versions that record them: a run record keeps the name of the program that wrote
+# it, and the canonical name is the present one.  0.5.0 is the kernel of 0.4.3 under the present name.
+#   rbar_cpu, rbar_gpu                                            0.3.0 to 0.4.3 (the runs before 2026-10-27)
+#   rebar_cpu, rebar_gpu                                          0.4.3 (from 2026-10-27)
+#   rebar-integrate.tropical-cpu, rebar-integrate.tropical-gpu    from 0.5.0
+# each with an optional limit-variant suffix (-e18, -e20, ...) and build tag (-v<n>).
+PROGRAMS = ((_re.compile(r"^rbar_(cpu|gpu)(-e\d+)?(-v\d+)?$"), (0, 3, 0), (0, 4, 3)),
+            (_re.compile(r"^rebar_(cpu|gpu)(-e\d+)?(-v\d+)?$"), (0, 4, 3), (0, 4, 3)),
+            (_re.compile(r"^rebar-integrate\.tropical-(cpu|gpu)(-e\d+)?(-v\d+)?$"), (0, 5, 0), (99, 0, 0)))
+PROGRAM_RE = _re.compile(r"^((rebar|rbar)_|rebar-integrate\.tropical-)(cpu|gpu)(-e\d+)?(-v\d+)?$")
+
+
+def program_of_version(program, version):
+    """whether a run of this version may record this program name (the table above)"""
+    try:
+        v = tuple(int(x) for x in str(version).split("."))
+    except ValueError:
+        return False
+    return any(rx.match(program or "") and lo <= v <= hi for rx, lo, hi in PROGRAMS)
+
+
+def canonical_program(program):
+    """the present name of the program a record names: rbar_gpu-e18 -> rebar-integrate.tropical-gpu-e18"""
+    m = PROGRAM_RE.match(program or "")
+    return "rebar-integrate.tropical-%s%s%s" % (m.group(3), m.group(4) or "", m.group(5) or "") if m else program
+
+
+KNOWN_SIGNATURES = ("ca352d68edca3efe", "f1d51e636e9875c9", "f56a68de64161b7e", "2c95533b955221d6", "81c3bb8b3e25914c",
+                    "5e9f2457c3162208",   # rebar_cpu 0.4.3 e16, build 0.4.3-5142 2026-11-07 of branch eos: the CPU validation
+                    "86b3dd17e05c917a")   # build of the equation-of-state package, and its e18 variant rebar_cpu-e18 (the
+# acceptance test doc/EOS-ACCEPTANCE.md and integrators/tropical/eos/validation ran on them).  A run from another build is refused by
+# rebar-merge.py rule 4 with the entry to add here (the H200 e16 and e18 builds of the equation-of-state run: their signatures
+# are in every job's version.txt and run JSON; register them once the job's start-up self-tests have passed, see
+# integrators/tropical/eos/README SEND BACK)
 PRODUCTION = {"omega_scale": 0.7, "omega_shift2": 2, "precision": "fp64", "streams": "salted-v1"}
 FIRST_FRESH_SEED = 100000                       # fresh seeds are above every seed used so far, and above this
 # Orders the ledger knows, with their policy: target relative error, or None; "closed" = validation order, never chosen
-# by rebar-refine.sh unless named.  L <= 6: validation (exact values or more precise references exist).
+# by rebar-refine.sh unless named.  L <= CLOSED[kind] (6 for b, h, c): validation (exact values or more precise
+# references exist).
 POLICY = {"b7": 5e-6, "b8": 1e-5, "b9": None, "h7": 2e-5, "h8": 5e-5, "h9": 1e-4, "h10": None,
           "c7": 2e-5, "c8": 5e-5, "c9": 1e-4, "c10": None}
-ENTERS = {"b": ("beta", 1), "h": ("eta", 0), "c": ("nu", 0)}   # B_L enters beta at ubar^(L+1), H_L / C_L at ubar^L
+# The equation-of-state orders: 1e-5 relative on every order sum.  s1, s2, o1, o2
+# and x1 are exact (exact_low); s3, s4 and o3 are known from Sokolov et al. 1999 as polynomials in N to ~1e-8, so
+# those orders are validation orders (closed); at N = 1 Guida and Zinn-Justin 1997 give every order to five loops.
+POLICY.update({"s%d" % L: 1e-5 for L in range(5, 9)})
+POLICY.update({"o%d" % L: 1e-5 for L in range(4, 8)})
+POLICY.update({"x%d" % L: 1e-5 for L in range(2, 7)})
+CLOSED = {"b": 6, "h": 6, "c": 6, "s": 4, "o": 3, "x": 1}   # validation orders: L <= CLOSED[kind] (exact or better refs)
+# B_L enters beta at ubar^(L+1), H_L / C_L at ubar^L; the sums G6_L, G8_L, G10_L enter r_6, r_8, r_10 at ubar^L
+ENTERS = {"b": ("beta", 1), "h": ("eta", 0), "c": ("nu", 0), "s": ("r6", 0), "o": ("r8", 0), "x": ("r10", 0)}
 
 
 def order_name(kind, L):
@@ -80,18 +126,18 @@ def order_name(kind, L):
 
 
 def parse_order(name):
-    m = re.match(r"^([bhc])(\d+)$", name or "")
+    m = re.match(r"^([bhcsox])(\d+)$", name or "")
     if not m:
-        raise ValueError("not an order name (b8, h9, c7, ...): %r" % name)
+        raise ValueError("not an order name (b8, h9, c7, s6, o5, x4, ...): %r" % name)
     return m.group(1), int(m.group(2))
 
 
 def list_name(kind, L):
-    return ("gamma4_L%d.txt" if kind == "b" else "gamma2_L%d.txt") % L
+    return "%s_L%d.txt" % (LISTS_OF[kind], L)
 
 
 def list_path(kind, L):
-    """The order's list in integrator/data/lists, plain or xz-compressed (the ten-loop four-point list), or None."""
+    """The order's list in integrators/tropical/data/lists, plain or xz-compressed (the ten-loop four-point list), or None."""
     p = os.path.join(LISTS, list_name(kind, L))
     for q in (p, p + ".xz"):
         if os.path.exists(q):
@@ -109,10 +155,12 @@ def open_list(path):
 
 def expected_classes(kind, L):
     """Number of non-vanishing classes of an order from its list: graphs that are not one-vertex-reducible (they
-    vanish for b and h by rule and for c after the algebraic pruning) and, for h, not generalized tadpoles (both legs
-    on one vertex).  Needs the list's 1VR flag column (lists from eight loops up); None without it."""
+    vanish for b and h by rule and for c after the algebraic pruning; for the six-point function every one-vertex-
+    reducible graph vanishes, for the eight- and ten-point functions only those with a legless block or a two-leg
+    end block, see vanishing_1vr) and, for h, not generalized tadpoles (both legs on one vertex).  Needs the list's
+    1VR flag column (lists from eight loops up, and the EOS lists); None without it."""
     lp = list_path(kind, L)
-    if not lp or L <= 7:
+    if not lp or (L <= 7 and kind in RG_KINDS):
         return None
     n = 0; flagged = False
     with open_list(lp) as fh:
@@ -127,12 +175,98 @@ def expected_classes(kind, L):
             if not flags:
                 return None
             flagged = True
-            if flags[0] == "1VR=1":
+            if flags[0] == "1VR=1" and (kind not in ("o", "x") or vanishing_1vr(nick)):
                 continue
             if kind == "h" and any(b.startswith("ee") for b in nick.split("|")):
                 continue
             n += 1
     return n if flagged else None
+
+
+def nickel_graph(nickel):
+    """(external legs per vertex, adjacency lists) of a Nickel index 'ee12|e22|e|' (vertex i's block lists its
+    external legs 'e' and its neighbours j > i, labelled 0-9 then A, B, ...; multiple lines are repeated)"""
+    blocks = (nickel[:-1] if nickel.endswith("|") else nickel).split("|")   # one bar per vertex; the last block may be empty
+    V = len(blocks)
+    ext, adj = [0] * V, [[] for _ in range(V)]
+    for i, b in enumerate(blocks):
+        for ch in b:
+            if ch == "e":
+                ext[i] += 1
+            else:
+                j = int(ch) if ch.isdigit() else 10 + ord(ch) - ord("A")
+                adj[i].append(j)
+                adj[j].append(i)
+    return ext, adj
+
+
+def vanishing_1vr(nickel):
+    """Whether a one-vertex-reducible graph of a zero-momentum vertex function with the forest subtractions of
+    integrators/tropical/src/build.cpp (two-point parts subtracted to order p^2, four-point parts to order p^0, all at zero
+    momentum) vanishes identically.  At an articulation vertex v the graph factorizes into the pieces that meet
+    there (each becoming a graph with a phi^2 insertion at v); a piece P that is an end piece (it contains no other
+    articulation vertex) and carries exactly two external legs is, as a subgraph of the whole, a four-point part
+    whose two legs at v carry no momentum through P, so that its zero-momentum subtraction cancels it exactly: the
+    graph vanishes.  More generally the pieces are the blocks (biconnected components) of the graph: a block whose
+    own vertices (the non-articulation ones) carry no external leg sees, at each of its articulation vertices, the
+    total external momentum of what hangs there, zero: it is a two-point part (one articulation vertex: a
+    generalized tadpole, subtracted to order p^2) or a four-point part (two: the inner bubble of
+    'ee12|ee2|33|45|ee5|ee|' between two triangles) at zero momentum, subtracted exactly, and the graph vanishes.
+    (A legless block with three or more articulation vertices would be a six-point part, not subtracted, but
+    through Gamma^(10) it always comes with a two-leg end block: 2 + 2 + 2, 2 + 2 + 4, 2 + 4 + 4 are the only
+    splits of 6, 8, 10 legs over three pieces, and a piece with no leg vanishes by itself.)  A block with four or
+    more external legs, or with two legs and two articulation vertices, is a six- or more-point subgraph (not
+    subtracted) and the product of the pieces does not vanish: the 4+4 split of an eight-point graph is the product
+    of two Gamma^(4,1) graphs.  Hence, as integrators/tropical/src/graph.cpp is_1vr_vanishing (the same blocks, Tarjan):
+    a one-vertex-reducible graph vanishes iff some block has no external legs, or an end block (one articulation
+    vertex) has two.  Every one-vertex-reducible graph of Gamma^(6) does (its pieces carry 0 and 6 or 2 and 4
+    legs); for Gamma^(2) and Gamma^(4) without insertion the rule gives the known result (every one vanishes);
+    with insertions (kind c) the integrator's algebraic pruning decides.  The integrator's pruning of the kinds s,
+    o, x confirms the rule class by class (rebar-integrate.tropical-cpu survey: '0 of them NONZERO, 0 not by rule'); the merge
+    compares the class counts with expected_classes, and tests.py checks the counts of s2-s5, o3-o5, x2-x5."""
+    ext, adj = nickel_graph(nickel)
+    V = len(ext)
+    lines = [(i, j) for i in range(V) for j in adj[i] if i < j]       # one entry per line (no self-loops in the lists)
+    inc = [[] for _ in range(V)]
+    for k, (i, j) in enumerate(lines):
+        inc[i].append((j, k))
+        inc[j].append((i, k))
+    # the blocks (biconnected components, as sets of lines) by Tarjan's low-link search, as in graph.cpp
+    disc, low, st, blocks = [0] * V, [0] * V, [], []
+    timer = [0]
+
+    def dfs(u, pe):
+        timer[0] += 1
+        disc[u] = low[u] = timer[0]
+        for w, k in inc[u]:
+            if k == pe:
+                continue
+            if not disc[w]:
+                st.append(k)
+                dfs(w, k)
+                low[u] = min(low[u], low[w])
+                if low[w] >= disc[u]:
+                    b = []
+                    while True:
+                        x = st.pop()
+                        b.append(x)
+                        if x == k:
+                            break
+                    blocks.append(b)
+            elif disc[w] < disc[u]:
+                st.append(k)
+                low[u] = min(low[u], disc[w])
+    dfs(0, -1)
+    verts = [set(v for k in b for v in lines[k]) for b in blocks]
+    nblocks = [sum(1 for vs in verts if v in vs) for v in range(V)]
+    if not any(n > 1 for n in nblocks):              # not one-vertex-reducible
+        return False
+    for vs in verts:
+        legs = sum(ext[v] for v in vs if nblocks[v] == 1)
+        ncut = sum(1 for v in vs if nblocks[v] > 1)
+        if legs == 0 or (legs == 2 and ncut == 1):
+            return True
+    return False
 
 
 def iter_list(path):
@@ -176,8 +310,8 @@ def _key(k):
     """key order of the JSON files: seeds numerically, orders by kind then loops (b2 ... b10), the rest alphabetically"""
     if re.match(r"^\d+$", k):
         return (0, int(k), "")
-    m = re.match(r"^([bhc])(\d+)$", k)
-    return (1, "bhc".index(m.group(1)) * 100 + int(m.group(2)), "") if m else (2, 0, k)
+    m = re.match(r"^([bhcsox])(\d+)$", k)
+    return (1, KINDS.index(m.group(1)) * 100 + int(m.group(2)), "") if m else (2, 0, k)
 
 
 def _clean(x):
@@ -323,17 +457,26 @@ _REFS = {}
 
 
 def references(N=1):
-    """{(kind, L): (value, err, source)} at this N: exact values for L <= 2, refs.py (Phi4tools via the CS relations)."""
+    """{(kind, L): (value, err, source)} at this N: exact values for L <= 2, refs.py (Phi4tools via the CS relations)
+    for b, h, c; for the six-, eight- and ten-point sums the series of Sokolov et al. 1999 (every N) and of Guida and
+    Zinn-Justin 1997 (N = 1), converted in r2k.py (doc/EOS-CONVENTIONS.md)."""
     if N in _REFS:
         return _REFS[N]
     sys.path.insert(0, TOOLS)
-    import refs                       # integrator/tools/refs.py
+    import refs                       # integrators/tropical/tools/refs.py
     sys.path.pop(0)
     r = refs.refs(float(N))
     out = {}
     for key, kind in (("B", "b"), ("H", "h"), ("C", "c")):
         for L, (v, e) in r[key].items():
             out[(kind, int(L))] = (v, e, "Phi4tools (refs.py)")
+    sys.path.insert(0, HERE)          # series/r2k.py: this directory is not on sys.path when a check loads this
+    try:                              # module by its path under python3 -I (checks/common.py)
+        import r2k
+        out.update(r2k.literature(N))
+    except ImportError:               # a copy of the tree without the equation-of-state work
+        pass
+    sys.path.pop(0)
     for (kind, L), v in exact_low(N).items():
         out[(kind, L)] = (v, 0.0, "exact")
     _REFS[N] = out
@@ -341,8 +484,16 @@ def references(N=1):
 
 
 def exact_low(N):
+    """The exactly known order sums: B1, B2, H2, C1, C2 (integrators/tropical/README.md) and, for the zero-momentum six-, eight-
+    and ten-point functions, the one-loop polygon (S_G = E!/(2^(E/2) E) = 15, 315, 11340: the dihedral group of the
+    polygon times the swaps of the leg pairs, the integral of d^3k/pi^2 (k^2+1)^(-E/2)
+    and the O(N) trace (N + 3^(E/2) - 1)/3^(E/2)) and the two-loop sums of Sokolov et al. 1999 (rational / pi in
+    their g_4 = pi u / 3, exact; doc/EOS-CONVENTIONS.md)."""
     return {("b", 1): (N + 8) / 12.0, ("b", 2): (5 * N + 22) / 54.0, ("h", 2): (N + 2) / 243.0,
-            ("c", 1): (N + 2) / 12.0, ("c", 2): (N + 2) / 36.0}
+            ("c", 1): (N + 2) / 12.0, ("c", 2): (N + 2) / 36.0,
+            ("s", 1): 5 * (N + 26) / 36.0, ("s", 2): 5 * (17 * N + 226) / 324.0,
+            ("o", 1): 35 * (N + 80) / 72.0, ("o", 2): 35 * (81 * N * N + 7114 * N + 134960) / 34992.0,
+            ("x", 1): 175 * (N + 242) / 48.0}
 
 
 def default_entry(kind, L):
@@ -350,7 +501,7 @@ def default_entry(kind, L):
     lp = list_path(kind, L)
     return {"kind": kind, "L": L, "list": os.path.basename(lp) if lp else None,
             "list_sha256": sha256_file(lp) if lp else None, "graphs": sum(1 for _ in iter_list(lp)) if lp else None,
-            "target_rel": POLICY.get(o), "closed": L <= 6, "contributions": []}
+            "target_rel": POLICY.get(o), "closed": L <= CLOSED[kind], "contributions": []}
 
 
 def order_status(e):
@@ -715,7 +866,7 @@ def run_registers(c, ck):
 
 # ------------------------------------------------------------------------------------------------- class constants
 def class_salt(kind, L, nickel):
-    """the integrator's per-class salt: FNV-1a 64 of "kind|L|nickel" (integrator/src/main.cpp class_salt)"""
+    """the integrator's per-class salt: FNV-1a 64 of "kind|L|nickel" (integrators/tropical/src/main.cpp class_salt)"""
     h = 1469598103934665603
     for b in ("%s|%d|%s" % (kind, L, nickel)).encode():
         h = ((h ^ b) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
@@ -723,7 +874,7 @@ def class_salt(kind, L, nickel):
 
 
 def class_pref(pw, L):
-    """Gamma(pw) pi^(-L/2) (integrator/src/build.cpp)"""
+    """Gamma(pw) pi^(-L/2) (integrators/tropical/src/build.cpp)"""
     return math.gamma(pw) * math.pi ** (-0.5 * L)
 
 
@@ -772,13 +923,34 @@ def sha256_any(path):
 
 class Txn:
     """The files of one merge: written next to their final names (.new) and moved into place together by commit(),
-    just before orders.json is saved; an interrupted merge leaves the ledger as it was."""
+    just before orders.json is saved; an interrupted merge leaves the ledger as it was.  The file records of
+    orders.json (first position, file, rows, SHA-256) of the chunks written are kept here too, and applied to the
+    orders' entries by commit(): until then an entry describes the files on disk, so that a chunk written in a
+    transaction that is then abandoned (a batch checked again without a refused run) reads and verifies as before."""
     def __init__(self):
         self.pending = {}
+        self.records = {}     # id(entry) -> (entry, {what: {first: record}})
 
     def path(self, p):
         """where to read p from: its pending version, if any"""
         return self.pending.get(p) or p
+
+    def record(self, entry, what, rec):
+        """the file record of a chunk written in this transaction (applied to entry["files"][what] by commit)"""
+        self.records.setdefault(id(entry), (entry, {}))[1].setdefault(what, {})[rec["first"]] = rec
+
+    def written(self, entry, what):
+        """{first: record} of the chunks of entry written in this transaction"""
+        return self.records.get(id(entry), (None, {}))[1].get(what, {})
+
+    def adopt(self, other):
+        """take over the pending files and records of another transaction (an order's, into the batch's)"""
+        self.pending.update(other.pending)
+        for key, (entry, recs) in other.records.items():
+            mine = self.records.setdefault(key, (entry, {}))[1]
+            for what, byfirst in recs.items():
+                mine.setdefault(what, {}).update(byfirst)
+        other.pending, other.records = {}, {}
 
     def write(self, p, text):
         """returns the SHA-256 of text; a file whose content is unchanged is left alone"""
@@ -796,6 +968,12 @@ class Txn:
         return sha
 
     def commit(self):
+        for entry, recs in self.records.values():
+            for what, byfirst in recs.items():
+                files = entry.setdefault("files", {}).setdefault(what, [])
+                files[:] = [f for f in files if f["first"] not in byfirst] + list(byfirst.values())
+                files.sort(key=lambda f: f["first"])
+        self.records = {}
         for p, t in self.pending.items():
             os.replace(t, p)
         self.pending = {}
@@ -804,7 +982,7 @@ class Txn:
         for t in self.pending.values():
             if os.path.exists(t):
                 os.remove(t)
-        self.pending = {}
+        self.pending, self.records = {}, {}
 
 
 class _Spool:
@@ -1137,16 +1315,24 @@ class _Order:
     def fname(self, what, k):
         return "%s-%07d.tsv" % (what, k * self.C)
 
-    def records(self, what):
-        return {f["first"] // self.C: f for f in (self.entry.get("files") or {}).get(what, [])}
+    def records(self, what, pending=False):
+        """{chunk: file record} of the order's files of one kind as orders.json has them (the files on disk), with
+        pending the chunks written in the current transaction in their place"""
+        out = {f["first"] // self.C: f for f in (self.entry.get("files") or {}).get(what, [])}
+        if pending:
+            for first, f in self.txn.written(self.entry, what).items():
+                out[first // self.C] = f
+        return out
 
-    def chunks(self):
-        return sorted(set(self.records("stats")) | set(self.records("weights")))
+    def chunks(self, pending=False):
+        return sorted(set(self.records("stats", pending)) | set(self.records("weights", pending)))
 
     def read(self, what, k, pending=False, verify=True):
-        """the rows of chunk k (a list of strings, one per position; empty strings where nothing is stored)"""
+        """the rows of chunk k (a list of strings, one per position; empty strings where nothing is stored): the file
+        on disk, verified against its SHA-256 in orders.json, or with pending the version written in the current
+        transaction (its .new file, or the one on disk when the transaction left the chunk unchanged)"""
         n = max(0, min(self.C, self.npos() - k * self.C))
-        f = self.records(what).get(k)
+        f = self.records(what, pending).get(k)
         if f is None:
             return [""] * n
         p = os.path.join(self.dir, f["file"])
@@ -1160,15 +1346,15 @@ class _Order:
         return rows + [""] * (n - len(rows))
 
     def write(self, what, k, rows):
+        """chunk k into the transaction (its .new file, unless the content is unchanged) with its file record; the
+        entry of orders.json is updated when the transaction commits"""
         cols = STATS_COLS if what == "stats" else ("weight_poly",)
         while rows and not rows[-1] and len(rows) > 0 and k * self.C + len(rows) > self.npos():
             rows.pop()
         text = "\t".join(cols) + "\n" + "".join(r + "\n" for r in rows)
         name = self.fname(what, k)
         sha = self.txn.write(os.path.join(self.dir, name), text)
-        files = self.entry.setdefault("files", {}).setdefault(what, [])
-        files[:] = [f for f in files if f["first"] != k * self.C] + [{"first": k * self.C, "file": name, "rows": len(rows), "sha256": sha}]
-        files.sort(key=lambda f: f["first"])
+        self.txn.record(self.entry, what, {"first": k * self.C, "file": name, "rows": len(rows), "sha256": sha})
 
     def list_names(self):
         if self._names is None:
@@ -1387,7 +1573,7 @@ def order_statistics(ctx, pending=True, verify=True):
     pref = e.get("pref")
     surv = ctx.survivors()
     recs = e.get("contributions", [])
-    for k in ctx.chunks():
+    for k in ctx.chunks(pending):
         st = ctx.read("stats", k, pending, verify)
         wt = ctx.read("weights", k, pending, verify)
         kc = _counts_in_chunk(ctx, recs, k, surv)
@@ -1452,7 +1638,8 @@ def iter_classes(ledger, order, fields=None, verify=False):
     (= pref sd_w / sqrt(n)), contrib and contrib_err (weight_poly(1) times value, error), kurtosis (= n m4 / m2^2),
     nbad, maxw_over_absmean (= max|w| / |mean|), roundoff_max_over_sd, roundoff_rms_over_sd, core_ns_per_sample
     (= tau_ref, on the reference device), ncontrib (k: the contributions that sampled it, from their coverage in the
-    manifest); non-finite numbers as None.
+    manifest); non-finite numbers as None.  Only when named in fields (format 3): weight_fractions, the weight
+    polynomial as its exact fractions ("1/9,1/18", the row of weights-*.tsv).
     fields: keep only these keys (and compute only what they need).  A format-1 ledger: its classes.json."""
     fmt, e = _entry(ledger, order)
     keep = set(fields) if fields else None
@@ -1498,6 +1685,8 @@ def iter_classes(ledger, order, fields=None, verify=False):
                  "maxw_over_absmean": R[WMAXABS] / abs(m) if R[WMAXABS] is not None and m else None,
                  "roundoff_max_over_sd": R[RMAX] / sd if R[RMAX] is not None and sd and math.isfinite(sd) else None,
                  "roundoff_rms_over_sd": math.sqrt(R[R2] / n) / sd if R[R2] is not None and sd and math.isfinite(sd) else None}
+            if keep is not None and "weight_fractions" in keep:
+                r["weight_fractions"] = wl
             if nm is not None:
                 nk, fl = nm[i]
                 r["nickel"], r["is1vr"] = nk, bool(fl)
@@ -1584,6 +1773,20 @@ def fmt_ve(v, e, nd=2):
     return "%.*f(%d)" % (d, v, u)
 
 
+def fmt_err(v, er):
+    """v(er) with two digits of the error when the printed error starts with 1 (0.002910571(13), not 0.00291057(1)),
+    else one: a leading digit from 1 to 1.95 keeps two digits, one from 1.95 to 9.5 rounds to one, and one from 9.5 up
+    rounds up to the next decade and prints as (10) (2.98470(10), not 2.9847(1)).  The form of every value with its
+    error in the papers"""
+    if not er or er <= 0 or not math.isfinite(er):
+        return fmt_ve(v, er, 1)
+    dec = math.floor(math.log10(er))
+    lead = er / 10 ** dec
+    if lead >= 9.5:
+        return fmt_ve(v, 10.0 ** (dec + 1), 2)
+    return fmt_ve(v, er, 2 if lead < 1.95 else 1)
+
+
 def fmt_sci(x, nd=2):
     """1.23e13 -> ('1.2', 13)"""
     if x is None or x == 0 or not math.isfinite(x):
@@ -1610,7 +1813,7 @@ def _pick(ledger, name=None):
         name = max(cand)[1]
         e = orders["orders"][name]
     if not list_path(e["kind"], e["L"]):
-        sys.exit("pick: order %s has no list in integrator/data/lists" % name)
+        sys.exit("pick: order %s has no list in integrators/tropical/data/lists" % name)
     print(name, e["kind"], e["L"], list_path(e["kind"], e["L"]))
 
 

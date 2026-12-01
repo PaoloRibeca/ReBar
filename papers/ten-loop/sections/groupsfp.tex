@@ -1,0 +1,75 @@
+% sections/groupsfp.tex -- Fig. fig:groupsfp, the fixed points of the models with two couplings resummed (Sec.
+% results-groups); its body, generated/groupsfpfig.tex, is written by groups/paper.py fixedpoints.  To drop the figure,
+% comment out the \input of this file in sections/results.tex and the sentence that cites fig:groupsfp there.
+%
+% The widths, measured here at every run of LaTeX (no auxiliary file, no extra pass): each panel is set once at a
+% probe width, its decorations (y label, tick labels, the labels of the series) being its width less the probe; row 1,
+% (a)-(c), shares what \textwidth leaves after two gutters of 2.5 mm; row 2: (d) 20 mm, (e) as wide as a panel of row
+% 1, the plane (f) the rest, its decorations measured again at that width.  Both rows are then set in boxes at their
+% widths, and a row that misses \textwidth by more than half a point gives a warning (never an error); the log has
+% "groupsfp: rows ..." with both.
+\begin{figure*}
+\centering
+\ifdefined\pgfplotsversion
+\input{generated/groupsfpfig}%
+\def\fpPanA#1{\begin{tikzpicture}\begin{axis}[fpfam, fpOOa, width=#1, title={(a) $O(n)\times O(2)$, chiral}]%
+  \fpOOa\end{axis}\end{tikzpicture}}%
+\def\fpPanB#1{\begin{tikzpicture}\begin{axis}[fpfam, fpOOb, fpinner, width=#1,
+  title={(b) $O(n)\times O(2)$, $\bar v<0$}]\fpOOb\end{axis}\end{tikzpicture}}%
+\def\fpPanC#1{\begin{tikzpicture}\begin{axis}[fpfam, fpOOiii, fpinner, width=#1, title={(c) $O(n)\times O(3)$}]%
+  \fpOOiii\end{axis}\end{tikzpicture}}%
+\def\fpPanD#1{\begin{tikzpicture}\begin{axis}[fpnplus, width=#1, title={(d) $n^+(2,3)$}]\fpNplus
+  \end{axis}\end{tikzpicture}}%
+\def\fpPanE#1{\begin{tikzpicture}\begin{axis}[fpfam, fpUU, width=#1, title={(e) $U(n)\times U(m)$}]\fpUU
+  \end{axis}\end{tikzpicture}}%
+\def\fpPanF#1{\begin{tikzpicture}\begin{axis}[fpplane, width=#1, title style={align=center},
+  title={(f) $U(2)\times U(2)$: the fixed point \fpnamePV~\cite{PelissettoVicari2013}}]\fpPlane\end{axis}\end{tikzpicture}}%
+\ifdefined\fpGut\else
+  \newlength\fpGut\newlength\fpProbe\newlength\fpDA\newlength\fpDB\newlength\fpDC\newlength\fpDD\newlength\fpDE
+  \newlength\fpDF\newlength\fpWOne\newlength\fpWD\newlength\fpWF\newlength\fpSlackOne\newlength\fpSlackTwo
+  \newsavebox\fpBA\newsavebox\fpBB\newsavebox\fpBC\newsavebox\fpBD\newsavebox\fpBE\newsavebox\fpBF
+\fi
+\setlength\fpGut{2.5mm}\setlength\fpProbe{100mm}%
+\def\fpMeasure#1#2{\sbox\fpBA{#1{\fpProbe}}\setlength#2{\dimexpr\wd\fpBA-\fpProbe\relax}}%
+\fpMeasure\fpPanA\fpDA\fpMeasure\fpPanB\fpDB\fpMeasure\fpPanC\fpDC
+\fpMeasure\fpPanD\fpDD\fpMeasure\fpPanE\fpDE\fpMeasure\fpPanF\fpDF
+\setlength\fpWOne{\dimexpr(\textwidth-\fpDA-\fpDB-\fpDC-2\fpGut)/3\relax}%
+\setlength\fpWD{20mm}%
+\setlength\fpWF{\dimexpr\textwidth-\fpDD-\fpWD-\fpDE-\fpWOne-\fpDF-2\fpGut\relax}%
+\sbox\fpBF{\fpPanF{\fpWF}}\setlength\fpDF{\dimexpr\wd\fpBF-\fpWF\relax}%
+\setlength\fpWF{\dimexpr\textwidth-\fpDD-\fpWD-\fpDE-\fpWOne-\fpDF-2\fpGut\relax}%
+\sbox\fpBA{\fpPanA{\fpWOne}}\sbox\fpBB{\fpPanB{\fpWOne}}\sbox\fpBC{\fpPanC{\fpWOne}}%
+\sbox\fpBD{\fpPanD{\fpWD}}\sbox\fpBE{\fpPanE{\fpWOne}}\sbox\fpBF{\fpPanF{\fpWF}}%
+\setlength\fpSlackOne{\dimexpr\textwidth-\wd\fpBA-\wd\fpBB-\wd\fpBC-2\fpGut\relax}%
+\setlength\fpSlackTwo{\dimexpr\textwidth-\wd\fpBD-\wd\fpBE-\wd\fpBF-2\fpGut\relax}%
+\typeout{groupsfp: rows of \the\textwidth: slack \the\fpSlackOne\space and \the\fpSlackTwo; axes \the\fpWOne\space
+  (a-c, e), \the\fpWD\space (d), \the\fpWF\space (f)}%
+\ifdim\ifdim\fpSlackOne<0pt -\fi\fpSlackOne>0.5pt
+  \PackageWarningNoLine{groupsfp}{Row 1 of Fig. fig:groupsfp misses the text width by \the\fpSlackOne}\fi
+\ifdim\ifdim\fpSlackTwo<0pt -\fi\fpSlackTwo>0.5pt
+  \PackageWarningNoLine{groupsfp}{Row 2 of Fig. fig:groupsfp misses the text width by \the\fpSlackTwo}\fi
+\begin{tikzpicture}\fpKey\end{tikzpicture}\\[0pt]
+\noindent\usebox\fpBA\hfill\usebox\fpBB\hfill\usebox\fpBC\\[0pt]
+\noindent\usebox\fpBD\hfill\usebox\fpBE\hfill\usebox\fpBF
+\else
+(This figure needs the \texttt{pgfplots} package.)
+\fi
+\caption{\label{fig:groupsfp}%
+(a)--(c), (e) The fixed points found off the axes of the models with two couplings: $\rho=q_{\min}/q_{\max}$, the
+ratio of the smaller to the larger of the two effective quartic couplings at the fixed point, against the loop order
+$L$ ($\beta$ to total degree $L+1$). The series are Borel summable for $\rho\ge0$ (white); for $-1<\rho<0$ (shaded) a
+further singularity of the Borel transform lies on the positive axis, beyond the leading one, which is still mapped; at
+$\rho=-1$ (dotted) it becomes the nearer one. Key above the panels: the area of a disc is the share (see text), with a
+cross at 10\% or less; a line arrives solid (dashed for $\bar v<0$) where a fixed point is selected and dotted where
+none is, the mark then at the mean of the zeros; a ring marks a point selected at the first order that has no error
+bar. Error bars, those of $\rho$, are drawn for the chiral points of $n=2$ and 3 in (a), $n=2$ in (c), the point of
+\cite{PelissettoVicari2013} in (e) and the grey points. The names in parentheses are those of the text
+(Table~\ref{tab:groupsfpnames}). Series are shifted horizontally by at most $0.1$ for legibility. Stars: the six-loop
+fixed points of \cite{PelissettoRossiVicari2001} (a) and~\cite{PelissettoVicari2013} (e). (d) $n^+(2,3)$ from the
+series of Table~\ref{tab:groupspe} truncated at $\tau^K$, with the recipe of \cite{CalabreseParruccini2004}; band: the
+value at $K=9$ with its total error; star: that reference at $K=5$, $\grpLitCPNplus$; arrows: error bars cut at the
+frame. (f) The plane of \cite{ButtiPelissettoVicari2003} near \fpnamePV, the fixed point of \cite{PelissettoVicari2013} (star),
+one colour per loop order from pink ($L=6$) to indigo ($L=10$): dots, the zeros that make the share
+(\grpFpPVTenZeros); circles with error bars, the fixed points selected; inset, the shares. Shading as in the other
+panels, darker for $\rho<-1$. Generated from the ledger~\checks{T5,T10}.}
+\end{figure*}

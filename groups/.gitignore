@@ -1,0 +1,3 @@
+# made by make: the binary, the class tables and the sums of every order (make clean)
+build/
+__pycache__/

@@ -1,0 +1,11 @@
+# the order file as received (out/onm2c/b10.json of the results archive: the model onm2 of the package, groups/OnxOm.json
+# with --set m=2), uncompressed
+7d40fd2ba074dc8915a70f5b3931ba10a7d0fdb1ba712d62fe9774bf77d1d5dd  b10.json
+# the class table it sums over (classes/b10.tsv.xz of the package, uncompressed), identical to
+# groups/build/classes/b10.tsv made by groups/classes.py from the ledger of 10 November 2026
+78b9c6b4f0157fa6450f1b8dd7cccc189a5aaa76c1695a43389fba38e39e97d4  classes/b10.tsv
+# the group file of the run (groups/OnxOm.json of the package = theories/groups/OnxOm.json)
+70004f941a5aa478203e16f342eaf3de47cb6925abfe2d94569a794cb8008837  OnxOm.json
+# the package and the archive of its results
+f055557034d5157fccf8c2d8db541a12f67202db180151cadcbb51b46e6f6ded  rebar-onm-checked-2026-11-26.tar
+0ed2a308f57a5ace053559bcec9a4ac9c4b07c1adb8449253a19569dd6f8e3c4  onm-results.tar.xz

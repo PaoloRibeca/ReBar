@@ -19,9 +19,9 @@ authors:
     given-names: Paolo
     email: paolo.ribeca@gmail.com
 repository-code: "https://github.com/PaoloRibeca/ReBar"
-version: 0.4.3
-date-released: "2026-10-29"
-doi: 10.5281/zenodo.23750242
+version: 0.5.0
+date-released: "2026-11-27"
+doi: 10.5281/zenodo.23750241
 license: GPL-3.0-or-later
 keywords:
   - critical exponents
@@ -39,7 +39,7 @@ preferred-citation:
     - family-names: Ribeca
       given-names: Paolo
   title: >-
-    Ten-loop fixed-dimension renormalization-group functions of the three-dimensional O(N) model from
+    Ten-loop fixed-dimension renormalization-group functions of three-dimensional phi^4 theories with O(N), cubic, O(n) x O(m) and U(n) x U(m) symmetry from
     distributed GPU-accelerated parametric integration
   year: 2026
   identifiers:

@@ -1,0 +1,2672 @@
+{
+ "format": "unum-literature-1",
+ "description": "Published series of the U(n) x U(m) LGW theory (complex n x m matrix Phi, (u_0/4) (Tr Phi^+ Phi)^2 + (v_0/4) Tr (Phi^+ Phi)^2) in the three-dimensional massive zero-momentum scheme, as typeset in the LaTeX sources of the arXiv versions named below, read by a script (no number retyped by hand).  Values are the typeset strings: a decimal carries 'last_digit' units of its last digit as its error (0.5, rounding; 1 for PV13, which truncates: 1/54 is typeset 0.018518518; no paper quotes other errors), a fraction or an integer is exact.  The map to ReBar's couplings (u, v = g/8pi on E_u, E_v of theories/groups/UnxUm.json) is derived in groups/README.md: ubar, vbar = K u, K v with K = (N^2+4)/3 = (2N^2+8)/6, N = n = m.  Read by groups/unum.py; compared by check T9.",
+ "sources": {
+  "BPV03": {
+   "cite": "A. Butti, A. Pelissetto and E. Vicari, On the nature of the finite-temperature transition in QCD, JHEP 08 (2003) 029, arXiv:hep-ph/0307036",
+   "version": "arXiv v2 (8 July 2003)",
+   "tex": "paper.tex of the LaTeX source of arXiv:hep-ph/0307036v2"
+  },
+  "PV13": {
+   "cite": "A. Pelissetto and E. Vicari, Relevance of the axial anomaly at the finite-temperature chiral transition in QCD, Phys. Rev. D 88 (2013) 105018, arXiv:1309.5446",
+   "version": "arXiv v4 (30 June 2015)",
+   "tex": "paper.tex of the LaTeX source of arXiv:1309.5446v4"
+  },
+  "CP04": {
+   "cite": "P. Calabrese and P. Parruccini, Five-loop epsilon expansion for U(n) x U(m) models: finite-temperature phase transition in light QCD, JHEP 05 (2004) 018, arXiv:hep-ph/0403140",
+   "version": "arXiv v1 (12 March 2004)",
+   "tex": "revUN.tex of the LaTeX source of arXiv:hep-ph/0403140v1"
+  }
+ },
+ "series": {
+  "BPV03-beta": {
+   "source": "BPV03",
+   "model": "U(N) x U(N): n = m = N",
+   "variable": "N",
+   "last_digit": 0.5,
+   "couplings": "ubar, vbar of BPV03 Eq. (3.7): u = 16 pi ubar / (4+N^2), v = 16 pi vbar / (4+N^2), u, v those of Eq. (3.4): Gamma^(4) on (Phi^+, Phi^+, Phi, Phi) at zero momentum = Z_phi^-2 m (u U + v V), U, V = (1/2)(two pairings), Gamma^(2) = Z_phi^-1 (m^2 + p^2)",
+   "layout": "entry (function, i, j) = (4+N^2)^(i+j) [ubar^i vbar^j] of the function: beta_ubar = -ubar + sum_(i+j>=2) b^u_ij ubar^i vbar^j / (4+N^2)^(i+j), beta_vbar = -vbar + sum b^v_ij ubar^i vbar^j / (4+N^2)^(i+j) (Eqs. (3.8), (3.9)); 'terms' = [[power of N, coefficient]]; the exact terms of Eqs. (3.8), (3.9) brought to this layout (their typeset form in 'typeset'), an empty 'terms' a vanishing entry",
+   "entries": [
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "16"
+      ],
+      [
+       2,
+       "8"
+      ],
+      [
+       4,
+       "1"
+      ]
+     ],
+     "exact": true,
+     "typeset": "+ ubar^2",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "16"
+      ],
+      [
+       3,
+       "4"
+      ]
+     ],
+     "exact": true,
+     "typeset": "+ 4N/(4+N^2) ubar vbar",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "12"
+      ],
+      [
+       2,
+       "3"
+      ]
+     ],
+     "exact": true,
+     "typeset": "+ 3/(4+N^2) vbar^2",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "-760/27"
+      ],
+      [
+       2,
+       "-518/27"
+      ],
+      [
+       4,
+       "-82/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- (190+82N^2)/(27(4+N^2)^2) ubar^3",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "-1600/27"
+      ],
+      [
+       3,
+       "-400/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- 400N/(27(4+N^2)^2) ubar^2 vbar",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "-1480/27"
+      ],
+      [
+       2,
+       "-554/27"
+      ],
+      [
+       4,
+       "-46/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- (370+46N^2)/(27(4+N^2)^2) ubar vbar^2",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 3,
+     "terms": [
+      [
+       1,
+       "-16"
+      ],
+      [
+       3,
+       "-4"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- 4N/(4+N^2)^2 vbar^3",
+     "where": "BPV03 Eq. (3.8), arXiv v2 p. 15; paper.tex l. 936-942"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "99.8202086"
+      ],
+      [
+       2,
+       "79.8954292"
+      ],
+      [
+       4,
+       "16.4329798"
+      ],
+      [
+       6,
+       "0.674471379"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1026
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1026"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "329.227699"
+      ],
+      [
+       3,
+       "108.894438"
+      ],
+      [
+       5,
+       "6.64687835"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1027
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1027"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "366.245988"
+      ],
+      [
+       2,
+       "251.386542"
+      ],
+      [
+       4,
+       "41.2000397"
+      ],
+      [
+       6,
+       "0.310944602"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1028
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1028"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 3,
+     "terms": [
+      [
+       1,
+       "280.991858"
+      ],
+      [
+       3,
+       "83.3331935"
+      ],
+      [
+       5,
+       "3.27130728"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1029
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1029"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 4,
+     "terms": [
+      [
+       0,
+       "65.0697173"
+      ],
+      [
+       2,
+       "40.0695380"
+      ],
+      [
+       4,
+       "5.95052716"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1030
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1030"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "-458.051683"
+      ],
+      [
+       2,
+       "-415.773535"
+      ],
+      [
+       4,
+       "-111.135357"
+      ],
+      [
+       6,
+       "-8.64375912"
+      ],
+      [
+       8,
+       "0.0778229492"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1032
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1032"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "-2064.17070"
+      ],
+      [
+       3,
+       "-880.190454"
+      ],
+      [
+       5,
+       "-85.6254168"
+      ],
+      [
+       7,
+       "1.35288201"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1033
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1033"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "-2647.21638"
+      ],
+      [
+       2,
+       "-2601.32272"
+      ],
+      [
+       4,
+       "-492.107570"
+      ],
+      [
+       6,
+       "-1.80697817"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1034
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1034"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 3,
+     "terms": [
+      [
+       1,
+       "-3634.53973"
+      ],
+      [
+       3,
+       "-1183.42261"
+      ],
+      [
+       5,
+       "-70.4182766"
+      ],
+      [
+       7,
+       "-0.430339129"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1035
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1035"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 4,
+     "terms": [
+      [
+       0,
+       "-1349.56809"
+      ],
+      [
+       2,
+       "-1084.80505"
+      ],
+      [
+       4,
+       "-197.491458"
+      ],
+      [
+       6,
+       "-2.65955034"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1036
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1036"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 5,
+     "terms": [
+      [
+       1,
+       "-336.753422"
+      ],
+      [
+       3,
+       "-103.463574"
+      ],
+      [
+       5,
+       "-4.81880464"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1037
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1037"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 6,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "2596.27212"
+      ],
+      [
+       2,
+       "2603.95922"
+      ],
+      [
+       4,
+       "822.999966"
+      ],
+      [
+       6,
+       "86.8071683"
+      ],
+      [
+       8,
+       "0.911941440"
+      ],
+      [
+       10,
+       "0.0256180937"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1039,
+      1040
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1039-1040"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "14967.9450"
+      ],
+      [
+       3,
+       "7570.43530"
+      ],
+      [
+       5,
+       "1000.72434"
+      ],
+      [
+       7,
+       "13.4051039"
+      ],
+      [
+       9,
+       "0.625521452"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1041
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1041"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "21496.0853"
+      ],
+      [
+       2,
+       "26926.0889"
+      ],
+      [
+       4,
+       "6177.06793"
+      ],
+      [
+       6,
+       "216.477923"
+      ],
+      [
+       8,
+       "4.80379167"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1042
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1042"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 3,
+     "terms": [
+      [
+       1,
+       "44213.7572"
+      ],
+      [
+       3,
+       "17686.3589"
+      ],
+      [
+       5,
+       "1767.24483"
+      ],
+      [
+       7,
+       "27.2537306"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1043
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1043"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 4,
+     "terms": [
+      [
+       0,
+       "20802.2607"
+      ],
+      [
+       2,
+       "22953.0190"
+      ],
+      [
+       4,
+       "5124.40912"
+      ],
+      [
+       6,
+       "171.846652"
+      ],
+      [
+       8,
+       "0.0681850017"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1044
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1044"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 5,
+     "terms": [
+      [
+       1,
+       "12267.0624"
+      ],
+      [
+       3,
+       "4868.45580"
+      ],
+      [
+       5,
+       "459.187339"
+      ],
+      [
+       7,
+       "2.19119772"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1045
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1045"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 6,
+     "terms": [
+      [
+       0,
+       "1359.90833"
+      ],
+      [
+       2,
+       "1466.49761"
+      ],
+      [
+       4,
+       "303.552043"
+      ],
+      [
+       6,
+       "5.48047785"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1046
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1046"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 7,
+     "j": 0,
+     "terms": [
+      [
+       0,
+       "-16956.2524"
+      ],
+      [
+       2,
+       "-18511.7426"
+      ],
+      [
+       4,
+       "-6735.47522"
+      ],
+      [
+       6,
+       "-924.744197"
+      ],
+      [
+       8,
+       "-32.1576679"
+      ],
+      [
+       10,
+       "0.314797775"
+      ],
+      [
+       12,
+       "0.0117120916"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1048,
+      1049
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1048-1049"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 6,
+     "j": 1,
+     "terms": [
+      [
+       1,
+       "-119503.736"
+      ],
+      [
+       3,
+       "-69794.4619"
+      ],
+      [
+       5,
+       "-11896.6226"
+      ],
+      [
+       7,
+       "-458.710404"
+      ],
+      [
+       9,
+       "6.58801236"
+      ],
+      [
+       11,
+       "0.363425149"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1050,
+      1051
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1050-1051"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 2,
+     "terms": [
+      [
+       0,
+       "-188784.360"
+      ],
+      [
+       2,
+       "-284537.687"
+      ],
+      [
+       4,
+       "-78459.3804"
+      ],
+      [
+       6,
+       "-4739.14953"
+      ],
+      [
+       8,
+       "22.5892998"
+      ],
+      [
+       10,
+       "3.03196500"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1052,
+      1053
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1052-1053"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 3,
+     "terms": [
+      [
+       1,
+       "-528347.831"
+      ],
+      [
+       3,
+       "-257216.321"
+      ],
+      [
+       5,
+       "-32795.4801"
+      ],
+      [
+       7,
+       "-331.733950"
+      ],
+      [
+       9,
+       "11.6377106"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1054
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1054"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 4,
+     "terms": [
+      [
+       0,
+       "-292480.092"
+      ],
+      [
+       2,
+       "-416299.806"
+      ],
+      [
+       4,
+       "-103998.225"
+      ],
+      [
+       6,
+       "-4515.48789"
+      ],
+      [
+       8,
+       "8.83297998"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1055
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1055"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 5,
+     "terms": [
+      [
+       1,
+       "-298671.340"
+      ],
+      [
+       3,
+       "-136395.073"
+      ],
+      [
+       5,
+       "-16227.9484"
+      ],
+      [
+       7,
+       "-201.034856"
+      ],
+      [
+       9,
+       "-0.500032757"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1056
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1056"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 6,
+     "terms": [
+      [
+       0,
+       "-59511.6725"
+      ],
+      [
+       2,
+       "-77035.0275"
+      ],
+      [
+       4,
+       "-18555.3684"
+      ],
+      [
+       6,
+       "-766.457739"
+      ],
+      [
+       8,
+       "-3.10874638"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1057
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1057"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 7,
+     "terms": [
+      [
+       1,
+       "-13984.0313"
+      ],
+      [
+       3,
+       "-6024.80289"
+      ],
+      [
+       5,
+       "-653.107647"
+      ],
+      [
+       7,
+       "-5.22722079"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1058
+     ],
+     "where": "BPV03 Table 1 (betau), arXiv v2 p. 17; paper.tex l. 1058"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "typeset": "(absent)",
+     "where": "BPV03 Eq. (3.9): no pure ubar^2 term"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "24"
+      ],
+      [
+       2,
+       "6"
+      ]
+     ],
+     "exact": true,
+     "typeset": "+ 6/(4+N^2) ubar vbar",
+     "where": "BPV03 Eq. (3.9), arXiv v2 p. 15; paper.tex l. 946-952"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "8"
+      ],
+      [
+       3,
+       "2"
+      ]
+     ],
+     "exact": true,
+     "typeset": "+ 2N/(4+N^2) vbar^2",
+     "where": "BPV03 Eq. (3.9), arXiv v2 p. 15; paper.tex l. 946-952"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "typeset": "(absent)",
+     "where": "BPV03 Eq. (3.9): no pure ubar^3 term"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "-1480/27"
+      ],
+      [
+       2,
+       "-554/27"
+      ],
+      [
+       4,
+       "-46/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- (370+46N^2)/(27(4+N^2)^2) ubar^2 vbar",
+     "where": "BPV03 Eq. (3.9), arXiv v2 p. 15; paper.tex l. 946-952"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "-1600/27"
+      ],
+      [
+       3,
+       "-400/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- 400N/(27(4+N^2)^2) ubar vbar^2",
+     "where": "BPV03 Eq. (3.9), arXiv v2 p. 15; paper.tex l. 946-952"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 3,
+     "terms": [
+      [
+       0,
+       "-544/27"
+      ],
+      [
+       2,
+       "-248/27"
+      ],
+      [
+       4,
+       "-28/27"
+      ]
+     ],
+     "exact": true,
+     "typeset": "- (136+28N^2)/(27(4+N^2)^2) vbar^3",
+     "where": "BPV03 Eq. (3.9), arXiv v2 p. 15; paper.tex l. 946-952"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "lines": [
+      1075
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1075"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "234.666985"
+      ],
+      [
+       2,
+       "100.520648"
+      ],
+      [
+       4,
+       "7.96126092"
+      ],
+      [
+       6,
+       "-0.625553655"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1076
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1076"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "426.449736"
+      ],
+      [
+       3,
+       "97.5987129"
+      ],
+      [
+       5,
+       "-2.25343030"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1077
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1077"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 3,
+     "terms": [
+      [
+       0,
+       "254.535978"
+      ],
+      [
+       2,
+       "144.854814"
+      ],
+      [
+       4,
+       "20.3052050"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1078
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1078"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 4,
+     "terms": [
+      [
+       1,
+       "66.3459284"
+      ],
+      [
+       3,
+       "18.8271989"
+      ],
+      [
+       5,
+       "0.560179202"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1079
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1079"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "lines": [
+      1081
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1081"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "-1258.17306"
+      ],
+      [
+       2,
+       "-606.687101"
+      ],
+      [
+       4,
+       "-72.7688516"
+      ],
+      [
+       6,
+       "-1.08252821"
+      ],
+      [
+       8,
+       "-0.287326259"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1082
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1082"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "-3271.88287"
+      ],
+      [
+       3,
+       "-894.130891"
+      ],
+      [
+       5,
+       "-25.2461704"
+      ],
+      [
+       7,
+       "-1.55153180"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1083
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1083"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 3,
+     "terms": [
+      [
+       0,
+       "-2559.77598"
+      ],
+      [
+       2,
+       "-2108.80199"
+      ],
+      [
+       4,
+       "-375.743846"
+      ],
+      [
+       6,
+       "-2.13233677"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1084
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1084"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 4,
+     "terms": [
+      [
+       1,
+       "-1708.58378"
+      ],
+      [
+       3,
+       "-585.048888"
+      ],
+      [
+       5,
+       "-39.4757354"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1085
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1085"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 5,
+     "terms": [
+      [
+       0,
+       "-266.102670"
+      ],
+      [
+       2,
+       "-237.227857"
+      ],
+      [
+       4,
+       "-44.6632567"
+      ],
+      [
+       6,
+       "-0.496927343"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1086
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1086"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 6,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "lines": [
+      1088
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1088"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "8093.66025"
+      ],
+      [
+       2,
+       "4354.56520"
+      ],
+      [
+       4,
+       "652.419979"
+      ],
+      [
+       6,
+       "13.7782897"
+      ],
+      [
+       8,
+       "-1.54366403"
+      ],
+      [
+       10,
+       "-0.159052164"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1089,
+      1090
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1089-1090"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "27834.1272"
+      ],
+      [
+       3,
+       "8658.04010"
+      ],
+      [
+       5,
+       "371.284973"
+      ],
+      [
+       7,
+       "-18.1481024"
+      ],
+      [
+       9,
+       "-1.18751905"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1091
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1091"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 3,
+     "terms": [
+      [
+       0,
+       "26250.5520"
+      ],
+      [
+       2,
+       "27345.7269"
+      ],
+      [
+       4,
+       "4995.12745"
+      ],
+      [
+       6,
+       "-63.2324448"
+      ],
+      [
+       8,
+       "-3.26781317"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1092
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1092"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 4,
+     "terms": [
+      [
+       1,
+       "30725.1752"
+      ],
+      [
+       3,
+       "11079.3449"
+      ],
+      [
+       5,
+       "816.715993"
+      ],
+      [
+       7,
+       "-8.19919537"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1093
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1093"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 5,
+     "terms": [
+      [
+       0,
+       "8470.20827"
+      ],
+      [
+       2,
+       "8744.03485"
+      ],
+      [
+       4,
+       "1815.09720"
+      ],
+      [
+       6,
+       "39.6191261"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1094
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1094"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 6,
+     "terms": [
+      [
+       1,
+       "2108.57715"
+      ],
+      [
+       3,
+       "797.860452"
+      ],
+      [
+       5,
+       "68.8157914"
+      ],
+      [
+       7,
+       "0.284187609"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1095
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1095"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 7,
+     "j": 0,
+     "terms": [],
+     "exact": true,
+     "lines": [
+      1097
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1097"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 6,
+     "j": 1,
+     "terms": [
+      [
+       0,
+       "-58941.8989"
+      ],
+      [
+       2,
+       "-34933.0997"
+      ],
+      [
+       4,
+       "-6302.78433"
+      ],
+      [
+       6,
+       "-295.542877"
+      ],
+      [
+       8,
+       "0.957520387"
+      ],
+      [
+       10,
+       "-1.27213433"
+      ],
+      [
+       12,
+       "-0.0997279331"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1098,
+      1099
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1098-1099"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 2,
+     "terms": [
+      [
+       1,
+       "-254016.821"
+      ],
+      [
+       3,
+       "-89637.8297"
+      ],
+      [
+       5,
+       "-6227.84400"
+      ],
+      [
+       7,
+       "32.2770587"
+      ],
+      [
+       9,
+       "-14.8328121"
+      ],
+      [
+       11,
+       "-0.951111299"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1100,
+      1101
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1100-1101"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 3,
+     "terms": [
+      [
+       0,
+       "-275746.727"
+      ],
+      [
+       2,
+       "-345193.386"
+      ],
+      [
+       4,
+       "-70372.4321"
+      ],
+      [
+       6,
+       "-538.101215"
+      ],
+      [
+       8,
+       "-67.5278644"
+      ],
+      [
+       10,
+       "-3.69213913"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1102,
+      1103
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1102-1103"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 4,
+     "terms": [
+      [
+       1,
+       "-476545.568"
+      ],
+      [
+       3,
+       "-197140.916"
+      ],
+      [
+       5,
+       "-19569.5278"
+      ],
+      [
+       7,
+       "-52.0633373"
+      ],
+      [
+       9,
+       "-8.74103639"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1104
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1104"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 5,
+     "terms": [
+      [
+       0,
+       "-174726.233"
+      ],
+      [
+       2,
+       "-224936.606"
+      ],
+      [
+       4,
+       "-53193.0192"
+      ],
+      [
+       6,
+       "-2001.32523"
+      ],
+      [
+       8,
+       "-7.87773734"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1105
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1105"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 6,
+     "terms": [
+      [
+       1,
+       "-96977.9325"
+      ],
+      [
+       3,
+       "-44001.9263"
+      ],
+      [
+       5,
+       "-5202.93250"
+      ],
+      [
+       7,
+       "-65.8929276"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1106
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1106"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 7,
+     "terms": [
+      [
+       0,
+       "-8282.26037"
+      ],
+      [
+       2,
+       "-11331.8800"
+      ],
+      [
+       4,
+       "-2764.77952"
+      ],
+      [
+       6,
+       "-113.637842"
+      ],
+      [
+       8,
+       "-0.318785501"
+      ]
+     ],
+     "exact": false,
+     "lines": [
+      1107
+     ],
+     "where": "BPV03 Table 2 (betav), arXiv v2 p. 18; paper.tex l. 1107"
+    }
+   ]
+  },
+  "BPV03-N4": {
+   "source": "BPV03",
+   "model": "U(4) x U(4) (the SU(4) x SU(4) theory at w = 0)",
+   "N": 4,
+   "last_digit": 0.5,
+   "couplings": "ubar, vbar of BPV03 Eq. (3.7) at N = 4 (wbar = 0)",
+   "layout": "entry (function, i, j) = [ubar^i vbar^j] of the function at N = 4, the b_ij0 of Eqs. (4.5), (4.6) [paper.tex labels bbu, bbv], Table 3; 4 <= i+j <= 7.  An independent typesetting of b_ij(4)/20^(i+j) of Tables 1 and 2: a cross-check of the typed numbers",
+   "entries": [
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 0,
+     "value": "0.0521726542",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1526"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 0,
+     "value": "0",
+     "exact": true,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1526"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 1,
+     "value": "0.0943284891",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1527"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 1,
+     "value": "0.0082425774",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1527"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 2,
+     "value": "0.101307937",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1528"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 2,
+     "value": "0.0352787747",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1528"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 3,
+     "value": "0.0612944404",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1530"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 3,
+     "value": "0.0485646592",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1530"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 4,
+     "value": "0.013934483",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1532"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 4,
+     "value": "0.0127746747",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1532"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 0,
+     "value": "-0.0205830351",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1536"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 0,
+     "value": "0",
+     "exact": true,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1536"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 1,
+     "value": "-0.0406573999",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1537"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 1,
+     "value": "-0.0165182006",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1537"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 2,
+     "value": "-0.0555154064",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1538"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 2,
+     "value": "-0.0379950888",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1538"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 3,
+     "value": "-0.0529488118",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1540"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 3,
+     "value": "-0.0441328387",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1540"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 4,
+     "value": "-0.0250493063",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1542"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 4,
+     "value": "-0.0264689428",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1542"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 5,
+     "value": "-0.00403223074",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1545"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 5,
+     "value": "-0.0054784239",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1545"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 6,
+     "j": 0,
+     "value": "0.0108927701",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1549"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 6,
+     "j": 0,
+     "value": "0",
+     "exact": true,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1549"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 1,
+     "value": "0.0305113637",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1550"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 1,
+     "value": "0.000519972577",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1550"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 2,
+     "value": "0.05054934",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1551"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 2,
+     "value": "0.00682824039",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1551"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 3,
+     "value": "0.055702591",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1553"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 3,
+     "value": "0.0198339892",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1553"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 4,
+     "value": "0.0376289338",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1555"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 4,
+     "value": "0.0239681302",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1555"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 5,
+     "value": "0.0135430912",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1558"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 5,
+     "value": "0.0121143686",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1558"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 6,
+     "value": "0.00195283172",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1561"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 6,
+     "value": "0.00210345121",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1561"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 7,
+     "j": 0,
+     "value": "-0.00578599786",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1566"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 7,
+     "j": 0,
+     "value": "0",
+     "exact": true,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1566"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 6,
+     "j": 1,
+     "value": "-0.0167118671",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1567"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 6,
+     "j": 1,
+     "value": "-0.00498926754",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1567"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 5,
+     "j": 2,
+     "value": "-0.0309210056",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1568"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 5,
+     "j": 2,
+     "value": "-0.0159991843",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1568"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 4,
+     "j": 3,
+     "value": "-0.0426110785",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1570"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 4,
+     "j": 3,
+     "value": "-0.0268087818",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1570"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 3,
+     "j": 4,
+     "value": "-0.0402292054",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1572"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 3,
+     "j": 4,
+     "value": "-0.029458448",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1572"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 2,
+     "j": 5,
+     "value": "-0.0234111131",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1575"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 2,
+     "j": 5,
+     "value": "-0.0203943972",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1575"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 1,
+     "j": 6,
+     "value": "-0.00733233759",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1578"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 1,
+     "j": 6,
+     "value": "-0.00750892782",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1578"
+    },
+    {
+     "function": "beta_ubar",
+     "i": 0,
+     "j": 7,
+     "value": "-0.000934334786",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1582"
+    },
+    {
+     "function": "beta_vbar",
+     "i": 0,
+     "j": 7,
+     "value": "-0.00108103783",
+     "exact": false,
+     "where": "BPV03 Table 3 (betas), k = 0, arXiv v2 p. 30; paper.tex l. 1582"
+    }
+   ]
+  },
+  "PV13-eta": {
+   "source": "PV13",
+   "model": "U(2) x U(2)",
+   "N": 2,
+   "last_digit": 1.0,
+   "couplings": "u, v of PV13 Eq. (10) [paper.tex l. 508]: Gamma^(4) = 2 pi Z_phi^-2 m (u U + v V), that is BPV03's ubar, vbar at N = 2 (16 pi/(4+N^2) = 2 pi), as PV13 state",
+   "layout": "entry (function, i, j) = [u^i v^j] of eta (eta_phi, Eq. (A1)) or eta_phi2 (eta_t, Eq. (A2); 1/nu = 2 - eta_phi + eta_t, Eq. (20), the eta_phi2 of ReBar)",
+   "entries": [
+    {
+     "function": "eta",
+     "i": 2,
+     "j": 0,
+     "value": "0.011574074",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 3,
+     "j": 0,
+     "value": "0.000964218",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 4,
+     "j": 0,
+     "value": "0.001280763",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 5,
+     "j": 0,
+     "value": "-0.000212863",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 6,
+     "j": 0,
+     "value": "0.000487251",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 1,
+     "j": 1,
+     "value": "0.018518518",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 2,
+     "j": 1,
+     "value": "0.002314125",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 3,
+     "j": 1,
+     "value": "0.004098443",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 4,
+     "j": 1,
+     "value": "-0.00085145",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 5,
+     "j": 1,
+     "value": "0.00233880",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 0,
+     "j": 2,
+     "value": "0.011574074",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 1,
+     "j": 2,
+     "value": "0.002241809",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 2,
+     "j": 2,
+     "value": "0.00595656",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 3,
+     "j": 2,
+     "value": "-0.00169549",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 4,
+     "j": 2,
+     "value": "0.00540470",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 0,
+     "j": 3,
+     "value": "0.000771375",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 1,
+     "j": 3,
+     "value": "0.00417400",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 2,
+     "j": 3,
+     "value": "-0.00183407",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 3,
+     "j": 3,
+     "value": "0.0071929",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 0,
+     "j": 4,
+     "value": "0.00105250",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 1,
+     "j": 4,
+     "value": "0.000956991",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940",
+     "suspect": "probable sign misprint: our U(2) x U(2) series (groups/generated/unum2-coefficients.json at n = 2) and our O(4) x O(2) series through the exact map U(2) x U(2) = O(4) x O(2) both give the opposite sign with the same modulus (check T9); kept as printed"
+    },
+    {
+     "function": "eta",
+     "i": 2,
+     "j": 4,
+     "value": "0.00550762",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 0,
+     "j": 5,
+     "value": "-0.000180727",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 1,
+     "j": 5,
+     "value": "0.00223754",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta",
+     "i": 0,
+     "j": 6,
+     "value": "0.000372148",
+     "exact": false,
+     "where": "PV13 Eq. (A1), arXiv v4 p. 8; paper.tex l. 929-940"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 0,
+     "value": "-0.625",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 2,
+     "j": 0,
+     "value": "0.078125",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 3,
+     "j": 0,
+     "value": "-0.053818796",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 4,
+     "j": 0,
+     "value": "0.0282218",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 5,
+     "j": 0,
+     "value": "-0.0265992",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 6,
+     "j": 0,
+     "value": "0.0230998",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 1,
+     "value": "-0.5",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 1,
+     "value": "0.125",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 2,
+     "j": 1,
+     "value": "-0.12916511",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 3,
+     "j": 1,
+     "value": "0.0903098",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 4,
+     "j": 1,
+     "value": "-0.10639677",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 5,
+     "j": 1,
+     "value": "0.11087907",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 2,
+     "value": "0.078125",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 2,
+     "value": "-0.12444547",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 2,
+     "j": 2,
+     "value": "0.13414445",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 3,
+     "j": 2,
+     "value": "-0.19715907",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 4,
+     "j": 2,
+     "value": "0.2561752",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 3,
+     "value": "-0.0430550",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 3,
+     "value": "0.0964956",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 2,
+     "j": 3,
+     "value": "-0.1970603",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 3,
+     "j": 3,
+     "value": "0.3409476",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 4,
+     "value": "0.0241934",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 4,
+     "value": "-0.0993356",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 2,
+     "j": 4,
+     "value": "0.260895",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 5,
+     "value": "-0.0193974",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 1,
+     "j": 5,
+     "value": "0.1057591",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    },
+    {
+     "function": "eta_phi2",
+     "i": 0,
+     "j": 6,
+     "value": "0.017517",
+     "exact": false,
+     "where": "PV13 Eq. (A2), arXiv v4 p. 8; paper.tex l. 944-955"
+    }
+   ]
+  },
+  "CP04-pseudo-eps": {
+   "source": "CP04",
+   "model": "U(n) x U(m), m = 2, 3, 4",
+   "layout": "n^+(m, 3) = sum_k tau^k c_k: the pseudo-epsilon expansion of the marginal n above which the U(n) x U(m) theory has a stable fixed point, from the six-loop MZM beta functions for generic n, m (BPV03's, unpublished; 'We thank E. Vicari for providing us six-loop three dimensional RG functions'), tau multiplying the linear terms of both beta functions; c_k needs the beta functions to k+1 loops.  Independent of the normalisation of the couplings.",
+   "m": {
+    "2": {
+     "tau": [
+      "18.4853",
+      "-13.2663",
+      "-0.4499",
+      "-0.1735",
+      "-0.0537",
+      "-0.0144"
+     ],
+     "where": "CP04 Eq. (17), Sec. IV, arXiv v1 p. 7; revUN.tex l. 573"
+    },
+    "3": {
+     "tau": [
+      "28.8564",
+      "-20.0555",
+      "-0.3092",
+      "-0.2609",
+      "-0.1444",
+      "-0.0968"
+     ],
+     "where": "CP04 Eq. (17), Sec. IV, arXiv v1 p. 7; revUN.tex l. 574"
+    },
+    "4": {
+     "tau": [
+      "38.9737",
+      "-26.8257",
+      "-0.2690",
+      "-0.3582",
+      "-0.2199",
+      "-0.1526"
+     ],
+     "where": "CP04 Eq. (17), Sec. IV, arXiv v1 p. 7; revUN.tex l. 575"
+    }
+   }
+  }
+ }
+}

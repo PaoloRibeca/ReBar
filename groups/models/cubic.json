@@ -1,0 +1,26 @@
+{
+ "name": "cubic",
+ "title": "cubic anisotropy, N components: u S_abcd + v d_abcd; ubar = (N+8)u/6, vbar = 3v/2 (Carmona, Pelissetto and Vicari 2000; Phi4tools)",
+ "statement": "The O(N) model with cubic anisotropy, u S_abcd + v d_abcd (../theories/groups/cubic.json). Tables in the normalisation of Carmona, Pelissetto and Vicari, PRB 61 (2000) 15136, and of Phi4tools (Sberveglieri and Spada, JHEP 05 (2024) 073): ubar = (N+8)u/6, vbar = 3v/2, R = 9/(N+8), beta_ubar = ubar sum b^(u)_ij ubar^i vbar^j, beta_vbar = vbar sum b^(v)_ij ubar^i vbar^j.",
+ "group": "cubic.json",
+ "fixed": {},
+ "variable": "N",
+ "values": [0, 1, 2, 3, 4],
+ "couplings": ["u", "v"],
+ "normalisation": {"k": "(N+8)/6", "R": "9/(N+8)", "kv": "3/2"},
+ "tables": {
+  "bu": {"function": "beta_ubar", "shift": [1, 0], "R": 0, "from": 0,
+         "name": "R^-i b^(u)_ij: beta_ubar = ubar sum b^(u)_ij ubar^i vbar^j"},
+  "bv": {"function": "beta_vbar", "shift": [0, 1], "R": 0, "from": 0,
+         "name": "R^-i b^(v)_ij: beta_vbar = vbar sum b^(v)_ij ubar^i vbar^j"},
+  "ephi": {"function": "eta", "shift": [0, 0], "R": 0, "from": 0,
+           "name": "R^-i e^(phi)_ij: eta = sum e^(phi)_ij ubar^i vbar^j"},
+  "et": {"function": "eta_phi2", "shift": [0, 0], "R": 0, "from": 0,
+         "name": "R^-i e^(t)_ij: eta_phi2 = sum e^(t)_ij ubar^i vbar^j"},
+  "nu": {"function": "nu", "shift": [0, 0], "R": 0, "from": 0,
+         "name": "R^-i n_ij: nu = sum n_ij ubar^i vbar^j"}
+ },
+ "orders": "b1-b10 h2-h10 c1-c10",
+ "make": {"production": "b1-b10 h2-h10 c1-c10", "counter": "cubic"},
+ "literature": [["CPV", "cpv-cubic.tsv"], ["Phi4tools", "phi4tools-cubic.tsv"]]
+}

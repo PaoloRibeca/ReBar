@@ -5,12 +5,18 @@ Every class has its own Philox key, derived from (seed, kind, loops, Nickel inde
 sample a class independently and their results pool exactly. The *ledger* is the repository's record of those pooled
 statistics: it is what the coefficient tables are computed from, and what `rebar-refine.sh` improves. The tools are in
 `series/` (`series/README.md`); the data in `ledger/README.md`. A *contribution* is the
-JSON that `rebar_cpu` / `rebar_gpu run` writes (version >= 0.3.0): program, version, build signature, kind, L, N,
+JSON that `rebar-integrate.tropical-cpu` / `rebar-integrate.tropical-gpu run` writes (version >= 0.3.0): program, version, build signature, kind, L, N,
 seed, settings, backend and devices with their self-tests, per class nickel, S, weight polynomial, salt, prefactor,
 n, mean_w, sd_w, kurtosis, max|w|/|mean|, round-off, nbad, timing, the order sum; v0.4 adds the checkpoint (the exact
 accumulators). Checkpoints and time-boxed runs whose plan did not finish are valid contributions. Kinds: `b`
 (four-point with one insertion -> B_L), `h` (two-point, one insertion, p^2 derivative -> H_L), `c` (two-point, two
-insertions -> C_L); normalisations as in `integrator/README.md`. The id is `<date>-<devices>-<order>-<label>-seed<seed>`.
+insertions -> C_L); normalisations as in `integrators/tropical/README.md`. For the equation of state (`doc/EOS-CONVENTIONS.md`,
+`series/r2k.py`) three more kinds: `s` (sextic: the six-point function at zero momentum -> G6_L, the coefficients of
+r_6), `o` (octic: eight-point -> G8_L, r_8) and `x` (ten-point, "x" as the roman numeral, "d" being taken by the
+p^2-derivative kinds -> G10_L, r_10); orders `s7`, `o5`, `x3`, ... as for the others, lists `gamma6_L<L>.txt`,
+`gamma8_L<L>.txt`, `gamma10_L<L>.txt`, prefactor exponent pw = L/2 + 1, L/2 + 2, L/2 + 3, no insertion. The
+integrator must write these letters as the run's `kind` (the per-class salt is FNV-1a of `kind|L|nickel`).
+The id is `<date>-<devices>-<order>-<label>-seed<seed>`.
 
 ## Two tiers
 
@@ -18,7 +24,7 @@ The ledger is kept in two tiers. In git, the *folded registers* (format 3): per 
 classes as exact fractions, written once, and per class the merged statistics of every run so far, plus a manifest
 entry per run. Their size depends on the number of classes, not on the number of runs: a second seed of an order
 changes digits, not lines. Outside git, the *archive*: every merged run file as received, byte for byte,
-xz-compressed (`ledger-archive/<order>/<id>.json.xz` next to the ledger, to be deposited on Zenodo by batch), with its
+xz-compressed (`ledger-archive/<order>/<id>.json.xz` next to the ledger, not distributed with the repository), with its
 SHA-256 in the manifest. The ledger is a function of the archive: `rebar-merge.py --replay` rebuilds it from the
 archived runs and checks it bit for bit, so that whatever the registers do not hold (per-run class values, build
 times, accumulators, the checkpoints to `--resume` a seed) can always be recomputed. Nothing in the tools deletes
@@ -41,11 +47,11 @@ an archived run.
 Both kinds of table are plain UTF-8 TSV (git compresses what it stores) with a header line of column names; after it,
 line i holds list position PPPPPPP + i, an empty line where the position has no class (a vanishing, one-vertex-
 reducible or dropped graph, or one no run has sampled yet). The positions are those of the order's list
-(`integrator/data/lists`); classes outside it (forced merges) and every class of an order without a list follow it,
+(`integrators/tropical/data/lists`); classes outside it (forced merges) and every class of an order without a list follow it,
 their nickels in `orders.json` (`extra`). Files hold 131072 positions (`rows`): at ten loops at most 12.5 MB of
 stats and 7 MB of weights each, so every file stays well under 50 MB. Not stored, because they follow from the list and the
 order and are recomputed (and checked against every incoming run): the nickel (the list's), the salt (FNV-1a 64 of
-`kind|L|nickel`, `integrator/src/main.cpp`), the prefactor Gamma(pw) pi^(-L/2) (`build.cpp`; one per order, in
+`kind|L|nickel`, `integrators/tropical/src/main.cpp`), the prefactor Gamma(pw) pi^(-L/2) (`build.cpp`; one per order, in
 `orders.json` with pw), the 1VR flag (the list's).
 
 **weights** (`weight_poly`): the weight polynomial S_G O(N) as exact fractions, comma-separated
@@ -91,9 +97,9 @@ block, every scalar as written: sum, err, rho, core_s, wall_s, nbad, round-off, 
 extensions, sessions: utc, version, wall seconds, samples, rounds), `rho_tau` (relative error times sqrt(device
 seconds), costfig.py's), classes, `coverage` (which classes it sampled: `"all"`, a shard `{"shard": i, "of": n}`
 by the rule of the shards of B9 (survivor j of the list's lines without 1VR=1 goes to shard j mod n), or the position
-ranges), `excluded` and `excluded_positions` (nbad > 0), `classes_pooled`, `samples_pooled`, samples, its order
-sum and error, `check` and `check_detail` (the merge test: chi^2, dof, p, largest |z|, Bonferroni p, the order
-sum's deviation, the five worst classes), `diagnostics` (its largest round-off, kurtosis and max|w|/|mean|, the
+ranges), `excluded` and `excluded_positions` (nbad > 0), `classes_pooled`,
+`samples_pooled`, samples, its order sum and error, `check` and `check_detail` (the merge test: chi^2, dof, p,
+largest |z|, Bonferroni p, the order sum's deviation, the five worst classes), `diagnostics` (its largest round-off, kurtosis and max|w|/|mean|, the
 classes with nbad), `registers` (exact or approximate), `build_s` (its classes' build time) and `build_s_first`
 (the part counted for the order), `file_sha256` (the run file, which the archive holds), merged_utc, forced,
 warnings, note (free text: it should not name machines or directories). No host name, GPU UUID or PCI bus id is
@@ -162,7 +168,9 @@ chunk, every file against the state and the files of the batch accepted before i
 left out of the pool of the files after it, which are checked again. The accepted runs are then archived (and each
 copy checked to decompress to its SHA-256) before anything of the ledger changes; only the chunks that changed are
 rewritten, every file next to its final name (`.new`) and moved into place just before `orders.json`: an
-interrupted merge leaves the ledger as it was. Memory is bounded by a chunk plus 12 bytes per graph of the list (the
+interrupted merge leaves the ledger as it was; until then `orders.json`'s file records describe the files on disk,
+so that a batch checked again without a refused run (its chunks written by the abandoned pass) reads and verifies
+them as before. Memory is bounded by a chunk plus 12 bytes per graph of the list (the
 nickel index): a batch of 480 shards of a ten-loop order merges in about half an hour on one core, within 0.5 GB.
 The stats take about 100 bytes per class and the weights about 60, and they do not grow with the runs (a second seed
 changes digits, not lines); the manifest does, by one line of 2-4 kB per run in `orders.json`; the archive holds the
@@ -172,12 +180,30 @@ A merged run cannot be replaced or taken out (the state is folded): the same id 
 identical (its SHA-256), refused otherwise; a checkpoint is merged once it is finished (rebar-refine.sh continues an
 interrupted run before merging it).
 
+## The names of the integrator
+
+A run record keeps the name of the program that wrote it; the records are never rewritten. The integrator has had
+three names, and the merge refuses a run whose name is not the one of its version:
+
+| Name in the record | Versions | Today |
+|---|---|---|
+| `rbar_cpu`, `rbar_gpu` | 0.3.0 to 0.4.3 (the runs before 2026-10-27) | `rebar-integrate.tropical-cpu`, `-gpu` |
+| `rebar_cpu`, `rebar_gpu` | 0.4.3 (from 2026-10-27) | `rebar-integrate.tropical-cpu`, `-gpu` |
+| `rebar-integrate.tropical-cpu`, `rebar-integrate.tropical-gpu` | from 0.5.0 | the same |
+
+each with the suffix of its limit variant (`-e18`, `-e20`). Version 0.5.0 is the kernel of 0.4.3 under the present
+name and in `integrators/tropical/`: its build signatures are those of 0.4.3. To reproduce a run, check out its
+version and build the program of that time; the build of the present tree also provides `rebar_cpu` and `rebar_gpu`
+as links to the present programs. `series/rebar_ledger.py` holds the table (`PROGRAMS`, `canonical_program`).
+
 ## Validation of a contribution (`rebar-merge.py` refuses otherwise, unless `--force`)
 
-1. Program `rebar_cpu` / `rebar_gpu`, a known good version (0.3.0, 0.4.0 to 0.4.3), kind b/h/c, the production settings (FP64,
+1. Program `rebar-integrate.tropical-cpu` / `rebar-integrate.tropical-gpu`, or the name that its version records (the table
+   above), a known good version (0.3.0, 0.4.0 to 0.4.3, 0.5.0), kind b/h/c/s/o/x, the production settings (FP64,
    `salted-v1` streams, `omega_scale` 0.7, `omega_shift2` 2: class integrals do not depend on the density, but other
    densities are diagnostics, and s = 1 has heavy tails), no emulated devices, no `--dedup`.
-2. Every class is in the order's list (`integrator/data/lists/gamma4_L<L>.txt` for b, `gamma2_L<L>.txt` for h and c;
+2. Every class is in the order's list (`integrators/tropical/data/lists/gamma4_L<L>.txt` for b, `gamma2_L<L>.txt` for h and c,
+   `gamma6_L<L>.txt`, `gamma8_L<L>.txt`, `gamma10_L<L>.txt` for s, o, x;
    at L <= 5 these are byte for byte what `--gen` produces; for an order without a list, the classes the ledger
    already has, the first `--gen` contribution defining them), without duplicates; its salt is FNV-1a 64 of
    `kind|L|nickel`, its prefactor Gamma(pw) pi^(-L/2) and the order's, its 1VR flag the list's, its weight
@@ -186,7 +212,13 @@ interrupted run before merging it).
    `complete` when its pooled classes are as many as expected: the number of classes of its complete contributions,
    or, for an order computed only in shards, the number of graphs of its list that are not one-vertex-reducible and,
    for h, not generalized tadpoles (lists from eight loops up carry the 1VR flag; the ten-loop four-point list is
-   stored xz-compressed and read as such).
+   stored xz-compressed and read as such). A one-vertex-reducible graph of the six-, eight- or ten-point functions
+   vanishes when one of its blocks carries no external leg, or an end block (one articulation vertex) carries two:
+   such a block is a two- or four-point part at identically zero momentum, subtracted exactly. Every
+   one-vertex-reducible graph of the six-point function vanishes; of the eight- and ten-point functions those with a
+   legless block or a two-leg end block, while the 4+4 and 4+6 splits are products of dotted lower-point graphs and
+   are kept (`rebar_ledger.vanishing_1vr`, from the Nickel index, the same rule and blocks as the integrator's
+   `is_1vr_vanishing`; `series/tests.py` checks the class counts of s2-s5, o3-o5, x2-x5 against `rebar-integrate.tropical-cpu survey`).
 3. The seed is not in `seeds.json` for that (kind, L), in any state (same seed = same samples = not independent), unless
    it is reserved for this very id by `rebar-refine.sh`.
 4. The kernel build signature is known good, and on GPUs every device that produced samples passed its start-up
@@ -194,12 +226,73 @@ interrupted run before merging it).
    integrator's CPU golden checks apply).
 5. Classes with non-finite samples (`nbad` > 0) are excluded from the pool and listed (a warning, not a refusal).
 6. Per-class consistency with the pooled ledger (the same classes, the contribution itself left out): chi^2 of
-   z = (v - V)/sqrt(e^2 + E^2) with p > 1e-6, and the largest |z| with p > 1e-6 after the Bonferroni count; the report
-   names the five worst classes and gives the deviation of the order sum on the common classes.
+   z = (v - V)/sqrt(e_eff^2 + E_eff^2) with p > 1e-6, and the largest |z| with p > 1e-6 after the Bonferroni count;
+   the report names the five worst classes and gives the deviation of the order sum on the common classes (with the
+   same e_eff). Each error enters inflated by its own uncertainty, e_eff^2 = e^2 (1 + (kappa - 1)/(4 n)), kappa =
+   n m4/m2^2 the class's kurtosis and n its samples (the registers hold m2, m4 and n; the run JSON holds kurtosis
+   and n; a 0.3.0 run without m4 uses its kurtosis field): the error e = s/sqrt(n) is estimated from the same
+   samples as the value, and the sample variance has Var(s^2) = (kappa - 1) sigma^4 / n, so the relative standard
+   deviation of s, and of e, is about sqrt((kappa - 1)/n)/2; e_eff adds that one standard deviation in quadrature
+   (`rebar-merge.py inflation`; the factor is 1 with kappa < 1 or n < 2). The ten-loop classes have millions of
+   samples and kappa/n ~ 1e-4 (up to a few 1e-3 at seven loops): their errors are inflated by less than 1e-3 and
+   the 386 recorded merge tests of the b/h/c orders move by at most 2.0e-3 relative in chi^2 (c7; check S7 holds
+   them to 5e-3), none of them in its verdict. A class at the 16384-sample floor of a pilot with kappa ~ 2000 has
+   an error uncertain by 18% (inflation 1.7%), one carried by a single sample (kappa ~ n) by 50% (inflation 12%).
+   Nothing stored changes: the registers are the raw statistics, the inflation is in the test; the tests recorded
+   before 2026-11-08 used the plain errors (`--replay` recomputes every test with the current statistic, reports how
+   many differ and by at most how much, and requires every verdict to agree).
 
 The same id merged again: an identical file (the same SHA-256) is a no-op (nothing is rewritten); anything else is
 refused (a folded run cannot be replaced). The outcome of every rule, the merge test and the run's diagnostics are in
 its manifest entry.
+
+## Heavy tails
+
+The weights are heavy-tailed: the kurtosis kappa = n m4/m2^2 of a class is 1e2-1e5 (the ten-loop orders, the
+equation-of-state orders alike). The per-class error of the ten-loop and equation-of-state orders is sd/sqrt(n)
+from the run's own samples; in the instanton ledger (`instanton/ledger`) it is the scatter of replicas. Both are
+checked by the scatter between seeds, class by class: the merge tests of rule 6 (each run against the pool of the
+runs before it, independent tests whose chi^2 add up, check N5) give, for the orders with several seeds, chi^2/dof
+b7 1.022, b8 0.991, h7 0.937, h8 0.948, c7 0.991, b6 0.991, c6 0.992 (the October ledger, 386 tests, smallest
+p 7e-4), and between contributions of the instanton ledger chi^2/dof 1.046 and 1.033 (the two runs aimed at
+d4(eta), check L19): the heavy-tail excess of the errors is a few per cent at most where the runs are long, which
+is why the published errors are not inflated (the between-seed scatter already checks them, and the inflation of
+rule 6 would be 1e-5 of them at ten loops).
+
+A pilot is different. Its classes sit at the sample floor (`--pilot 16384`), where the error of a class with
+kappa ~ 2000 is uncertain by 18% and underestimated on average, and a class whose rare large weights were never
+sampled has a mean low by 5-20 times and a kurtosis as wrong as its error (the o6 pilot of 2026-11-08: 13583 of
+15466 classes at the floor, kurtosis q90 2200, max 3.6e4; the o6 production run against it with the plain
+statistic: chi^2/dof 1.061 over 15466 classes, p 8.4e-8, refused; with the inflated statistic chi^2/dof 1.050,
+p 9e-6; s7 against its pilot: largest |z| 9.5 from classes such as 0.00000041(70) in the pilot against
+0.00000824(41) in production). The inflation cannot repair the second kind of error: a weight never sampled leaves
+no trace in the class's own statistics. Three measures were considered:
+
+1. Rule 6 compares with the errors inflated by their own uncertainty (above). It is right whenever the error is a
+   measurement, and it protects long runs against each other as before.
+2. A *pooling threshold*, a class pooled only if its samples support its error estimate (n >= 50 max(kappa, 3)),
+   was tried and dropped (2026-11-08): it leaves out classes that no other run supplies. In a rehearsal of the
+   equation-of-state rebuild with it, nine of the twelve production orders (all but o4, x2, x3) lost 0.2-14% of
+   their classes (s5 1 of 410, o6 644 of 15466, o7 21151 of 155375, s8 25462 of 217191, x5 169 of 5505) and
+   stayed incomplete, and `series/r2k.py`, which sums complete orders only, stopped the series at four loops.
+   Every sampled class of a run is pooled, as always.
+3. A pilot is left out of an order that has production runs: its classes are a diagnostic rather than a
+   contribution (the production run supersedes every one of them, with 1e2-1e3 times the samples), and it
+   stays in the archive as the record. An order whose only run is its pilot (s3, s4, o3, from the low-order
+   pilot, whose classes have 1.2e7 to 1.6e10 samples, every one of them supporting its error) is folded from
+   it.
+The equation-of-state orders are folded with measures 1 and 3; the merge tests of their production
+shards are then between production runs only.
+
+The equation-of-state orders merged before these measures (pilots pooled with over-confident per-class errors) were taken out of the ledger and rebuilt by ordinary merges: `rebar-merge.py --drop s3 s4 s5 s6 s7 s8 o3 o4
+o5 o6 o7 x2 x3 x4 x5` removes an order's register files, its manifest and statistics (the entry keeps its policy
+keys, as a planned order) and its seeds, and never touches the archive, which keeps the superseded runs as the
+record; `integrators/tropical/eos/tools/eos-rebuild.sh` then merges, order by order, the production shards, or the pilot of an order
+without production runs (an extension by `--resume` supersedes the first time box of the same seed and is merged under the label
+`ext`), each step one `rebar-merge.py` call, and runs `series/r2k.py`; the ledger's orders were rebuilt with
+`DROP=1` (measures 1 and 3 above). The next package should raise the pilot's
+floor to >= 1e5 samples per class, so that the pilot's classes support their errors up to kappa ~ 2000
+(`integrators/tropical/eos/tools/eosplan.py`).
 
 ## Orders, status and targets
 
@@ -224,7 +317,7 @@ every contribution is allocated that way, the pool stays close to the optimum; t
 *pooled* errors into account (a top-up allocation, giving less to classes already precise), and a shard (a list of
 the classes with the largest pooled error excess) is the way to target them.
 
-A contribution is sent to the maintainer as its run JSON (it goes into the archive and the Zenodo deposit), or
+A contribution is sent to the maintainer as its run JSON (it goes into the archive), or
 merged locally and sent as a pull request together with the run file.
 
 ## Checking and replaying
@@ -237,6 +330,11 @@ merged locally and sent as a pull request together with the run file.
     series/rebar-merge.py --rebuild [ORDER ...]     recompute orders.json's statistics from the stats (the derived tables)
     series/rebar-merge.py --replay [--archive DIR]  rebuild the whole ledger from the archived runs, in manifest order,
                                                     and compare every stats and weights file and orders.json, byte for byte
+                                                    (the merge tests recomputed with the current statistic: those recorded
+                                                    by an earlier form of it may differ in their numbers, reported, never
+                                                    in their verdict)
+    series/rebar-merge.py --drop ORDER ...          remove orders from the ledger (register files, manifest, statistics,
+                                                    seeds; never the archive), to rebuild them by merges ("Heavy tails")
 
 Replaying the archive reproduces the ledger bit for bit, and `--check` passes on it (check N5). The build hours of an
 order count each class once, from the first run that sampled it; the time per sample of a class (tau_ref) is the
@@ -249,9 +347,12 @@ From `orders.json` and the classes (`iter_classes`): the per-order sums B_L(N), 
 pooled means) and at N = 0..4 with their errors; the coefficients of beta, eta, eta_phi2 and nu in ubar through the
 Callan-Symanzik relations at N = 0..4, with errors propagated to first order and added in quadrature (inputs from
 different orders are independent), and their numerator polynomials; the exact low orders and the Phi4tools-derived
-sums of `integrator/tools/refs.py` where the ledger has no data or a larger error. The coefficients of different orders,
+sums of `integrators/tropical/tools/refs.py` where the ledger has no data or a larger error. The coefficients of different orders,
 functions and N share inputs and are correlated; `series/polynomials.py` gives the covariance of all the coefficients
 of the numerator polynomials, propagated from the per-class integrals. Then the large-order test and the
 hook to the sum rules of `graphs/tools`, and the paper's fragments (`papers/ten-loop/generated/`). These are regenerated by
 `make -C series`; `make -C series check` tests the algebra (Phi4tools round trip), the reproduction of the published
-eight-loop numbers, the pooling and the merge rules.
+eight-loop numbers, the pooling and the merge rules. From the orders of the kinds s, o, x, `series/r2k.py` (`make -C
+series r2k`) derives the sums G6_L(N), G8_L(N), G10_L(N) with their covariance, the series of g_6, g_8, g_10 and of
+r_6, r_8, r_10 in u and ū, and their resummed values at the fixed point ū* of the eleven-loop beta function for
+N = 0..5, 8, 16, 32, against the literature (`doc/EOS-CONVENTIONS.md`).

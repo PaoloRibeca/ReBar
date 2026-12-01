@@ -58,12 +58,12 @@ do_package() {
   # Always rebuilt: the binaries carry the version and the build stamp, and only a build made now is known to be
   # this tree with these flags.
   echo "($self package): building the CPU binaries ($cxxflags; link: ${ldflags:-dynamic}) ..."
-  make -C "$root/integrator" -s clean
-  make -C "$root/integrator" -s cpu VARIANTS="$variants" CXXFLAGS="$cxxflags" LDFLAGS="$ldflags"
-  make -C "$root/integrator" -s config > /dev/null
-  if [ -n "$(sed -n 's/^NVCC *:= *//p' "$root/integrator/build/config.mk")" ]; then
+  make -C "$root/integrators/tropical" -s clean
+  make -C "$root/integrators/tropical" -s cpu VARIANTS="$variants" CXXFLAGS="$cxxflags" LDFLAGS="$ldflags"
+  make -C "$root/integrators/tropical" -s config > /dev/null
+  if [ -n "$(sed -n 's/^NVCC *:= *//p' "$root/integrators/tropical/build/config.mk")" ]; then
     echo "($self package): building the GPU binaries (CUDA_ARCH=\"$cuda_arch\") ..."
-    make -C "$root/integrator" -s gpu VARIANTS="$variants" CUDA_ARCH="$cuda_arch" HOSTFLAGS="$cxxflags" \
+    make -C "$root/integrators/tropical" -s gpu VARIANTS="$variants" CUDA_ARCH="$cuda_arch" HOSTFLAGS="$cxxflags" \
       NVCC_EXTRA="-Xcompiler -static-libstdc++ -Xcompiler -static-libgcc"
   else
     echo "($self package): no CUDA toolkit found: the archive holds the CPU binaries only"
@@ -96,7 +96,7 @@ do_package() {
       *) cp -p "$root/$src" "$dir/$dst"; case "$src" in */bin/*) chmod +x "$dir/$dst" ;; esac ;;
     esac
   done < "$manifest"
-  "$dir/rebar_cpu" version > "$dir/VERSION"
+  "$dir/rebar-integrate.tropical-cpu" version > "$dir/VERSION"
   echo "($self package): creating $pkg.tar.xz ..."
   ( cd "$root/releases" && tar cf "$pkg.tar" "$pkg" && xz -f "$pkg.tar" )
   echo "($self package): done: releases/$pkg.tar.xz ($(cut -d' ' -f2-6 < "$dir/VERSION"))"

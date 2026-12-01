@@ -1,21 +1,25 @@
 # build products
 /graphs/bin/
+/theories/bin/
+/transformations/bin/
 /graphs/build/
-/integrator/bin/
-/integrator/build/
-/integrator/config.mk
+/integrators/tropical/bin/
+/integrators/tropical/build/
+/integrators/tropical/config.mk
 *.o
 __pycache__/
 *.pyc
 # run outputs (results tarballs are archived separately)
-/integrator/results-*/
+/integrators/tropical/results-*/
 results-*.tar.gz
 run_all.log
 # rendered documentation
 *.pdf
 !/papers/*/main.pdf
-# the archive of the merged runs (format 3: kept outside git, deposited on Zenodo by batch)
-/ledger-archive/
+# the archive of the merged runs (format 3: kept outside git)
+/ledger-archive
 # release archives and their payload directories (releases/CURRENT and MANIFEST stay tracked)
 /releases/ReBar-*
 /releases/CURRENT~
+# the start-up self-test a run of the integrator writes beside it
+/integrators/tropical/selftest.json

@@ -29,16 +29,18 @@ dimensional O(N) model (bare mass shifted so that every self-loop cancels, for t
 list passes it with the full O(N) polynomial through ten loops, and the rows of Table tab:sumrules (Gamma(4) at L = 1-10,
 Gamma(2) at L = 2-10) are these polynomials; at N = 1 they give Sigma_4,9 = 2245562203/4608 and Sigma_4,10 =
 4057808535/1024 for the 197022 nine-loop and 1593254 ten-loop four-point graphs, and Sigma_2,10 = 506798407/41472
-for the 59614 ten-loop two-point graphs.
+for the 59614 ten-loop two-point graphs.  The six-, eight- and ten-point lists (gamma6_L1-8, gamma8_L1-7,
+gamma10_L1-5, the zero-momentum couplings of the equation of state) pass the same test against the Gamma_2k
+coefficients derived by the Legendre transform of the radial generating function (zerodim_on.py).
 
-Inputs: integrator/data/lists/* (Nickel lists; gamma4_L10.txt.xz is xz-compressed), graphs/lists/* (the
-generator's lists, through ten loops); integrator/tools/lists/zerodim_on.py (the exact zero-dimensional series as
+Inputs: integrators/tropical/data/lists/* (Nickel lists; gamma4_L10.txt.xz is xz-compressed), graphs/lists/* (the
+generator's lists, through ten loops); integrators/tropical/tools/lists/zerodim_on.py (the exact zero-dimensional series as
 polynomials in N, derived from the moments, here through g^11).
 What runs:
-  (a) the integrator's own weights on every Nickel list with at most 9 vertices (all but gamma4_L9, gamma4_L10 and
-      gamma2_L10, whose 3^V pairings per graph it would take hours to enumerate): integrator/tools/lists/listcheck,
+  (a) the integrator's own weights on every Nickel list with at most 9 vertices (all but gamma4_L9, gamma4_L10,
+      gamma2_L10, gamma6_L8 and gamma8_L7, whose 3^V pairings per graph it would take hours to enumerate): integrators/tropical/tools/lists/listcheck,
       the integrator's S_G and the integer counts of the 3^V vertex pairings of T_G(N); then
-      integrator/tools/lists/verify_lists.py sumrule, exactly, which also sums the integrator's double-precision weights;
+      integrators/tropical/tools/lists/verify_lists.py sumrule, exactly, which also sums the integrator's double-precision weights;
   (b) the full O(N) polynomial, exactly (rational arithmetic), on every list of both directories through ten loops:
       S_G = E!/|Aut G| from checks/tools/graphscan's |Aut G| (a C++ companion of gaugraph.py) and T_G(N) from its
       pairing counts (graphscan --on, a transfer matrix over the vertices instead of the 3^V enumeration), which equal
@@ -93,9 +95,9 @@ def family(name):
     m = re.match(r"^(\d+)-loop-([24])(-ci)?$", name)
     if m:
         return int(m.group(1)), "c4" if m.group(2) == "4" else ("c2" if m.group(3) else "c2B")
-    m = re.match(r"^gamma([24])_L(\d+)(_with_selfloops)?\.txt(\.xz)?$", name)
+    m = re.match(r"^gamma(2|4|6|8|10)_L(\d+)(_with_selfloops)?\.txt(\.xz)?$", name)
     if m:
-        return int(m.group(2)), "c4" if m.group(1) == "4" else ("c2B" if m.group(3) else "c2")
+        return int(m.group(2)), "c" + m.group(1) + ("B" if m.group(3) else "")
     return None
 
 
@@ -123,8 +125,8 @@ def main():
         if not k:
             continue
         L, fam = k
-        E = 4 if fam == "c4" else 2
-        V = L + 1 if E == 4 else L
+        E = int(fam.rstrip("B")[1:])
+        V = L + E // 2 - 1
         if V > 9:
             print("    %s: %d vertices, 3^%d pairings per graph, not enumerated; the polynomial in (b)" % (f, V, V))
             continue

@@ -1,0 +1,24 @@
+{
+ "name": "cubic anisotropy",
+ "statement": "The O(N) model with cubic anisotropy: one real field phi_a, a = 1..N, one strand; the quartic vertex u S_abcd + v d_abcd, S_abcd = (delta_ab delta_cd + delta_ac delta_bd + delta_ad delta_bc)/3 and d_abcd = 1 iff a = b = c = d, a block of four ends (u, v = g/8pi as in the ledger); a closed strand gives N. The four-point graphs are read on S and d after the symmetrization over the legs, the two-point graphs on delta_ab; the coefficient of u^(V-k) v^k N^j is the weight w(t, k, j) of groups/src/cubic.cpp (t = 0 for S and delta, t = 1 for d).",
+ "constants": {},
+ "spaces": {"V": {"dimension": "N"}},
+ "fields": {"phi": {"strands": [["a", "V"]]}},
+ "tensors": {
+  "delta": {"legs": ["phi", "phi"], "terms": [["1", ["0 1"]]]},
+  "S": {"legs": ["phi", "phi", "phi", "phi"],
+        "terms": [["1/3", ["0 1", "2 3"]], ["1/3", ["0 2", "1 3"]], ["1/3", ["0 3", "1 2"]]]},
+  "d": {"legs": ["phi", "phi", "phi", "phi"], "terms": [["1", ["0 1 2 3"]]]},
+  "phi4": {"legs": ["phi", "phi", "phi", "phi"], "sum": [["u", "S"], ["v", "d"]]},
+  "one": {"legs": [], "terms": [["1", []]]}
+ },
+ "vertices": ["phi4"],
+ "propagators": ["delta"],
+ "nickel": "phi4",
+ "bases": [
+  {"name": "four-point", "structures": ["S", "d"], "symmetrize": true},
+  {"name": "two-point", "structures": ["delta"], "symmetrize": true},
+  {"name": "vacuum", "structures": ["one"]}
+ ],
+ "implemented": ["groups/src/cubic.cpp"]
+}

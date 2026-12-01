@@ -8,7 +8,7 @@
 # (the stored lists are in the labelling and the order of the 2003 generator, which -G reproduces for the
 # graphs without self-loops); every complete list (<L>-loop-2, <L>-loop-4-cit) must satisfy its
 # zero-dimensional sum rule (-w, against the exact coefficients the program carries); the integrator's lists
-# are compared with ../../integrator/data/lists, byte for byte where the format is ours and by Nickel index
+# are compared with ../../integrators/tropical/data/lists, byte for byte where the format is ours and by Nickel index
 # where they are Phi4tools' files. Then the Python checks of ../tools run on the lists through 7 loops
 # (sumrule_check.py: 2-point sum rules and the Gamma(2,1) O(N) sum rule; gamma4_n1.py: 4-point sum rules at
 # N = 1; zerodim_tf.py: self-loop-free 2-point lists), and tools/bruteforce.py compares the general mode with
@@ -39,7 +39,7 @@ usage() { echo 'usage: check.sh <topologies binary> <dir> <V2> <V4> [threads (de
 [ $# -ge 4 ] && [ -x "$1" ] || { usage >&2; exit 2; }
 here=$(cd "$(dirname "$0")/.." && pwd); bin=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); out=$2
 V2=$3; V4=$4; threads=${5:-2}; VG=${6:-8}; py=${PYTHON:-python3}; gau=$here/lists
-ilists=$here/../integrator/data/lists; fail=0
+ilists=$here/../integrators/tropical/data/lists; fail=0
 export OMP_NUM_THREADS=$threads
 keys() { "$bin" -r < "$1" | LC_ALL=C sort; }
 report() { printf '%-16s %8s graphs  %s\n' "$1" "$2" "$3"; }
@@ -71,7 +71,7 @@ for f in "$out"/G/*-loop-4 "$out"/G/*-loop-2-ci; do
   if cmp -s "$f" "$gau/$n"; then report "$n" "$(grep -c . "$f")" "byte for byte the stored list"
   else report "$n" "$(grep -c . "$f")" "DIFFERENT from the stored list byte for byte"; fail=1; fi
 done
-echo "# the integrator's lists against integrator/data/lists"
+echo "# the integrator's lists against integrators/tropical/data/lists"
 for f in "$out"/gen/gamma*.txt; do
   n=$(basename "$f"); [ -f "$ilists/$n" ] || continue
   case "$n" in

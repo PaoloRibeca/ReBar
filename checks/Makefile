@@ -25,7 +25,7 @@
 #
 #   make             all the checks -> REPORT.md (about 40 minutes on a 4-core workstation the first time, 30 once cached)
 #   make quick       the checks marked quick
-#   make G1 ... S5   one check (its row of REPORT.md is updated)
+#   make G1 ... T6   one check (its row of REPORT.md is updated)
 #   make list        the checks and their claims
 #   make clean       rm -rf build
 #
@@ -33,7 +33,9 @@
 # REBAR_JOBS (Python worker processes, default 2), REBAR_MPMATH_PYTHON (an interpreter with mpmath, for I1).
 
 PYTHON ?= python3
-IDS     = G1 G2 G3 G4 G5 I1 I2 I3 I4 N1 N2 N3 N4 N5 N6 N7 N8 S1 S2 S3 S4 S5
+ALLIDS  = G1 G2 G3 G4 G5 G6 G7 G8 I1 I2 I3 I4 I5 I6 N1 N2 N3 N4 N5 N6 N7 N8 S1 S2 S3 S4 S5 S6 S7 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 L11 L12 L13 L14 L15 L16 L17 L18 L19 L20 L21 L22 L23 L24 L25 L26 L27 L28 L29 L30 L31 L32 L33 L34 L35 L36 L37
+# the checks that this copy of the tree holds
+IDS     = $(foreach i,$(ALLIDS),$(if $(wildcard $(i)_*.py),$(i)))
 
 all:
 	$(PYTHON) -I run.py
