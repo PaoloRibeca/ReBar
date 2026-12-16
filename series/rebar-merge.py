@@ -661,14 +661,44 @@ def rebuild(ledger, names):
     return 0
 
 
+# The statistics of orders.json recomputed elsewhere: the same structure and the same integers and strings, the floats
+# within this relative difference.  Another libm, and Python's sum() (compensated from 3.12), move their last digits:
+# found at most 2e-10 relative, in the pulls (differences of nearly equal sums, divided by an error), a few units in
+# the last place in the sums and errors themselves; a merge left out of orders.json moves them by far more.
+CHECK_RTOL = 1e-9
+
+
+def _json_close(a, b, rtol):
+    """(equal, largest relative difference) of two JSON values: floats within rtol of the larger magnitude"""
+    num = (int, float)
+    if isinstance(a, num) and isinstance(b, num) and not isinstance(a, bool) and not isinstance(b, bool):
+        if a == b or (isinstance(a, float) and isinstance(b, float) and math.isnan(a) and math.isnan(b)):
+            return True, 0.0
+        if isinstance(a, int) and isinstance(b, int):
+            return False, float("inf")
+        d = abs(a - b) / max(abs(a), abs(b))
+        return d <= rtol, d
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            return False, float("inf")
+        res = [_json_close(a[k], b[k], rtol) for k in a]
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return False, float("inf")
+        res = [_json_close(x, y, rtol) for x, y in zip(a, b)]
+    else:
+        return a == b, 0.0 if a == b else float("inf")
+    return all(r[0] for r in res), max((r[1] for r in res), default=0.0)
+
+
 def check(ledger, names):
     """The invariants of a format-3 ledger: every file's SHA-256 as recorded; per order the sum of n over the classes
     equal to the samples folded in by its contributions, the sum of k (derived from their coverage records) to the
-    classes they folded; the statistics of orders.json equal to those recomputed from the stats and the manifest;
-    every class with stats has its weights."""
+    classes they folded; the statistics of orders.json equal to those recomputed from the stats and the manifest
+    (bitwise, or within CHECK_RTOL with another Python or libm); every class with stats has its weights."""
     import json
     orders = RL.load_orders(ledger)
-    bad, n = [], 0
+    bad, n, close, dmax = [], 0, 0, 0.0
     for o, e in orders["orders"].items():
         if names and o not in names or not e.get("contributions"):
             continue
@@ -691,12 +721,18 @@ def check(ledger, names):
             bad.append("%s: sum of k (from the coverage records) %d, classes folded by the contributions %d" % (o, tot["k"], sum(c.get("classes_pooled", 0) for c in recs)))
         for key in set(e) | set(e2):
             if json.dumps(e.get(key), sort_keys=True) != json.dumps(e2.get(key), sort_keys=True):
+                ok, d = _json_close(e.get(key), e2.get(key), CHECK_RTOL)
+                if ok:
+                    close, dmax = close + 1, max(dmax, d)
+                    continue
                 bad.append("%s: %s in orders.json differs from the stats (%r, recomputed %r)" % (o, key, e.get(key), e2.get(key)))
         n += 1
         print("checked %-4s %7d classes, %3d contribution(s): %s" % (o, tot["classes"], len(recs), "ok" if not bad else "PROBLEMS"))
     for x in bad:
         print("  " + x)
-    print("check: %d orders, %s" % (n, "every invariant holds" if not bad else "%d problem(s)" % len(bad)))
+    print("check: %d orders, %s%s" % (n, "every invariant holds" if not bad else "%d problem(s)" % len(bad),
+                                     "" if not close else "; %d statistics not bitwise, within %.1e relative (largest %.1e)"
+                                     % (close, CHECK_RTOL, dmax)))
     return 1 if bad else 0
 
 
@@ -728,7 +764,7 @@ def drop(ledger, names, archive=None):
     (<order>/stats-*.tsv, weights-*.tsv), their manifest and statistics in orders.json (the entry keeps its policy
     keys only, as a planned order) and their seeds in seeds.json.  The archive (ledger-archive/<order>/) is never
     touched: it keeps the superseded runs as the record (a run merged again with the same id must be the same file).
-    Used once for the equation-of-state orders of 2026-11, folded before rule 2 (doc/LEDGER.md, "Heavy tails")."""
+    See doc/LEDGER.md, "Heavy tails"."""
     orders, seeds = RL.load_orders(ledger), RL.load_seeds(ledger)
     bad = [o for o in names if o not in orders["orders"]]
     if bad:
@@ -794,7 +830,7 @@ def compare_tests(recorded, replayed):
 def replay(ledger, archive=None, out=None, keep=False):
     """Rebuild the ledger from the archived runs, in manifest order (each order one batch: the state does not depend
     on the batches), into out (default: a temporary directory), and compare it with the ledger: every stats and
-    weights file and orders.json, byte for byte.  The merge tests of the manifests are recomputed with the current
+    weights file byte for byte, and orders.json (its statistics within CHECK_RTOL).  The merge tests of the manifests are recomputed with the current
     statistic: tests recorded by an earlier form of it may differ in their numbers (reported: how many, the largest
     relative difference in chi^2), but every verdict must agree."""
     import json
@@ -822,13 +858,16 @@ def replay(ledger, archive=None, out=None, keep=False):
         for f in fs:
             if re.match(r"^(stats|weights)-\d+\.tsv$", f) and not os.path.exists(os.path.join(ledger, rel, f)):
                 diffs.append(os.path.join(rel, f) + " (only in the replay)")
-    tests = ""
+    tests = stat = ""
     a, b = os.path.join(ledger, "orders.json"), os.path.join(out, "orders.json")
     if not os.path.exists(b):
         diffs.append("orders.json")
     elif RL.sha256_file(a) != RL.sha256_file(b):
         replayed = RL.load_orders(out)
-        if _without_tests(orders) != _without_tests(replayed):
+        same, d = _json_close(json.loads(_without_tests(orders)), json.loads(_without_tests(replayed)), CHECK_RTOL)
+        if same and d:
+            stat = "; orders.json within %.1e relative, largest %.1e" % (CHECK_RTOL, d)
+        if not same:
             diffs.append("orders.json")
         else:
             ntests, ndiff, worst, verdicts = compare_tests(orders, replayed)
@@ -838,9 +877,12 @@ def replay(ledger, archive=None, out=None, keep=False):
                 diffs.append("orders.json (the verdict of the merge test of %s differs)" % ", ".join(verdicts[:5]))
             else:
                 tests += ", every verdict agrees"
-    print("replay of %d archived runs into %s: %s" % (len(items), out, ("identical to the ledger, bit for bit (stats, weights, orders.json)"
-          if not tests else "identical to the ledger, bit for bit (stats, weights, orders.json apart from the merge tests)" + tests)
-          if not diffs else "%d file(s) differ: %s%s" % (len(diffs), ", ".join(diffs[:10]), tests)))
+    if diffs:
+        result = "%d file(s) differ: %s" % (len(diffs), ", ".join(diffs[:10]))
+    else:
+        result = "identical to the ledger, bit for bit (stats, weights%s)" % (
+            stat or ", orders.json" + (" apart from the merge tests" if tests else ""))
+    print("replay of %d archived runs into %s: %s%s" % (len(items), out, result, tests))
     if not keep and not diffs:
         shutil.rmtree(out, ignore_errors=True)
     return 1 if diffs or st > 1 else 0
@@ -882,7 +924,7 @@ def main(argv):
         return replay(ledger, archive, files[0] if files else None, keep=bool(files))
     if mode == "drop":
         if not files:
-            print("refused: --drop needs the orders to remove (e.g. --drop s5 s6 s7 s8 o4 o5 o6 o7 x2 x3 x4 x5)")
+            print("refused: --drop needs the orders to remove (e.g. --drop c8 h8)")
             return 2
         return drop(ledger, files, archive)
     if not files:

@@ -1,0 +1,54 @@
+{
+ "format": "rebar-integrator 1",
+ "name": "mpf",
+ "theory": "instanton-ON",
+ "transformation": "the leaf rule, the reductions and the regrouping of the expansion around the instanton (applied by instanton/higher and the global leaf plan, not by files of transformations/)",
+ "statement": "What this integrator evaluates: the multi-point factors (MPFs) of the expansion around the instanton of the O(N) model in d = 3, connected integrands of 2 to 8 points, with background weights at the points, the propagators L, L_T of the instanton between them, self-loops, factors (x_i - x_j)^2 and x_hat_i . x_hat_j, and the radial tables of integrated leaves as weights; by tropical sampling (Hepp sectors of a free surrogate graph rooted at the centre of the instanton), in independent replicas whose scatter gives the error, both translation gauges from the same samples. A unit is a line of a list; its value is the mean over its replicas.",
+ "programs": {
+  "rebar-integrate.mpf-cpu": "the production driver, the device emulated on the host (d3prod in the packages): --list FILE --tab TABLE [--leaf FILE] [options]; alone, it lists the options",
+  "rebar-integrate.mpf-gpu": "the same, with the CUDA device program (d3prod-gpu in the packages; --device cuda)",
+  "rebar-integrate.mpf-ref": "the host reference (trop3p in the packages): KEYS OUT --d 3 --tab TABLE [--leaf FILE] [options], KEYS lines 'id key'; per key its estimate and error in four gauge columns (the last two zero in d = 3) and diagnostics; its sample() is the reference of the driver's self-test, its host loop that of the refcheck"
+ },
+ "accepts": {
+  "units": "lines 'id class samples cmax key' ('#' a comment): an integer id, a class label (of the allocation, not read otherwise), the prior samples of all the replicas (times --scale), the largest coefficient of the unit (|coefficient| at N = 4, for the re-plan), the key",
+  "key": "n|weights|lines|r2|sub|dots (the last field optional): n points, then per point its weight, the lines, the pairs of r2 factors, sub, the pairs of dot factors",
+  "weights": ["1", "Phi, Phi<k> (Phi^k)", "x2 (r^2)", "xdPhi (r Phi'(r))", "r (r = |x|: the reduced units)", "rPhi (r Phi, with x_hat for the dots)", "T<k> (table k of the leaf file)", "G0r (tests: e^-r / (4 pi r))", "products with '*'; one weight per point, ';'-separated"],
+  "lines": ["i-jL, i-jLT (L, L_T between distinct points)", "i-jY<abc> (a, b, c in L, T: K_a K_b K_c - G0^3)", "i-jR (the zero-momentum subtracted sunset G0^3 - k0 delta)", "i-iH, i-iHT (self-loops [L - G0](x,x), [L_T - G0](x,x))", "i-jG (tests: the free propagator of unit mass)"],
+  "r2": "pairs i-j: factors (x_i - x_j)^2",
+  "sub": "1: the subtracted product prod K - prod G0 (by telescoping, with one mixture component per distinct pair of points); 0: the product",
+  "dots": "pairs i.j: factors x_hat_i . x_hat_j"
+ },
+ "tables": {
+  "kernel": "--tab: the table of the propagators L, L_T of the d = 3 instanton (R2 = L - G0 - W K2 - Hs on (r, r', sin(theta/2)), with its partial-wave parts), read by src/kern.hpp and written by instanton/tropical's table from the instanton library of instanton/numerics: make -C instanton/tropical table, build/s3-h025.bin (table 3 160 177 0.025 65 OUT --c 1; SHA-256 b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694), the table of the runs, and for the reduced units its extension to r = 24, build/s3-h025-r24.bin (make -C instanton/tropical table-r24); inputs shared with integrators/radial",
+  "leaf": "--leaf: the radial tables of the integrated leaves (RBLEAF3, src/leaf.h), written by rebar-integrate.radial from the global leaf plan (the runs: the bundle leafbundle-d4leaf-q24, SHA-256 764f2a53..., q 24 on a grid of step h/3); needed by the keys with T<k> factors"
+ },
+ "gauges": {
+  "dd": "delta-delta: L_perp and L_T perp, the self-loops H_perp",
+  "gd": "gaussian-delta: L_orth and L_T perp, the self-loops H_orth",
+  "note": "both from the same samples, so that their difference has the small error of a difference"
+ },
+ "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1 (fixed in the driver; the settings of every run, recorded in results.txt and in the ledger); with --rsurr K > 0 the settings end in ', R: rsurr K', in results.txt, in a '#' line of state.txt and in the ledger's cured parts",
+ "replicas": "replica r of unit i uses the Philox key of (--seed + r, FNV-1a of its key), component c its stream c: replicas with disjoint seeds or replica numbers are independent and pool exactly",
+ "options": {
+  "--out DIR": "the output directory (state.txt, results.txt, run.log, plan.txt); a restart with the same DIR resumes",
+  "--device D": "cuda | emu | emu-nvcc",
+  "--reps R, --first A, --last B": "the replicas of the plan (default 32) and the range of this job",
+  "--seed S": "replica r uses S + r",
+  "--scale X, --nrep N": "the prior samples times X, or N samples per replica of every unit",
+  "--replan K, --sigma S, --nmin N, --floor F": "the Neyman re-plan once K replicas of every unit are done",
+  "--selftest N, --refcheck N, --noabort, --probe N": "the start-up self-test (default 4096 samples per class), the reference check, the rate probe",
+  "--ids, --tmax, --threads, --gpu, --hostmem MB": "a subset of the list, the time limit, the host threads, the CUDA device, the memory of the host batches of adaptation",
+  "--rsurr K": "the surrogate of the R lines: 0 one line (the default: tail index 1.25-2 of the weights, infinite variance), 1 two lines, 2 two lines and a line from the anchor to every other point tied to the mover, with a subG0 term's root line at the anchor (tail index 3, finite variance); built on the host, the device program unchanged; a state file of another surrogate is refused"
+ },
+ "refuses": [
+  "a key without 5 or 6 fields, with other than one weight per point, or with more than 8 points",
+  "an unknown weight factor, line or self-loop; a T<k> beyond the tables of --leaf",
+  "self-loops or Y lines in a subtracted key (sub = 1); more than 2 R lines, or R lines that share a moving point",
+  "more than 16 lines or 16 distinct pairs of points",
+  "in the driver: a key that is not one of d = 3 (weights other than those above) or beyond the device (2 r2 factors, 6 dot factors, 6 leaf tables per point, 6 mixture components, 20 surrogate lines)",
+  "a kernel table that is not one of d = 3, or whose L and L_T parts differ in hsub or mu",
+  "a failed start-up self-test (exit 3) or refcheck, unless --noabort",
+  "--rsurr outside 0..2; a state file (--out) whose classes were sampled with another surrogate of the R lines"
+ ],
+ "implemented": ["integrators/mpf/src/trop3p.cpp (parse_key, surrogates, sample)", "integrators/mpf/src/d3dev.h (the device program)", "integrators/mpf/src/d3prod.cpp (the list, the device limits, the replicas)", "checks/L24_mpf_sampler.py"]
+}

@@ -47,7 +47,7 @@ enum class Kind {
   // Gamma2 at zero momentum, undotted, sunsets t^0-subtracted (intermediate scheme; route B, from 3
   // loops)
   INT2,
-  // The equation-of-state kinds (doc/EOS-CONVENTIONS.md): Gamma6, Gamma8, Gamma10 at zero momentum,
+  // The kinds s, o, x: Gamma6, Gamma8, Gamma10 at zero momentum,
   // no dot, R-bar of the 2- and 4-point parts only (superficially convergent: no overall
   // subtraction)
   S6, // s: Gamma6

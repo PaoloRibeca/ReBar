@@ -3,7 +3,7 @@
     eos_lowref.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 
     Exact one- and two-loop order sums of the zero-momentum six-, eight- and ten-point functions (the kinds s, o
-    and x of the integrator: G6_L, G8_L, G10_L of doc/EOS-CONVENTIONS.md), computed analytically from the graph
+    and x of the integrator: G6_L, G8_L, G10_L), computed analytically from the graph
     lists, independently of the integrator's parametric construction, as references for src/refs.h and for the
     ledger (series/rebar_ledger.py exact_low).
 

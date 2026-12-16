@@ -1,0 +1,92 @@
+ledger-assemble d4: 111370 integrals, 63143 GPU units (63154 specs), 30439 one-point specs
+integrals: none 141 product-dd 3460 product-du 363 product-ud 757 product-uu 100 single-d 38945 single-u 67604
+check: dd coefficients of 63127 units (not in products) against the units file: largest difference 3.34e-16 of the unit's largest |c| per function, over 616865 values
+registers: 7 runs (2001, 4001, 6001, 8001, 10001, 90001, 100001); 63143 units with >= 2 complete replicas, 15448 of them with more than one run, 0 with the pooled covariance (a run of one replica)
+reduced units (assembly.replace w1s, w1): 15204 of the part's units taken from their reduced forms (w1s 6060, w1 9144), 4596 of them with sampled cores, 10608 from one-point integrals only; their registers are not read
+vanishing by symmetry (assembly.symmetry_zero): 56 units and 31 cores taken as zero; their sampled estimates against zero: dd n 87, chi^2/n 0.967, largest |z| 3.23; gd n 87, chi^2/n 0.973, largest |z| 3.23
+exact values (assembly.exact): 178 units and 4 cores taken from their exact values, their registers not used; their sampled estimates against them: dd n 182, chi^2/n 1.685, largest |z| 4.08, mean signed z -0.532; gd n 182, chi^2/n 1.655, largest |z| 4.04, mean signed z -0.511; gauge difference n 174, chi^2/n 691.370; the exact values' errors at most 4.7e-03 of the sampled ones; no correction of the kernel table and no leaf-table systematic for them
+cured parts (assembly.cured d4-rsurr2): 195 units and 26 cores taken from their cured registers alone, their own registers not used; 178 units and 4 cores keep their exact values, their cured registers against them: dd n 182, chi^2/n 1.282, largest |z| 3.01, mean signed z +0.107; gd n 182, chi^2/n 1.278, largest |z| 3.01, mean signed z +0.104; the replaced keys' cured estimates against their stored ones: dd n 221, chi^2/n 1.123, robust scale 1.19, mean signed z +0.062; gd n 221, chi^2/n 1.107, robust scale 1.15, mean signed z +0.104; the correction of the kernel table and the leaf-table systematic as for the stored units
+values: 63143 of 63143 units (model Neyman sum covered: beta N=4 100.0%, eta_phi2 N=4 100.0%, eta N=4 100.0%), 30439 of 30439 one-point integrals
+kernel-table correction: 15204 reduced units on the table extended to r = 24 take the parts of the interpolation in the step and of the angular nodes only, 16/15 (b1 + Da)
+offset, d4 at the fourth-order pieces = 0: the engine (P = 12; beta to ubar^6, eta, eta_phi2 to ubar^5) at the composition (compose4) of the pieces of orders t, t^2 of d2 and of the third-order pieces of data/d3-leaf-d3.json, gauge by gauge, with the products of lower-order pieces of the w^(4); g4 against those of the input weights (the coefficients carry them): largest relative difference 6.1e-16; the w^(3) composed against those of data/d3-leaf-d3.json: largest difference 5.6e-16
+
+d4 = offset + K + det + onept + units + factorized + table; errors: stat (replicas) | w^(3) (offset: the lower orders, the third-order pieces through the w^(3) and the products) | table correction (its error) | order 4 (the change that Richardson at order 4 would make) | leaf tables (EXTRAPOLATED)
+function  N g       offset          K         det        onept         units    factorized      table            d4       stat       w3     table    order4      leaf
+beta      0 dd     -722.99   -254.242    -127.489     -130.326      +895.467       +39.541    -0.1556      -300.198     30.947    3.498  2.06e-01 -5.18e-03  2.69e+00
+beta      1 dd    -1093.45    -67.641    -160.826     -545.273     +1688.681        +0.000    -0.0144      -178.519     21.530    3.143  1.55e-01  1.08e-04  8.89e-01
+beta      2 dd    -1314.47   -112.031    -287.349     -722.691     +2666.766        +0.956    +0.0860      +231.272     24.569    3.775  1.77e-01  4.32e-03  1.57e+00
+beta      3 dd    -1230.23   -219.295    -558.439     -809.574     +3794.009      +115.740    +0.1346     +1092.349     35.785    5.691  2.49e-01  7.55e-03  3.39e+00
+beta      4 dd     -763.20   -456.901   -1263.280     -482.816     +5016.832      +440.471    +0.0996     +2491.202     54.924    9.251  3.64e-01  1.01e-02  6.80e+00
+beta      0 gd     -723.04   -254.242    -171.545     -181.342      +947.296       +64.003    +0.0660      -318.800     88.869    7.027  6.99e-01 -3.05e-02  5.16e+00
+beta      1 gd    -1095.37    -67.641    -229.639     -611.524     +1848.810        +0.000    +0.0775      -155.285     69.915    6.609  5.77e-01 -1.33e-02  1.91e+00
+beta      2 gd    -1316.22   -112.031    -391.843     -805.444     +2895.816        +7.809    +0.0261      +278.107     77.017    7.881  6.24e-01  3.46e-04  3.18e+00
+beta      3 gd    -1228.14   -219.295    -735.174     -884.391     +4020.457      +193.371    -0.0949     +1146.738    103.358   11.202  8.02e-01  1.13e-02  6.41e+00
+beta      4 gd     -751.95   -456.901   -1625.680     -447.768     +5132.110      +691.606    -0.3139     +2541.103    146.893   16.862  1.09e+00  2.06e-02  1.22e+01
+eta_phi2  0 dd     -559.34   -121.907     -19.968     +237.339       -44.525       +31.757    -0.2071      -476.847     26.321    2.899  1.80e-01 -5.39e-03  1.98e+00
+eta_phi2  1 dd     -847.67    -13.641     -66.576     +169.673      +151.326        +0.000    -0.1062      -606.994     17.516    2.550  1.30e-01  2.94e-04  5.74e-01
+eta_phi2  2 dd    -1008.16    -36.469    -153.017     +204.756      +416.923        +3.890    -0.0523      -572.128     20.331    3.265  1.51e-01  4.71e-03  1.08e+00
+eta_phi2  3 dd     -834.92    -82.017    -382.342     +325.625      +719.147      +111.027    -0.0652      -143.543     30.398    5.352  2.15e-01  8.00e-03  2.43e+00
+eta_phi2  4 dd      -74.67   -184.512   -1123.384     +922.455     +1005.959      +411.802    -0.1789      +957.470     47.620    9.221  3.20e-01  1.04e-02  5.09e+00
+eta_phi2  0 gd     -555.00   -121.907     -22.285     +375.951      -212.744       +52.494    -0.1436      -483.634     80.893    6.492  6.38e-01 -2.61e-02  3.96e+00
+eta_phi2  1 gd     -849.46    -13.641     -99.550     +367.761       +25.570        +0.000    -0.1126      -569.429     62.562    6.218  5.21e-01 -9.72e-03  1.34e+00
+eta_phi2  2 gd    -1015.02    -36.469    -214.187     +461.830      +283.566       +12.416    -0.1780      -508.045     69.379    7.664  5.67e-01  3.23e-03  2.31e+00
+eta_phi2  3 gd     -844.18    -82.017    -508.934     +681.291      +498.274      +188.398    -0.3568       -67.520     94.360   11.297  7.33e-01  1.35e-02  4.81e+00
+eta_phi2  4 gd      -81.95   -184.512   -1443.543    +1508.198      +582.902      +655.581    -0.6812     +1035.998    135.547   17.547  1.01e+00  2.23e-02  9.45e+00
+eta       0 dd    -3921.84   -796.997     +81.786    +1235.771     +2457.698      +439.454   +10.7035      -493.423    136.043    6.531  1.60e+01 -7.34e-02  1.04e+01
+eta       1 dd    -7279.90    +37.050    -102.466    +1409.738     +5223.267        -0.000   +12.0163      -700.296    109.839    6.133  1.56e+01 -4.97e-02  3.17e+00
+eta       2 dd   -10233.80   +152.212    +179.848    +1917.340     +7198.679       -34.512   +13.2665      -806.970    115.635    7.935  1.58e+01 -2.88e-02  6.33e+00
+eta       3 dd   -12519.03   +154.197   +1970.982    +1152.335     +7157.656     +1419.830   +14.4982      -649.530    146.829   13.059  1.65e+01 -1.03e-02  1.45e+01
+eta       4 dd   -13764.05    +52.199   +6532.553    -2104.760     +3412.495     +5876.291   +15.6730       +20.404    204.384   22.199  1.78e+01  6.71e-03  2.99e+01
+eta       0 gd    -3789.57   -796.997    +158.341    +1542.630     +1709.503      +580.228   +17.2474      -578.615    324.411   12.548  3.45e+01  1.38e-02  1.80e+01
+eta       1 gd    -7203.46    +37.050    -169.764    +2131.951     +4485.603        -0.000   +20.8641      -697.754    284.150   12.718  3.37e+01  3.22e-03  6.34e+00
+eta       2 gd   -10182.59   +152.212    +142.054    +2931.219     +6214.931       -15.059   +24.2390      -732.995    295.370   15.440  3.41e+01 -6.58e-03  1.17e+01
+eta       3 gd   -12455.17   +154.197   +2287.505    +2189.360     +5487.960     +1790.793   +27.4265      -517.931    350.739   21.947  3.56e+01 -1.42e-02  2.47e+01
+eta       4 gd   -13642.62    +52.199   +7628.437    -1406.157      +428.826     +7108.831   +30.3977      +199.917    450.206   33.257  3.82e+01 -1.81e-02  4.77e+01
+
+gauge check d4(dd) - d4(gd) (the offsets differ by the gauge dependence of the lower-order pieces, their error from the third-order pieces of the two gauges jointly; errors from the 2 x 2 covariances of the replicas):
+  beta     N=0 +18.602 +- 67.867 (+0.3 sigma)  N=1 -23.234 +- 55.477 (-0.4 sigma)  N=2 -46.835 +- 60.332 (-0.8 sigma)  N=3 -54.389 +- 78.452 (-0.7 sigma)  N=4 -49.900 +- 107.989 (-0.5 sigma)
+  eta_phi2 N=0 +6.787 +- 62.930 (+0.1 sigma)  N=1 -37.566 +- 50.755 (-0.7 sigma)  N=2 -64.082 +- 55.486 (-1.2 sigma)  N=3 -76.022 +- 73.023 (-1.0 sigma)  N=4 -78.528 +- 101.554 (-0.8 sigma)
+  eta      N=0 +85.192 +- 229.834 (+0.4 sigma)  N=1 -2.542 +- 207.409 (-0.0 sigma)  N=2 -73.975 +- 214.316 (-0.3 sigma)  N=3 -131.599 +- 246.990 (-0.5 sigma)  N=4 -179.514 +- 304.231 (-0.6 sigma)
+
+steps in N, d4(N + 1) - d4(N): value +- replica error of the difference (bound of the other errors: w^(3), table, leaf tables, added linearly):
+  beta     dd  N=0->1 +121.68 +- 19.75 (10.58)  N=1->2 +409.79 +- 15.37 (9.71)  N=2->3 +861.08 +- 17.59 (14.86)  N=3->4 +1398.85 +- 24.55 (25.74)
+  beta     gd  N=0->1 +163.51 +- 48.27 (21.98)  N=1->2 +433.39 +- 41.10 (20.78)  N=2->3 +868.63 +- 45.25 (30.10)  N=3->4 +1394.37 +- 58.07 (48.54)
+  eta_phi2 dd  N=0->1 -130.15 +- 17.60 (8.31)  N=1->2 +34.87 +- 13.29 (7.75)  N=2->3 +428.59 +- 15.36 (12.49)  N=3->4 +1101.01 +- 21.89 (22.63)
+  eta_phi2 gd  N=0->1 -85.79 +- 45.25 (19.17)  N=1->2 +61.38 +- 38.10 (18.61)  N=2->3 +440.52 +- 42.08 (27.38)  N=3->4 +1103.52 +- 54.47 (44.84)
+  eta      dd  N=0->1 -206.87 +- 66.90 (57.95)  N=1->2 -106.67 +- 56.08 (54.96)  N=2->3 +157.44 +- 61.92 (74.10)  N=3->4 +669.93 +- 81.68 (113.97)
+  eta      gd  N=0->1 -119.14 +- 130.53 (117.83)  N=1->2 -35.24 +- 116.85 (114.00)  N=2->3 +215.06 +- 125.53 (143.47)  N=3->4 +717.85 +- 153.59 (201.48)
+table correction: 62909 units from tablecorr-d4.txt.xz, 30439 one-point integrals from the h/2, h/4, 129-node variants
+leaf tables: 0 one-point integrals compared with a second variant; GPU units with tables at 4.2e-06 relative (EXTRAPOLATED)
+
+the offset's lower orders (gauge dd | gd): the products of lower-order pieces of the w^(4) (w2, w4, w2p); errors of the offset from the third-order pieces, X2, the quadrature
+  N=0  w4prod +0.000278 -0.005400 -0.002016; beta 3.5 0.4 1.5e-03 eta_phi2 2.8 0.5 2.0e-03 eta 6.5 0.7 2.8e-03 | w4prod +0.000304 -0.005405 -0.001925; beta 7.0 0.4 1.5e-03 eta_phi2 6.5 0.5 2.0e-03 eta 12.5 0.7 2.8e-03
+  N=1  w4prod +0.001884 -0.008418 -0.003168; beta 3.1 0.5 2.4e-03 eta_phi2 2.5 0.7 3.3e-03 eta 6.1 0.9 4.6e-03 | w4prod +0.001878 -0.008427 -0.003135; beta 6.6 0.5 2.4e-03 eta_phi2 6.2 0.7 3.3e-03 eta 12.7 0.9 4.6e-03
+  N=2  w4prod +0.007142 -0.008936 -0.001439; beta 3.7 0.5 3.7e-03 eta_phi2 3.2 0.8 5.5e-03 eta 7.9 1.1 7.9e-03 | w4prod +0.007109 -0.008936 -0.001443; beta 7.9 0.5 3.7e-03 eta_phi2 7.6 0.8 5.5e-03 eta 15.4 1.1 7.9e-03
+  N=3  w4prod +0.018714 -0.004010 +0.005593; beta 5.7 0.5 4.5e-03 eta_phi2 5.3 0.8 7.8e-03 eta 13.0 1.2 1.1e-02 | w4prod +0.018665 -0.003979 +0.005582; beta 11.2 0.5 4.5e-03 eta_phi2 11.3 0.8 7.8e-03 eta 21.9 1.2 1.1e-02
+  N=4  w4prod +0.040373 +0.010502 +0.021444; beta 9.2 0.3 4.1e-03 eta_phi2 9.2 0.8 9.2e-03 eta 22.2 1.2 1.4e-02 | w4prod +0.040334 +0.010598 +0.021471; beta 16.9 0.3 4.1e-03 eta_phi2 17.5 0.8 9.2e-03 eta 33.2 1.2 1.4e-02
+compare: the reference against the assembly without the products of lower-order pieces (the offset at w^(4) = 0, as the packages' assembler computed it)
+compare S_model_covered/beta|0                      1 numbers, largest relative deviation 1.08e-14
+compare S_model_covered/beta|1                      1 numbers, largest relative deviation 8.88e-16
+compare S_model_covered/beta|2                      1 numbers, largest relative deviation 2.33e-15
+compare S_model_covered/beta|3                      1 numbers, largest relative deviation 1.33e-15
+compare S_model_covered/beta|4                      1 numbers, largest relative deviation 2.22e-15
+compare S_model_covered/eta_phi2|0                  1 numbers, largest relative deviation 9.99e-15
+compare S_model_covered/eta_phi2|1                  1 numbers, largest relative deviation 6.66e-16
+compare S_model_covered/eta_phi2|2                  1 numbers, largest relative deviation 5.11e-15
+compare S_model_covered/eta_phi2|3                  1 numbers, largest relative deviation 2.22e-16
+compare S_model_covered/eta_phi2|4                  1 numbers, largest relative deviation 3.22e-15
+compare S_model_covered/eta|0                       1 numbers, largest relative deviation 1.64e-14
+compare S_model_covered/eta|1                       1 numbers, largest relative deviation 4.44e-16
+compare S_model_covered/eta|2                       1 numbers, largest relative deviation 4.66e-15
+compare S_model_covered/eta|3                       1 numbers, largest relative deviation 1.11e-14
+compare S_model_covered/eta|4                       1 numbers, largest relative deviation 1.27e-14
+compare d4/beta                                   170 numbers, largest relative deviation inf
+compare d4/eta                                    170 numbers, largest relative deviation inf
+compare d4/eta_phi2                               170 numbers, largest relative deviation inf
+compare gauge_check/beta                           10 numbers, largest relative deviation 0.951
+compare gauge_check/eta                            10 numbers, largest relative deviation 1.1
+compare gauge_check/eta_phi2                       10 numbers, largest relative deviation 0.892
+compare missing/onept                               1 numbers, largest relative deviation 0
+compare missing/units                               1 numbers, largest relative deviation 0
+compare reference_runs                              1 numbers, largest relative deviation inf
+compare: largest relative deviation inf over 558 numbers: the reference was computed from 20261105-d4-seed2001, 20261106-d4-seed4001, 20261106-d4-seed6001 and the ledger now holds 20261105-d4-seed2001, 20261106-d4-seed4001, 20261106-d4-seed6001, 20261108-d4-seed8001, 20261108-d4-seed10001, 20261120-d4-seed90001, 20261122-d4-seed100001: SUPERSEDED (not compared)

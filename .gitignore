@@ -21,5 +21,11 @@ run_all.log
 # release archives and their payload directories (releases/CURRENT and MANIFEST stay tracked)
 /releases/ReBar-*
 /releases/CURRENT~
+# instanton: compiled programs and their scratch outputs
+/instanton/*/bin/
+/instanton/*/build/
+/instanton/generated/higher/
+# the printed report of 'make -C instanton ledger-d3' (d3 itself is data/d3-leaf-d3.json)
+/instanton/generated/d3-ledger.txt
 # the start-up self-test a run of the integrator writes beside it
 /integrators/tropical/selftest.json

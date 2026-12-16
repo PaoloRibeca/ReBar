@@ -1,0 +1,5866 @@
+{
+ "format": "rebar-instanton-ledger-1",
+ "rows": 16384,
+ "parts": {
+  "d4": {
+   "kind": "d4",
+   "accepts": [
+    "d4",
+    "d4eta"
+   ],
+   "list": {
+    "file": "inputs/d4.txt.xz",
+    "sha256": "eba075ab3bad254a78b460f3b2815555934fa6c663f5aa3d0cb0d12b761e14a1",
+    "sha256_source": "5b2e17ffbd2545f08508132eaf521c3193b82d156fc3c95e1cedef1356105239",
+    "units": 63143,
+    "from": "rbar-d4trop-gpu-prod-2026-11-04/data/d4.txt (replan.py: the global leaf plan's units)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "created_utc": "2026-11-04T22:56:23Z",
+    "cpu_package": {
+     "name": "rbar-d4leaf-cpu-2026-11-04",
+     "sha256": "a82d8714e409957575f8843f626a54c3d1309bc88e6fec62a40f0879ab231327"
+    },
+    "files": {
+     "d3/onept.txt": "e66ad52fc84bbc0324e8e93cb97b794af1710eb73c54e116670ffc5efa496491",
+     "d3/plan.txt": "74e513dd48c310d7ab4e4cc0c930ea0e59c01971d1cf4be2044eff90062f1863",
+     "d4/leaf.bin": "7972cdefd01749b610f7593520517028ef685d049b872518b35090b6ac8dcc5c",
+     "d4/onept.txt": "97c1b33dbe6ce4aec656d8b79fc5a6edb369a8a975d2260cd9be99a3e126e5bd",
+     "d4/plan.txt": "324a2955a99696f96b77bbbf19dc015ad27807e21807f835dc3ee45cc03312a1",
+     "MANIFEST": "520913d58102bd84c06e3506ca45f73f90b3a4595464263de68cf1a520dd214d"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 16384,
+     "sha256": "c65be4f3b7f20d5a3c1f03adb04423d8f1ddce979bc2e0697a38f9a5313ef7fe"
+    },
+    {
+     "name": "units-0016384.tsv",
+     "first": 16384,
+     "rows": 16384,
+     "sha256": "0eb154ea0797af4662160133f3b65aa35e94522cb54f550da29fc7b2e5529dda"
+    },
+    {
+     "name": "units-0032768.tsv",
+     "first": 32768,
+     "rows": 16384,
+     "sha256": "773d603b70742200a1ed772b2f0431a219a0305a0f004a5b014f0daa0f3809f5"
+    },
+    {
+     "name": "units-0049152.tsv",
+     "first": 49152,
+     "rows": 13991,
+     "sha256": "8e44c6e817918676d78c9feb50b7ef1c8d72655cfb70322f037e24c374360e5e"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 16384,
+     "sha256": "fe71a61d33465985ef389c9d259b489fe60bad60fb3a2ad0da4d26923c5d4a60"
+    },
+    {
+     "name": "stats-0016384.tsv",
+     "first": 16384,
+     "rows": 16384,
+     "sha256": "b55b1f21cf9a4de8ddb73e2a735dd02f73c838a36c65c0c7d4f378580ac7824d"
+    },
+    {
+     "name": "stats-0032768.tsv",
+     "first": 32768,
+     "rows": 16384,
+     "sha256": "795b6933804b1a3a79ed536c300b1a1b24a335e3fde9dc7d8e4f73614f802d76"
+    },
+    {
+     "name": "stats-0049152.tsv",
+     "first": 49152,
+     "rows": 13991,
+     "sha256": "68393f67267789972947cbdbd87c5871984c92a875abf4ae81c12263c7ad1382"
+    }
+   ],
+   "inputs": {
+    "integrals": {
+     "file": "inputs/d4-integrals.json.xz",
+     "sha256": "7548dc57bc9056375aa47d32e678325df35e289b2d29a2b4de3759f1033c6be7",
+     "sha256_source": "ba5c833aff3adb23defd3f2caffbcf0d730afcadeba9f7a0beb437c1840132e5",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/asm/d4-integrals.json.xz (compact4.py's form of integrals4.json.xz, inputs/integrals4.json.xz: per integral the coefficients in d4 for (f, N), the one-point factor keys and 0, 1 or 2 MPF spec ids; const_d4; identical in rbar-d4trop-gpu-eta-2026-11-06)"
+    },
+    "units": {
+     "file": "inputs/units-compact.json.xz",
+     "sha256": "b43f0bb61b6e4b32a93835a3c4b843817ba6621fa9a494ed85cb07780cb3dd55",
+     "sha256_source": "3a87b7368cbe7da1f005ee91f27954cf632361704032fdab3cedad0e881480ee",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/asm/units-compact.json.xz (per GPU unit: u, its spec ids, the production id rep, the reduced key, sk, the model coefficients per f, N; identical in the eta package)"
+    },
+    "plan": {
+     "file": "inputs/leafplan-all.txt.xz",
+     "sha256": "d5a0fcd15b4f5bc4707f45d1d7c9214863798594e4490cd414cf18665be1d251",
+     "sha256_source": "7867877f2a3748e4667c635181ab6b43706da4e9ac055286c3e5c0b1db0df5ba",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/manifest/leafplan-all.txt (the global leaf plan: T lines the 10483 leaf tables, D lines the 30439 one-point specs; = the bundle's d4/plan.txt, sha256 324a2955...)"
+    },
+    "onept_factors": {
+     "file": "inputs/onept4.json",
+     "sha256": "8f48400fedc764edfab9920ae62fcf8e0f5609889071b34f5d6cf68de72d3155",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/asm/stage2/onept4.json (the one-point factors O_g per key and gauge)"
+    },
+    "weights": {
+     "file": "inputs/weights4.json",
+     "sha256": "ecba8c629c268f32894e67c63f967e8c43aa813126d8a3d80af96aeb65d341a2",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/asm/stage2/weights4.json (g4 per N, f, w and the offsets at the w^(3) of d3; the check of the engine's g4)"
+    },
+    "exact": {
+     "file": "inputs/exact-sunset-d4.txt.xz",
+     "sha256": "c95961ca8a119171b72fcc60cb78a1cd54d225bca4929cac43b716a627c4d259",
+     "sha256_source": "a928bd3264f81a54e5f152c58bc294fb79467902748e8c95e01d6c8ec0f1df52",
+     "from": "integrators/waves: waves-jobs.py sunset, rebar-integrate.waves-sunset at two resolutions (A: -P 60 -f 8, B: -P 40 -f 6, one thread), waves-exact.py",
+     "about": "the exact values of the triangles with a sunset (README, 'Exact values')"
+    },
+    "integrals4": {
+     "file": "inputs/integrals4.json.xz",
+     "sha256": "9d0cfa982ab4e7886abfa73711235a74699379135f2a9e1af8568a93d017f13c",
+     "sha256_source": "00fda1b27a7aa64dfb773c73e6839976e4c5e496389f8fe090e73502acd9ac57",
+     "from": "integrals4.json.xz (classify4.py: the 111370 distinct regrouped integrals of relative order t^4 in d = 3, per integral its key, the one-point and multi-point factors with their specs, the piece contents v[piece][N] and coef[f][N]; the file that compact4.py compacted into inputs/d4-integrals.json.xz, whose 'about' names it)",
+     "about": "not read by the assembly: the list from which inputs/d4-integrals.json.xz was made, kept for two other checks (README, 'Inputs of the checks')"
+    },
+    "specs": {
+     "file": "inputs/all.txt.xz",
+     "sha256": "3153d7223af75045292f7a3c94396f3bfe67fa1021c6bf22b457322cd07ff7e9",
+     "sha256_source": "a1d1a6a9b7584cf8c105cb75887b953be9769744656b17d94f12ec6d01d4e82d",
+     "from": "lists/all.txt (the 93593 multi-point specs by id, the ids that inputs/d4-integrals.json.xz names (its 'about': lists/all.txt) and from which the units and the leaf plan were made)",
+     "about": "not read by the assembly: the specs that check L33 holds the units and the D lines of the leaf plan to, unfolded (README, 'Inputs of the checks')"
+    }
+   },
+   "onept": {
+    "h025": {
+     "file": "onept-h025.txt.xz",
+     "sha256": "6b7ba8d04db6a2cfb7424264448bd46d65b9cb6af57f636460fb9f5439ac176b",
+     "sha256_source": "97c1b33dbe6ce4aec656d8b79fc5a6edb369a8a975d2260cd9be99a3e126e5bd",
+     "ids": 30439,
+     "kernel_sha256_prefix": "b6d86d4b00ae9b69a9de5e5f",
+     "present": true,
+     "from": "merge-tab/onept-h025.txt = the production bundle's d4/onept.txt (leafbundle-d4leaf-q24: leafbuild --det, q 24, kernel table s3-h025.bin; sha256 97c1b33d...; the eta jobs carry it as onept/onept.txt)"
+    },
+    "h0125": {
+     "file": "onept-h0125.txt.xz",
+     "sha256": "00c2d9d33e39cc7b08b6da888516011b507868a37b678144fd67206963c8a9c7",
+     "sha256_source": "490baca9b8a32bfa72d72840304f3761800781c24df046c89dba7cd674619df3",
+     "ids": 30439,
+     "kernel_sha256_prefix": "023d0d7e6a9a6d39f7601789",
+     "present": true,
+     "from": "merge-tab/onept-h0125.txt (leafbundle-d4leaf-h0125-q24 of rbar-d4leaf-tab-cpu-2026-11-05: the same integrals on the kernel table of step h/2)"
+    },
+    "h00625": {
+     "file": "onept-h00625.txt.xz",
+     "sha256": "b5b996d688690f9e87eee4d064ada84a058787e12067705436f0110540676f65",
+     "sha256_source": "ece83e51c86db0b51c1f1d5569f2748ad7e3d5b0a42c0c10b2a58343ec860c1b",
+     "ids": 30439,
+     "kernel_sha256_prefix": "1ca2062f9528c9dc242e12bf",
+     "present": true,
+     "from": "merge-tab/onept-h00625.txt (leafbundle-d4leaf-h00625-q24: step h/4)"
+    },
+    "a129": {
+     "file": "onept-a129.txt.xz",
+     "sha256": "b22f0eed6f060e6d0f981c91159d32d5e48b01758ebdbfd73de1d154c75671ce",
+     "sha256_source": "22f39dae88bb6deeed3008b5a5ad4be8093cdaa376af114b892bb5752174a6d0",
+     "ids": 30439,
+     "kernel_sha256_prefix": "eaee65929fe3016091bd02e3",
+     "present": true,
+     "from": "merge-tab/onept-a129.txt (leafbundle-d4leaf-a129-q24: step h with 129 angular nodes)"
+    }
+   },
+   "tablecorr": {
+    "file": "tablecorr-d4.txt.xz",
+    "sha256": "039d72440928c8832fc1ec76f597a5e8b7b838ae45f9993e2550d091c6028cde",
+    "sha256_source": "1d73862bbb8e9ada0a10d191b3b240763decd28becd470dab3db89fbcc1cc29b",
+    "key": "unit",
+    "from": "merge-tab/tablecorr-d4.txt.xz (tabpair.py: per GPU unit of d4 and gauge C, I on h025, D1, D2, Da with errors, the order p, and C(dd) - C(gd); tablecorr.py's format)",
+    "runs": [
+     {
+      "package": {
+       "name": "rbar-d4trop-gpu-table-2026-11-05",
+       "sha256": "478e14c256b8de219820bc16d1482973b45fc9386e43e3eeb0bce12ae093ae2d"
+      },
+      "leaf_package": {
+       "name": "rbar-d4leaf-tab-cpu-2026-11-05",
+       "sha256": "1b695b0f6a3d74635021d1ce9fde54e110822f0af36480e9a5b6d11871804c71"
+      },
+      "part_label": "d4",
+      "seed": 3001,
+      "first": 0,
+      "reps": 8,
+      "scale": "1",
+      "units": 63143,
+      "list": "data/tab-d4.txt of the package (the production's ids, reduced keys and T<k>)",
+      "classes_per_variant": 509360,
+      "samples_per_variant": 117800000000,
+      "selftest_pass": [
+       63670,
+       63670,
+       63670,
+       63670
+      ],
+      "selftest_fail": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "same_samples": "the digests of the samples of all 63670 (unit, component) classes identical across the variants; same N, valid and invalid counts per class",
+      "variants": {
+       "h025": {
+        "bundle": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+        "kernel": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+        "jobs": {
+         "tab-h025-j0-results.tar.gz": "93d63bef1ab590381d3f8e9bbcdc775f9f3bb324a151c8523169f4eb6684d313",
+         "tab-h025-j1-results.tar.gz": "96ecf032d956395e5a4f9be34d65d734c1c5ac6d32f391926e79123401b54b17"
+        }
+       },
+       "h0125": {
+        "bundle": "8542100e2d180818fc4e314ac25bad0e41e073b5821a95d4b4a7038ce50498ec",
+        "kernel": "023d0d7e6a9a6d39f760178904764949fcf07c0f1bcd35f10e3662045786c599",
+        "jobs": {
+         "tab-h0125-j0-results.tar.gz": "3adbbbb8c92dde5669d9068df3019db46a0c4a9704d085ef43d70ccb2f736bd8",
+         "tab-h0125-j1-results.tar.gz": "8ae77d231b442bc897d345ff6d0ccab35eb0c6aaed65f674eb51dd04d2eaf436"
+        }
+       },
+       "h00625": {
+        "bundle": "44cd44100f6bae599e3003fa58dd8995250d80c32b8927a12f6357a35b587c26",
+        "kernel": "1ca2062f9528c9dc242e12bf8af2d93fa52c29d9d490b2906deb74cece6a788a",
+        "jobs": {
+         "tab-h00625-j0-results.tar.gz": "86f2e7edc77ad811fb432cb42bf54641847829a62dceb31eb82b0cd1862f2e5b",
+         "tab-h00625-j1-results.tar.gz": "89091c57bc5ea72031e2a42ffa5bbabc3ff882107193899e2753b33440cfea56"
+        }
+       },
+       "a129": {
+        "bundle": "14ec7bcad16a5567d1ec09ec825d407aad882bbf080f07a63babbe328c656475",
+        "kernel": "eaee65929fe3016091bd02e3b569418b5dafea261d423237486691b9c7d8e3f5",
+        "jobs": {
+         "tab-a129-j0-results.tar.gz": "a638aece9c1cc05742c2039149b4ae0a0d2d880d13fccf6dc129412c7529fbc3",
+         "tab-a129-j1-results.tar.gz": "95cf70d982252ac51f8180eff0b86d7a768a24a0a38eaa182d67900c3157d1d1"
+        }
+       }
+      },
+      "merged": "merge-tab (tab-merge.sh, tabpair.py, 2026-11-06T02:15:31Z); summary in data/d4-tab-run.json"
+     }
+    ],
+    "about": "the paired measurement of the kernel-table correction: every unit sampled with the SAME samples (seed 3001 + r, 8 replicas) on the four kernel tables h, h/2, h/4 and h with 129 angular nodes, each with its own leaf bundle; C = D1 + 16/15 (D2 + Da). Not a contribution to the registers (the same samples are not more statistics): it enters the assembly as the per-unit correction and its error."
+   },
+   "assembly": {
+    "w3": {
+     "gauge": "dd",
+     "sources": [
+      "data/d3-leaf-d3.json",
+      "generated/d3-d3.json"
+     ]
+    },
+    "pieces3": "data/d3-leaf-d3.json",
+    "rel_leaf": 4.2e-06,
+    "rel_tab": 9.5e-05,
+    "engine": {
+     "P": 12,
+     "orders": {
+      "beta": 6,
+      "eta": 5,
+      "eta_phi2": 5
+     },
+     "check_P": 14
+    },
+    "d2": "generated/d2-d3.json",
+    "replace": [
+     "w1s",
+     "w1"
+    ],
+    "symmetry_zero": true,
+    "exact": true,
+    "cured": [
+     "d4-rsurr2"
+    ]
+   },
+   "contributions": [
+    {
+     "id": "20261105-d4-seed2001",
+     "seed": 2001,
+     "first": 0,
+     "reps": 32,
+     "part_label": "d4",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-d4trop-gpu-prod-2026-11-04",
+      "sha256": "978760a2cbf53d47fadcd122d83920bff0b9ba8ad70c2757c68191c4ebc3f7c9"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "out-d4-j0",
+       "exit": 0,
+       "wall_s": 10199,
+       "production_s": 10024.0,
+       "selftest_pass": 15904,
+       "selftest_fail": 0,
+       "refcheck_pass": 991,
+       "refcheck_fail": 0,
+       "classes": 508928,
+       "files": {
+        "settings.txt": "77b71e7235197599b10eab959e9a742abfd6e5887f30e9bef4506c97d8a6f701",
+        "list.txt": "e50c0a37e46af2b600f14d1db4079e5d9e3cbb052a171850d32b84db5a167887",
+        "bundle.txt": "5c74c4dac28cbde6e459ea3e63c01727417c65218fb1ebdf8f82b5ee015b627c",
+        "state.txt.xz": "0a8fe2c10596a406d1ea21ce3dac71adac8fdba72f51a3eb5a7d1acafe5d2fc0",
+        "results.txt.xz": "7904336929e381513842538a77f76a27000ea45db0b1a50d91fa35ad4039cc72",
+        "run.log": "706117e5edfc4dca33d916adc6f12b8500f6f52b05509c1f6007ebf5c5d63aee",
+        "launch.log": "c77c6e1798f293e483aa1d12f97c0d9356ad752479ce3444de33faf5a781df88"
+       }
+      },
+      {
+       "job": 1,
+       "name": "out-d4-j1",
+       "exit": 0,
+       "wall_s": 10257,
+       "production_s": 10080.8,
+       "selftest_pass": 15903,
+       "selftest_fail": 0,
+       "refcheck_pass": 991,
+       "refcheck_fail": 0,
+       "classes": 508896,
+       "files": {
+        "settings.txt": "a05bc7764b0371172d110a1e8ad1b17f1fcdf11ec5e3817490fb1a03bc9fd8ae",
+        "list.txt": "d568dabcba4abb10e45e2a48247cf64c0d11aaa679bcfdf4c954255e0d330167",
+        "bundle.txt": "8224a348c333ae854ef7b27156d94e671038535e1acb6e16645a34effac3ef29",
+        "state.txt.xz": "91394892df29f50733457f7089bc7fbc0e33c5f66a5e74296767aa322749cbf0",
+        "results.txt.xz": "1adc5bdfcc48e15224da8e0dbfa840cde5a346087082ac99ebc297b3de1ce40e",
+        "run.log": "daf1d3e670561eaebf3ca15792c5efd5e64161ad4b744102ff7502ef5d979a34",
+        "launch.log": "838c7aa2c9b26c4d4dfb1f6e6e7ff8432fa8aeb8dbb09fc993072abfc737775b"
+       }
+      },
+      {
+       "job": 2,
+       "name": "out-d4-j2",
+       "exit": 0,
+       "wall_s": 10089,
+       "production_s": 9912.0,
+       "selftest_pass": 15942,
+       "selftest_fail": 0,
+       "refcheck_pass": 991,
+       "refcheck_fail": 0,
+       "classes": 510144,
+       "files": {
+        "settings.txt": "b3d3b084dc79ebf89a3f5f68cf2463e8bc7a1ceb9b0f4b7b6d60cc69e4919915",
+        "list.txt": "7569e1496d50661c2020376fed94840f3f569e3d9f91ca23874aab6cc4b53e6a",
+        "bundle.txt": "58ead96eec4f3264f3239ba4f6b823920eae2611cf4e91cf87294998ad1f3ee7",
+        "state.txt.xz": "6d0fd4985a093d800bb345c8713df7852f583c75d00e3450d38255d5e046939e",
+        "results.txt.xz": "989528ca3ea4d50fe759f7c98ac2d757a6afce37b2f56be96c7ce7c529f58df1",
+        "run.log": "cfcf00e4a02470bd89d4fd31ea1c6982292dfc9f10b5411720788ce942213a47",
+        "launch.log": "ed3a7228aa0996eebddffc40128ab87143b8a79ff8d89a77f959cfda77585477"
+       }
+      },
+      {
+       "job": 3,
+       "name": "out-d4-j3",
+       "exit": 0,
+       "wall_s": 10064,
+       "production_s": 9906.9,
+       "selftest_pass": 15921,
+       "selftest_fail": 0,
+       "refcheck_pass": 991,
+       "refcheck_fail": 0,
+       "classes": 509472,
+       "files": {
+        "settings.txt": "ea3f3fff1eb9f915a29960adbc23a05ea4250b6962e412fd5a9ba6a7bd28d59d",
+        "list.txt": "e4e6fd430649fd3ed5d7cb296a816bd31c8aca2ce3c0ef002fd4dbbadc4cc035",
+        "bundle.txt": "82ff81215e7a0a2daed29f753ee3b2eba1ef08eb5f5909d396b3013cd0e2a8f2",
+        "state.txt.xz": "dd4687978dc900a43c8f6511f2dbbd485db9bf99b78f843e971affe4fa118e83",
+        "results.txt.xz": "2250d405aab15e7a671ab5d604f2b2b0afbf5e0c7fad5dcb15b2564e3def85d1",
+        "run.log": "996a75a00c0c6c7715e7505a3e6ababe93e2cdc43d3c6c9405d06a3b3a3545c0",
+        "launch.log": "ef59317c97fde5cb92fceb63abeca862367c2899a4c8c04f85aac1829c9cd277"
+       }
+      }
+     ],
+     "units": 63143,
+     "coverage": "all",
+     "classes": 2037440,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       32,
+       63143
+      ]
+     ],
+     "samples": 6020602238240,
+     "device_s": 30686.542072,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-07T14:39:02Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the H200 production of 2026-11-05 (package 978760a2..., the build that ran, as d34-leaf-runs.json quotes it)"
+    },
+    {
+     "id": "20261106-d4-seed4001",
+     "seed": 4001,
+     "first": 32,
+     "reps": 16,
+     "part_label": "d4eta",
+     "scale": "1",
+     "njobs": 2,
+     "package": {
+      "name": "rbar-d4trop-gpu-eta-2026-11-06",
+      "sha256": "b6cb2cefab888f393a49924ed0c8394c6665e879414c3b23f47c47c7984b4a8b"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4eta-results.j0",
+       "exit": 0,
+       "wall_s": 6965,
+       "production_s": 6874.1,
+       "selftest_pass": 1393,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22288,
+       "files": {
+        "settings.txt": "8ffb9c169f9d17174d0bbc72682076b1f8e49210adc8505ca0b8e13a8b585d2d",
+        "list.txt": "0b26726cfbc643556653708891b614daca12b4f46e2fc4a978b0a241c24b1f69",
+        "bundle.txt": "b107eb0cb52fbbde753da7f8fe3675c256c5d03a0868dfaf58f8f55c88f8a94a",
+        "state.txt.xz": "ad189a2022abbe71c15568a737906f93a87d5a5ca88e330d25729cb4fcb9b642",
+        "results.txt.xz": "918b4a4de42f992a86b6459798ed758b9606c0bd9cf45b39256174a15196d0b9",
+        "run.log": "12fac5c3ad95cb605eb9d7153e9fdcc212de4102305fc26033528b044bc921ab",
+        "launch.log": "e4450fe737ff2c8687473d5fef33232237462edaabb1c7ea109204741e5b7c50",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d4eta-results.j1",
+       "exit": 0,
+       "wall_s": 7449,
+       "production_s": 7356.3,
+       "selftest_pass": 1418,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22688,
+       "files": {
+        "settings.txt": "b9fa6719b06f2b19de2e56fa04e405220857d0511fabe092ade8a2e039d4a159",
+        "list.txt": "7da57b9e0649e932b659c14d9a19ba852537fde19b5bbf48b4778c70e79979a6",
+        "bundle.txt": "bb4c6e540bf3ffd488f60710d13a227e2972e1b818528bb5cf1eac4bfe0589d1",
+        "state.txt.xz": "659796a133f7797a57d69564ccd1ca0f0f832d366658636ef7acfd77208b51bb",
+        "results.txt.xz": "8190f97f32a8011e0ef5a047681f64babb4127569e692f013f92d62f2475e0bd",
+        "run.log": "636028d71f692e2ba2c3436fa2b1839f04b4d6140831210fc6bbd4bd03635a5b",
+        "launch.log": "9018597bf8ae40ae1e504d18bab5bd1017505247672e17ea127489997787d84a",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 2755,
+     "coverage": {
+      "units": 2755,
+      "sha256": "9ad53144ffefb748ffdd21b8ac2ef930cdb736d82bd558cd2692ff436f4d1765"
+     },
+     "classes": 44976,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2755
+      ]
+     ],
+     "samples": 2224996397040,
+     "device_s": 13982.895065,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 2881.6223642932723,
+       "dof": 2755,
+       "p": 0.04557923102789661,
+       "max_z": 4.008506266217901,
+       "p_bonferroni": 0.16834156892703528,
+       "worst": [
+        {
+         "position": 62715,
+         "z": 4.008506266217901
+        },
+        {
+         "position": 29245,
+         "z": 3.9884857963407585
+        },
+        {
+         "position": 45414,
+         "z": 3.949072654205542
+        },
+        {
+         "position": 48958,
+         "z": -3.5292376693266796
+        },
+        {
+         "position": 37622,
+         "z": -3.2692483515728474
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2732.990259938933,
+        "p": 0.6134475042250822,
+        "p_lower": 0.38655249577491785,
+        "max_u": 3.6926579582436156,
+        "p_bonferroni": 0.6113962501350242,
+        "sum_Ez2": 2907.7981658332596,
+        "nu_min": 19.854701264607268,
+        "nu_median": 39.20832917053106,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 1757,
+          "sum_u2": 1757.4196255376103,
+          "p": 0.49268995269053373,
+          "p_lower": 0.5073100473094663
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 984,
+          "sum_u2": 965.7214600337373,
+          "p": 0.6552587381878231,
+          "p_lower": 0.3447412618121769
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 14,
+          "sum_u2": 9.849174367579199,
+          "p": 0.7731252963487285,
+          "p_lower": 0.2268747036512715
+         }
+        ],
+        "worst": [
+         {
+          "position": 62715,
+          "z": 4.008506266217901,
+          "nu": 45.99466157703553,
+          "u": 3.6926579582436156
+         },
+         {
+          "position": 29245,
+          "z": 3.9884857963407585,
+          "nu": 45.95683533746485,
+          "u": 3.6764822730184967
+         },
+         {
+          "position": 45414,
+          "z": 3.949072654205542,
+          "nu": 33.79784082746868,
+          "u": 3.5554201229009843
+         },
+         {
+          "position": 48958,
+          "z": -3.5292376693266796,
+          "nu": 35.270290583215115,
+          "u": -3.2435346691598497
+         },
+         {
+          "position": 37622,
+          "z": -3.2692483515728474,
+          "nu": 36.00435106413772,
+          "u": -3.0385417569664472
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 2845.846844170753,
+       "dof": 2755,
+       "p": 0.111303734527258,
+       "max_z": 3.761509183176301,
+       "p_bonferroni": 0.46529530925149165,
+       "worst": [
+        {
+         "position": 62715,
+         "z": 3.761509183176301
+        },
+        {
+         "position": 29245,
+         "z": 3.595269167389271
+        },
+        {
+         "position": 56540,
+         "z": 3.4984164501786092
+        },
+        {
+         "position": 28836,
+         "z": -3.41387840354388
+        },
+        {
+         "position": 55854,
+         "z": -3.4097516972428554
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2703.240026899955,
+        "p": 0.7557566039556195,
+        "p_lower": 0.2442433960443805,
+        "max_u": 3.493709031615043,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 2907.99917484517,
+        "nu_min": 19.399358129434926,
+        "nu_median": 39.087601233468185,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 1771,
+          "sum_u2": 1768.0863879799865,
+          "p": 0.5150682511908155,
+          "p_lower": 0.48493174880918455
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 967,
+          "sum_u2": 922.190771934315,
+          "p": 0.846106473049118,
+          "p_lower": 0.15389352695088196
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 17,
+          "sum_u2": 12.962866985654651,
+          "p": 0.7386682975648625,
+          "p_lower": 0.2613317024351375
+         }
+        ],
+        "worst": [
+         {
+          "position": 62715,
+          "z": 3.761509183176301,
+          "nu": 45.99898509716541,
+          "u": 3.493709031615043
+         },
+         {
+          "position": 29245,
+          "z": 3.595269167389271,
+          "nu": 44.703733563249166,
+          "u": 3.351165210127175
+         },
+         {
+          "position": 56540,
+          "z": 3.4984164501786092,
+          "nu": 38.155791236925914,
+          "u": 3.2373307143532273
+         },
+         {
+          "position": 28836,
+          "z": -3.41387840354388,
+          "nu": 38.262439251191296,
+          "u": -3.1693201779322635
+         },
+         {
+          "position": 55854,
+          "z": -3.4097516972428554,
+          "nu": 38.22185304592078,
+          "u": -3.1657289304110083
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-07T14:39:22Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the first run aimed at d4(eta): the eta package, replicas 32..47"
+    },
+    {
+     "id": "20261106-d4-seed6001",
+     "seed": 6001,
+     "first": 48,
+     "reps": 16,
+     "part_label": "d4eta",
+     "scale": "1",
+     "njobs": 2,
+     "package": {
+      "name": "rbar-d4trop-gpu-eta-2026-11-06",
+      "sha256": "b6cb2cefab888f393a49924ed0c8394c6665e879414c3b23f47c47c7984b4a8b"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "j0",
+       "exit": 0,
+       "wall_s": 6964,
+       "production_s": 6874.2,
+       "selftest_pass": 1393,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22288,
+       "files": {
+        "settings.txt": "2ef86b79be491af71ef8f86d5da99690b2104524dd1c3b8d4a83e4264b23dea1",
+        "list.txt": "0b26726cfbc643556653708891b614daca12b4f46e2fc4a978b0a241c24b1f69",
+        "bundle.txt": "b107eb0cb52fbbde753da7f8fe3675c256c5d03a0868dfaf58f8f55c88f8a94a",
+        "state.txt.xz": "abed05086e628d2eb04dbcb7828d70723ff2f5f576013e8aed573412332049b6",
+        "results.txt.xz": "e41ffbb5767c017626b40e6bd7d9c2d7f87bada88eced3f6cf5ce5add1b46493",
+        "run.log": "693865b643fed6e21b5cbe1ad1366d1d9e012db3d28c32e8ce790e510ca2cadd",
+        "launch.log": "f4fe02f2f19ad29f0f57df0461c557902c861d371645f123a5139b497a33fd22",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "j1",
+       "exit": 0,
+       "wall_s": 7452,
+       "production_s": 7358.1,
+       "selftest_pass": 1418,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22688,
+       "files": {
+        "settings.txt": "9a98ec1f848d7aa530b99532c30ce3b93f7de34ff67bbdf7330ea2ac92d22d73",
+        "list.txt": "7da57b9e0649e932b659c14d9a19ba852537fde19b5bbf48b4778c70e79979a6",
+        "bundle.txt": "bb4c6e540bf3ffd488f60710d13a227e2972e1b818528bb5cf1eac4bfe0589d1",
+        "state.txt.xz": "44384e6be06eb9e0e124044d6a5b6c762e7ceb44d1db0e1d8ebb8ed740e9fc77",
+        "results.txt.xz": "074c0a825fb7428b16f9d89cc6db96e45ac957ee5510da6d551fca714de3dabf",
+        "run.log": "fce2970ef3d852f9879258ca327178688256594f8f934fb0d372e186a48016a9",
+        "launch.log": "517ce0c394ff53a3d52a8141a728b5596190f742123acb6a3c9d41c8b6dab36b",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 2755,
+     "coverage": {
+      "units": 2755,
+      "sha256": "9ad53144ffefb748ffdd21b8ac2ef930cdb736d82bd558cd2692ff436f4d1765"
+     },
+     "classes": 44976,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2755
+      ]
+     ],
+     "samples": 2224996397040,
+     "device_s": 13985.245335,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 2839.8070886845667,
+       "dof": 2755,
+       "p": 0.12715527130668838,
+       "max_z": 4.086626272537715,
+       "p_bonferroni": 0.12058395706632341,
+       "worst": [
+        {
+         "position": 45414,
+         "z": -4.086626272537715
+        },
+        {
+         "position": 48147,
+         "z": 3.9920770875554363
+        },
+        {
+         "position": 57190,
+         "z": -3.7240167302008267
+        },
+        {
+         "position": 56456,
+         "z": -3.528611033355569
+        },
+        {
+         "position": 38019,
+         "z": -3.394823411584754
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2666.9875981360588,
+        "p": 0.8828869402352335,
+        "p_lower": 0.11711305976476655,
+        "max_u": 3.6122739178410255,
+        "p_bonferroni": 0.8362077925612611,
+        "sum_Ez2": 2943.522496490591,
+        "nu_min": 15.612648640979923,
+        "nu_median": 31.33977407024304,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 29,
+          "sum_u2": 32.349322378685684,
+          "p": 0.3047513127211699,
+          "p_lower": 0.6952486872788302
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 2576,
+          "sum_u2": 2529.5821342733,
+          "p": 0.7393410205230341,
+          "p_lower": 0.2606589794769659
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 150,
+          "sum_u2": 105.05614148407503,
+          "p": 0.9979605722271875,
+          "p_lower": 0.0020394277728124953
+         }
+        ],
+        "worst": [
+         {
+          "position": 48147,
+          "z": 3.9920770875554363,
+          "nu": 36.48747806146617,
+          "u": 3.6122739178410255
+         },
+         {
+          "position": 45414,
+          "z": -4.086626272537715,
+          "nu": 29.691970382019974,
+          "u": -3.6107360792571788
+         },
+         {
+          "position": 57190,
+          "z": -3.7240167302008267,
+          "nu": 33.820149607003295,
+          "u": -3.3846837585543446
+         },
+         {
+          "position": 56456,
+          "z": -3.528611033355569,
+          "nu": 40.04271987520075,
+          "u": -3.272619365924255
+         },
+         {
+          "position": 38019,
+          "z": -3.394823411584754,
+          "nu": 35.103060001094086,
+          "u": -3.135051761415987
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 2912.430343167604,
+       "dof": 2755,
+       "p": 0.01827748603689385,
+       "max_z": 4.037389932401292,
+       "p_bonferroni": 0.14890551767938542,
+       "worst": [
+        {
+         "position": 48147,
+         "z": 4.037389932401292
+        },
+        {
+         "position": 60701,
+         "z": -3.83232816860058
+        },
+        {
+         "position": 45414,
+         "z": -3.657164955535766
+        },
+        {
+         "position": 62630,
+         "z": -3.622165269125453
+        },
+        {
+         "position": 25763,
+         "z": 3.5469039685718196
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2731.3350364759553,
+        "p": 0.6220002007816937,
+        "p_lower": 0.3779997992183063,
+        "max_u": 3.639364589128623,
+        "p_bonferroni": 0.7529734888150035,
+        "sum_Ez2": 2943.728878037224,
+        "nu_min": 15.613127437417445,
+        "nu_median": 31.298191742737593,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 33,
+          "sum_u2": 46.86289180401579,
+          "p": 0.05562056325698109,
+          "p_lower": 0.9443794367430189
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 2572,
+          "sum_u2": 2557.842756000256,
+          "p": 0.574740048773061,
+          "p_lower": 0.425259951226939
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 150,
+          "sum_u2": 126.62938867168155,
+          "p": 0.9173558366119505,
+          "p_lower": 0.0826441633880495
+         }
+        ],
+        "worst": [
+         {
+          "position": 48147,
+          "z": 4.037389932401292,
+          "nu": 35.68401100059284,
+          "u": 3.639364589128623
+         },
+         {
+          "position": 60701,
+          "z": -3.83232816860058,
+          "nu": 45.50481128526744,
+          "u": -3.5485919676559794
+         },
+         {
+          "position": 62630,
+          "z": -3.622165269125453,
+          "nu": 33.2042572630973,
+          "u": -3.300917157719555
+         },
+         {
+          "position": 45414,
+          "z": -3.657164955535766,
+          "nu": 27.39267096558333,
+          "u": -3.2712719290998225
+         },
+         {
+          "position": 25763,
+          "z": 3.5469039685718196,
+          "nu": 27.55131031530305,
+          "u": 3.190948415079032
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-07T14:39:42Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the second run aimed at d4(eta): the eta package again, replicas 48..63"
+    },
+    {
+     "id": "20261108-d4-seed8001",
+     "seed": 8001,
+     "first": 64,
+     "reps": 16,
+     "part_label": "d4eta",
+     "scale": "1",
+     "njobs": 2,
+     "package": {
+      "name": "rbar-d4trop-gpu-eta-2026-11-06",
+      "sha256": "b6cb2cefab888f393a49924ed0c8394c6665e879414c3b23f47c47c7984b4a8b"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4eta-results.3.j0",
+       "exit": 0,
+       "wall_s": 6970,
+       "production_s": 6875.0,
+       "selftest_pass": 1393,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22288,
+       "files": {
+        "settings.txt": "9aa7454b63ef24b9a9fa5c447acc533850b45e79a0dfb8b2ddf8c8dac5226be1",
+        "list.txt": "0b26726cfbc643556653708891b614daca12b4f46e2fc4a978b0a241c24b1f69",
+        "bundle.txt": "b107eb0cb52fbbde753da7f8fe3675c256c5d03a0868dfaf58f8f55c88f8a94a",
+        "state.txt.xz": "e6cf745709bf8c66bf70461e78696e4b30bfc909647d2fb63ff3d998407a807e",
+        "results.txt.xz": "fa2f4026fac602c6ab0241e1ec76f959a3fd9ad6c961352450386e9d0de5740b",
+        "run.log": "7bbd62b05f936ff3c0f62ef938ab8f9ac6056f04202d802bf20a87b32846e664",
+        "launch.log": "64c143382c947de0a574b90539da665960473c5f992496dfaa32cd332dabebab",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d4eta-results.3.j1",
+       "exit": 0,
+       "wall_s": 7437,
+       "production_s": 7342.1,
+       "selftest_pass": 1418,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22688,
+       "files": {
+        "settings.txt": "4df3ac9d9e12bd49251c7d3042cacc8b1db1369e3c69ddc92a44ed1b69896ebe",
+        "list.txt": "7da57b9e0649e932b659c14d9a19ba852537fde19b5bbf48b4778c70e79979a6",
+        "bundle.txt": "bb4c6e540bf3ffd488f60710d13a227e2972e1b818528bb5cf1eac4bfe0589d1",
+        "state.txt.xz": "dd229a2bb94b00b7f06215fcf28f98b2740d59490f4830d31cbf6e8ce7ca48bd",
+        "results.txt.xz": "5519ab2e43d7486749f4a892b1157cd852eb7260e008f77ebe20fb065de5e95b",
+        "run.log": "a35fce69e2bddc235d9736e1333775121a0af2b1ac5abe15ba55dea400d94e17",
+        "launch.log": "d5168b0b3fb651c4cbdc4dd602a840786f6e578c3269798fba8af284abb52ba4",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 2755,
+     "coverage": {
+      "units": 2755,
+      "sha256": "9ad53144ffefb748ffdd21b8ac2ef930cdb736d82bd558cd2692ff436f4d1765"
+     },
+     "classes": 44976,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2755
+      ]
+     ],
+     "samples": 2224996397040,
+     "device_s": 13970.561111,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 2821.309437047323,
+       "dof": 2755,
+       "p": 0.18534007944316885,
+       "max_z": 4.136807149016561,
+       "p_bonferroni": 0.09702334458421284,
+       "worst": [
+        {
+         "position": 55896,
+         "z": -4.136807149016561
+        },
+        {
+         "position": 48482,
+         "z": 3.8429014790248317
+        },
+        {
+         "position": 47624,
+         "z": -3.5133002601249768
+        },
+        {
+         "position": 23834,
+         "z": -3.4901530535125804
+        },
+        {
+         "position": 43184,
+         "z": -3.314283073665467
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2642.217269233078,
+        "p": 0.9371908840836846,
+        "p_lower": 0.0628091159163154,
+        "max_u": 3.786484168849168,
+        "p_bonferroni": 0.42094698998335855,
+        "sum_Ez2": 2961.940287924798,
+        "nu_min": 15.863209862905581,
+        "nu_median": 29.048229403933952,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 6,
+          "sum_u2": 7.26390332323012,
+          "p": 0.2971296820047721,
+          "p_lower": 0.7028703179952279
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 2030,
+          "sum_u2": 2030.530204248022,
+          "p": 0.4925070549226085,
+          "p_lower": 0.5074929450773915
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 719,
+          "sum_u2": 604.4231616618163,
+          "p": 0.9992659948461191,
+          "p_lower": 0.0007340051538808841
+         }
+        ],
+        "worst": [
+         {
+          "position": 55896,
+          "z": -4.136807149016561,
+          "nu": 44.80089984438728,
+          "u": -3.786484168849168
+         },
+         {
+          "position": 48482,
+          "z": 3.8429014790248317,
+          "nu": 41.61268000134465,
+          "u": 3.5343304724026483
+         },
+         {
+          "position": 23834,
+          "z": -3.4901530535125804,
+          "nu": 35.84934032039971,
+          "u": -3.2163135571741943
+         },
+         {
+          "position": 47624,
+          "z": -3.5133002601249768,
+          "nu": 31.578084876370248,
+          "u": -3.203073234068042
+         },
+         {
+          "position": 48815,
+          "z": -3.284856282070375,
+          "nu": 44.50080590771097,
+          "u": -3.091172590206722
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 2930.8199142960893,
+       "dof": 2755,
+       "p": 0.009930938408462578,
+       "max_z": 3.725791445639088,
+       "p_bonferroni": 0.536407702735565,
+       "worst": [
+        {
+         "position": 60613,
+         "z": 3.725791445639088
+        },
+        {
+         "position": 56440,
+         "z": -3.5682624094767714
+        },
+        {
+         "position": 48482,
+         "z": 3.4977609726080168
+        },
+        {
+         "position": 36145,
+         "z": -3.2968375225611193
+        },
+        {
+         "position": 47561,
+         "z": 3.2891442937977606
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2742.1619980358214,
+        "p": 0.5652269187854045,
+        "p_lower": 0.43477308121459546,
+        "max_u": 3.4367348189609457,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 2961.651748699524,
+        "nu_min": 15.855354380182503,
+        "nu_median": 29.128946125184893,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 4,
+          "sum_u2": 6.321831724368441,
+          "p": 0.17636833594565468,
+          "p_lower": 0.8236316640543453
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 2042,
+          "sum_u2": 2186.140900487659,
+          "p": 0.013383708314187524,
+          "p_lower": 0.9866162916858124
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 709,
+          "sum_u2": 549.6992658237915,
+          "p": 0.9999976585947925,
+          "p_lower": 2.3414052075162696e-06
+         }
+        ],
+        "worst": [
+         {
+          "position": 60613,
+          "z": 3.725791445639088,
+          "nu": 40.9212117867713,
+          "u": 3.4367348189609457
+         },
+         {
+          "position": 56440,
+          "z": -3.5682624094767714,
+          "nu": 32.954505842085204,
+          "u": -3.2570114793782103
+         },
+         {
+          "position": 48482,
+          "z": 3.4977609726080168,
+          "nu": 34.92767864343529,
+          "u": 3.216175815957211
+         },
+         {
+          "position": 61058,
+          "z": -3.258860190800578,
+          "nu": 37.89878409372931,
+          "u": -3.0400973862007072
+         },
+         {
+          "position": 47561,
+          "z": 3.2891442937977606,
+          "nu": 29.128946125184893,
+          "u": 3.007898264860139
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-08T11:37:13Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the third run aimed at d4(eta): replicas 64..79"
+    },
+    {
+     "id": "20261108-d4-seed10001",
+     "seed": 10001,
+     "first": 80,
+     "reps": 16,
+     "part_label": "d4eta",
+     "scale": "1",
+     "njobs": 2,
+     "package": {
+      "name": "rbar-d4trop-gpu-eta-2026-11-06",
+      "sha256": "b6cb2cefab888f393a49924ed0c8394c6665e879414c3b23f47c47c7984b4a8b"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4eta-results.4.j0",
+       "exit": 0,
+       "wall_s": 6969,
+       "production_s": 6873.8,
+       "selftest_pass": 1393,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22288,
+       "files": {
+        "settings.txt": "bcb845b30c2e6f7ac51d032982cebbee78fceab7c59f083e544e015046bfaa46",
+        "list.txt": "0b26726cfbc643556653708891b614daca12b4f46e2fc4a978b0a241c24b1f69",
+        "bundle.txt": "b107eb0cb52fbbde753da7f8fe3675c256c5d03a0868dfaf58f8f55c88f8a94a",
+        "state.txt.xz": "88e5f054a1fb4b67f158b7f9120b1d2738075d713d11fe17b1804050f3e2bb2f",
+        "results.txt.xz": "2ddb10e2c89d01a145620f8aa8345c4e5d90cbb3d2e4a88e22f2bcb70d444fd2",
+        "run.log": "47436f4a1de73ba32a05eb3f07c77e09eb15a5e1a723de3fe56e8d83bc7b2696",
+        "launch.log": "ef5a8b1186b1b2a3f767e7173c965858daac26bd93cb4d2d4b1419f176ca5b29",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d4eta-results.4.j1",
+       "exit": 0,
+       "wall_s": 7446,
+       "production_s": 7355.0,
+       "selftest_pass": 1418,
+       "selftest_fail": 0,
+       "refcheck_pass": 91,
+       "refcheck_fail": 0,
+       "classes": 22688,
+       "files": {
+        "settings.txt": "458da34fb5fbe15f33e968eac06c8220af95b6a69871138845483e5bd2f36a58",
+        "list.txt": "7da57b9e0649e932b659c14d9a19ba852537fde19b5bbf48b4778c70e79979a6",
+        "bundle.txt": "bb4c6e540bf3ffd488f60710d13a227e2972e1b818528bb5cf1eac4bfe0589d1",
+        "state.txt.xz": "b45803f5d94308d6778015e5ba2dc9493b675176ad391462df60da5501578045",
+        "results.txt.xz": "2ff982484ad3e9bc62ca123c25e48e5f3e3d00f7baa3d7c22ad7c17ec4b91e76",
+        "run.log": "f93535f90a71cd7b5afe1ed95cc419ac26bfd13ee65a36c99f632792e21862e0",
+        "launch.log": "669d89a8867a2f29ca137be292cdb4eadf0eef696ffb6ab353cc5f8334b58d01",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 2755,
+     "coverage": {
+      "units": 2755,
+      "sha256": "9ad53144ffefb748ffdd21b8ac2ef930cdb736d82bd558cd2692ff436f4d1765"
+     },
+     "classes": 44976,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2755
+      ]
+     ],
+     "samples": 2224996397040,
+     "device_s": 13982.50243,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 3050.8911369732714,
+       "dof": 2755,
+       "p": 5.653296156576694e-05,
+       "max_z": 4.835859991279743,
+       "p_bonferroni": 0.0036523369062261696,
+       "worst": [
+        {
+         "position": 60197,
+         "z": -4.835859991279743
+        },
+        {
+         "position": 56907,
+         "z": 3.855565418907096
+        },
+        {
+         "position": 60687,
+         "z": -3.7014451854857215
+        },
+        {
+         "position": 49098,
+         "z": -3.6662057182002683
+        },
+        {
+         "position": 47383,
+         "z": -3.6220985974698676
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2823.3037433462323,
+        "p": 0.17835874476376803,
+        "p_lower": 0.821641255236232,
+        "max_u": 4.221480185188456,
+        "p_bonferroni": 0.06686475725998382,
+        "sum_Ez2": 2991.0770445281187,
+        "nu_min": 15.162317899154422,
+        "nu_median": 25.073475895356893,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 2,
+          "sum_u2": 2.4084012066587532,
+          "p": 0.2999316680822346,
+          "p_lower": 0.7000683319177654
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 1215,
+          "sum_u2": 1502.7110286327818,
+          "p": 2.607211546345564e-08,
+          "p_lower": 0.9999999739278845
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 1538,
+          "sum_u2": 1318.1843135067932,
+          "p": 0.9999839143200114,
+          "p_lower": 1.6085679988549032e-05
+         }
+        ],
+        "worst": [
+         {
+          "position": 60197,
+          "z": -4.835859991279743,
+          "nu": 36.359430583782654,
+          "u": -4.221480185188456
+         },
+         {
+          "position": 56907,
+          "z": 3.855565418907096,
+          "nu": 45.576302799681336,
+          "u": 3.5677360094049595
+         },
+         {
+          "position": 60687,
+          "z": -3.7014451854857215,
+          "nu": 40.584587815725016,
+          "u": -3.415204597441214
+         },
+         {
+          "position": 49098,
+          "z": -3.6662057182002683,
+          "nu": 32.066339054735835,
+          "u": -3.3251844371006314
+         },
+         {
+          "position": 47383,
+          "z": -3.6220985974698676,
+          "nu": 35.132552740758214,
+          "u": -3.3158207080079096
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 3013.974544389716,
+       "dof": 2755,
+       "p": 0.00034431736513671044,
+       "max_z": 4.301612479039641,
+       "p_bonferroni": 0.04671368755773735,
+       "worst": [
+        {
+         "position": 60197,
+         "z": -4.301612479039641
+        },
+        {
+         "position": 23678,
+         "z": -4.031918693069274
+        },
+        {
+         "position": 62568,
+         "z": -3.6601238911173635
+        },
+        {
+         "position": 36975,
+         "z": 3.516368417084705
+        },
+        {
+         "position": 49098,
+         "z": -3.4877783919189937
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2791.0089884907175,
+        "p": 0.31136732495398084,
+        "p_lower": 0.6886326750460192,
+        "max_u": 3.7432166560373528,
+        "p_bonferroni": 0.5005268812183997,
+        "sum_Ez2": 2991.0664250051373,
+        "nu_min": 15.162317899154422,
+        "nu_median": 25.140415117684547,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 2,
+          "sum_u2": 2.4414081107899412,
+          "p": 0.29502238168697503,
+          "p_lower": 0.704977618313025
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 1233,
+          "sum_u2": 1532.8003939295832,
+          "p": 9.51757412916724e-09,
+          "p_lower": 0.9999999904824258
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 1520,
+          "sum_u2": 1255.7671864503493,
+          "p": 0.9999998208475179,
+          "p_lower": 1.7915248208739457e-07
+         }
+        ],
+        "worst": [
+         {
+          "position": 60197,
+          "z": -4.301612479039641,
+          "nu": 28.41091038636945,
+          "u": -3.7432166560373528
+         },
+         {
+          "position": 23678,
+          "z": -4.031918693069274,
+          "nu": 25.63271292235879,
+          "u": -3.5151859003835515
+         },
+         {
+          "position": 36975,
+          "z": 3.516368417084705,
+          "nu": 41.426350412484624,
+          "u": 3.270061081088355
+         },
+         {
+          "position": 62568,
+          "z": -3.6601238911173635,
+          "nu": 24.758992389273732,
+          "u": -3.240609602534609
+         },
+         {
+          "position": 60687,
+          "z": -3.4539778046446057,
+          "nu": 36.11629837478269,
+          "u": -3.189043305033886
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-08T23:59:58Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the fourth run aimed at d4(eta): replicas 80..95"
+    },
+    {
+     "id": "20261120-d4-seed90001",
+     "seed": 90001,
+     "first": 96,
+     "reps": 16,
+     "part_label": "d4",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-d4prec-gpu-2026-11-20",
+      "sha256": "9d20149a57e2f42426568874736f5d8b347e7b24bc4646f48939ccc224a97f46"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4prec-d4-j0.results",
+       "exit": 0,
+       "wall_s": 15677,
+       "production_s": 15520.8,
+       "selftest_pass": 1595,
+       "selftest_fail": 0,
+       "refcheck_pass": 104,
+       "refcheck_fail": 0,
+       "classes": 25520,
+       "files": {
+        "settings.txt": "15ed50fe568ce1f0af889970530a828a6f05cc1fbb517142b506149b61b6d3f6",
+        "list.txt": "99761d756777ec0c425965aa976abfb821a6674ec3cce1a809a722a0a7210d7c",
+        "bundle.txt": "b580374cf9b5af6cb432bfce35371872b699bcac5af139638dc17f458da7aa0e",
+        "state.txt.xz": "8913d4f5f98efea78dafc1914f9533a5a0882903dbded688e9ffc91fc0caec18",
+        "results.txt.xz": "26fe70aa46d1035b1e0c047497bc25e154915bb4393fce04138a20e4fe9edb1d",
+        "run.log": "447157285ce51b6cd88eb4f2823d7c787d85473eaaea4f1ba319f75fcb71485e",
+        "launch.log": "45d47b44156705f704a2f2b2e96783a9b10f44b4ede220a4d7b68e8a1e7550b6",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d4prec-d4-j1.results",
+       "exit": 0,
+       "wall_s": 15575,
+       "production_s": 15424.3,
+       "selftest_pass": 1595,
+       "selftest_fail": 0,
+       "refcheck_pass": 102,
+       "refcheck_fail": 0,
+       "classes": 25520,
+       "files": {
+        "settings.txt": "3221ba7d360ab9f545c05ff8943c1b4ab693e5888af84c7d7d78e1959dd54fc9",
+        "list.txt": "7b97bc535b339d4932f8dea1b3e6c181f4a0a9f730290342ff6eafea750802f2",
+        "bundle.txt": "ac3bbd9673922dcfb7914883e949e21b4e0d18d20283d36092f4a327d5e30762",
+        "state.txt.xz": "2f1526c384a7e7a24916caf40a8fa3dba5ae83eaf133c546350f558ff3e218a9",
+        "results.txt.xz": "c0d1d0e4a845408bfd7922e189bae7e67a3f335eb6dd547d498a27ee8f988ea5",
+        "run.log": "a52e1a7b649557f6c3f9cf06c471e8fa6d558aaa792688980c80b7062fddc455",
+        "launch.log": "334c83b897df9278bce6a62c175f705964bca4882da5b55091e68ace0f8a0994",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 2,
+       "name": "d4prec-d4-j2.results",
+       "exit": 0,
+       "wall_s": 15562,
+       "production_s": 15417.4,
+       "selftest_pass": 1596,
+       "selftest_fail": 0,
+       "refcheck_pass": 104,
+       "refcheck_fail": 0,
+       "classes": 25536,
+       "files": {
+        "settings.txt": "ba2d277533ba212e146d958ce2b130a289eec6cf156dda74458807981ea3bb0f",
+        "list.txt": "7ed17973ddced22c7f2bc45e6c18f796907ed837edca5e81c5b3f43d964db438",
+        "bundle.txt": "87b8af3123bda48a52dd76891c99bffa90f2d4259e94d9e3f19b48453cb8caa3",
+        "state.txt.xz": "f5a07b777b5f6cb0be3391bafca72d69af8f1ce7829a709f1d60d04d85ebacb3",
+        "results.txt.xz": "96c8e1aa5daa9a43806dc93123878f900dea268b665a93c34864834ebfdceb18",
+        "run.log": "16bed9f3dbcf18a5e45e75267030965929c2b6a53f49866fd5ac1450fad8d555",
+        "launch.log": "652709fd383f400dc306da9810a69db7a8a81b7cd120cabf11e0ed964d0ccfb1",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 3,
+       "name": "d4prec-d4-j3.results",
+       "exit": 0,
+       "wall_s": 15438,
+       "production_s": 15320.8,
+       "selftest_pass": 1595,
+       "selftest_fail": 0,
+       "refcheck_pass": 103,
+       "refcheck_fail": 0,
+       "classes": 25520,
+       "files": {
+        "settings.txt": "4d5a70e6b6e94e3502dca37d82a6871df49fbfae129d87e07253614682ab04d0",
+        "list.txt": "fdb930ec156a195b98bcfb6d172eb4d28ad340c0fca7377d9ad6fb441b704733",
+        "bundle.txt": "0b96fe2f4008032845b5339a41bd0aecf34b11ba646190499c306df686cabe17",
+        "state.txt.xz": "b4aa097c2e3266bbd408df52d55e358ca1b08b62e2630576a6690da114691efd",
+        "results.txt.xz": "3d2c060ff9e912a00f0f9139bb1c475308f969fec020da60262b7327cfca337f",
+        "run.log": "5be9e21ebb3d782f92ae238d824c1463a9503887e921af643a3f219cff508ee1",
+        "launch.log": "e0f0833dec583feb0138fbca2fddaf3e7e20eb9c2d9b8af99bf396613f5472ed",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 6381,
+     "coverage": {
+      "units": 6381,
+      "sha256": "207301bf793bf14cf09fdf598cb6115cb3c83d2aaf5a91fb8bddd49855bb71b3"
+     },
+     "classes": 102096,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       6381
+      ]
+     ],
+     "samples": 13327828523760,
+     "device_s": 60160.290939,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 6542.738522847943,
+       "dof": 6381,
+       "p": 0.07698106351772208,
+       "max_z": 4.5146381473732475,
+       "p_bonferroni": 0.04047147132188147,
+       "worst": [
+        {
+         "position": 58810,
+         "z": 4.5146381473732475
+        },
+        {
+         "position": 5105,
+         "z": 4.3045231692236
+        },
+        {
+         "position": 46524,
+         "z": 3.968674714381141
+        },
+        {
+         "position": 53214,
+         "z": -3.5455433061010346
+        },
+        {
+         "position": 38770,
+         "z": 3.368692803614505
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 6242.446890111203,
+        "p": 0.8905669662570302,
+        "p_lower": 0.10943303374296974,
+        "max_u": 4.085983764782669,
+        "p_bonferroni": 0.28006494501133605,
+        "sum_Ez2": 6701.249426558291,
+        "nu_min": 15.025023264879566,
+        "nu_median": 43.24994924237166,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 3346,
+          "sum_u2": 3233.699764327623,
+          "p": 0.9162495972383475,
+          "p_lower": 0.08375040276165252
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 3020,
+          "sum_u2": 2998.725823028458,
+          "p": 0.6048032488678703,
+          "p_lower": 0.3951967511321297
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 15,
+          "sum_u2": 10.021302755122134,
+          "p": 0.8183977804586099,
+          "p_lower": 0.1816022195413901
+         }
+        ],
+        "worst": [
+         {
+          "position": 58810,
+          "z": 4.5146381473732475,
+          "nu": 45.999890644009845,
+          "u": 4.085983764782669
+         },
+         {
+          "position": 5105,
+          "z": 4.3045231692236,
+          "nu": 44.9560901660433,
+          "u": 3.917716503793546
+         },
+         {
+          "position": 46524,
+          "z": 3.968674714381141,
+          "nu": 39.502029134596334,
+          "u": 3.6184630783212226
+         },
+         {
+          "position": 53214,
+          "z": -3.5455433061010346,
+          "nu": 39.51040475448309,
+          "u": -3.2833451645641807
+         },
+         {
+          "position": 38770,
+          "z": 3.368692803614505,
+          "nu": 44.99028921855984,
+          "u": 3.1638440920222957
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 6592.777573883534,
+       "dof": 6381,
+       "p": 0.031429303972063144,
+       "max_z": 4.200340371381174,
+       "p_bonferroni": 0.17006259381857744,
+       "worst": [
+        {
+         "position": 58810,
+         "z": 4.200340371381174
+        },
+        {
+         "position": 62045,
+         "z": 4.173962364892701
+        },
+        {
+         "position": 38770,
+         "z": 3.9481318508552197
+        },
+        {
+         "position": 46524,
+         "z": 3.901616495990773
+        },
+        {
+         "position": 49801,
+         "z": -3.781243453029131
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 6285.340561857467,
+        "p": 0.8009825100404131,
+        "p_lower": 0.19901748995958696,
+        "max_u": 3.8439229599445577,
+        "p_bonferroni": 0.7726308213432187,
+        "sum_Ez2": 6700.88024344398,
+        "nu_min": 15.02502326504361,
+        "nu_median": 43.226039514226564,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 3298,
+          "sum_u2": 3213.9916904535867,
+          "p": 0.8496827484170932,
+          "p_lower": 0.1503172515829067
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 3064,
+          "sum_u2": 3056.8879186414442,
+          "p": 0.5328376438983515,
+          "p_lower": 0.4671623561016485
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 19,
+          "sum_u2": 14.460952762424553,
+          "p": 0.7561876795222959,
+          "p_lower": 0.24381232047770401
+         }
+        ],
+        "worst": [
+         {
+          "position": 58810,
+          "z": 4.200340371381174,
+          "nu": 45.9818207182508,
+          "u": 3.8439229599445577
+         },
+         {
+          "position": 62045,
+          "z": 4.173962364892701,
+          "nu": 38.5720675430088,
+          "u": 3.7679032374564994
+         },
+         {
+          "position": 38770,
+          "z": 3.9481318508552197,
+          "nu": 45.073405105250075,
+          "u": 3.63913431106203
+         },
+         {
+          "position": 46524,
+          "z": 3.901616495990773,
+          "nu": 40.18421295372769,
+          "u": 3.5711352110760766
+         },
+         {
+          "position": 49801,
+          "z": -3.781243453029131,
+          "nu": 45.92797329458283,
+          "u": -3.509411178516247
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-20T18:55:09Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the d4-precision run: units of d4 for the errors of d4(beta) and d4(eta_phi2), replicas 96..111"
+    },
+    {
+     "id": "20261122-d4-seed100001",
+     "seed": 100001,
+     "first": 128,
+     "reps": 16,
+     "part_label": "d4",
+     "scale": "1",
+     "njobs": 15,
+     "package": {
+      "name": "rbar-d4refine-gpu-2026-11-22",
+      "sha256": "a89b2bb1ba91192c08a75bc566e6afcb1baf171ea7a892e984b2cac2ba49b47f"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "refine-d4-j0.results",
+       "exit": 0,
+       "wall_s": 19221,
+       "production_s": 19075.6,
+       "selftest_pass": 1019,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16304,
+       "files": {
+        "settings.txt": "0179376fa89e61dbb44446203b0b465c760203c62a2ae2f6abc42f5dd193a2fe",
+        "list.txt": "b5348f4dcc05b4a5a2b8908c358838f2a4605738e7d508f0cae75538af6f2297",
+        "bundle.txt": "8bd0908c5d85561d886003d818ee2ec7473d9d1bfb5e3611378a0532af39ae29",
+        "state.txt.xz": "646e2020ab1d2ace2d9b3eaa8cb1d99081792d2047cb288a09e10404859c2524",
+        "results.txt.xz": "eeae255f9347c8bfc612f0d1245af59c7c8242e8349370aa4e49499a2eeae23e",
+        "run.log": "b90532cf6f73b300fac754b950f21c09d0fc6b61b3b370566906ab023e96ab37",
+        "launch.log": "5108dab04d273240fc336090ad4a858bdceb1ba68b48b510d092c1988d062ff3",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "refine-d4-j1.results",
+       "exit": 0,
+       "wall_s": 18926,
+       "production_s": 18790.5,
+       "selftest_pass": 1021,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16336,
+       "files": {
+        "settings.txt": "afd7d4c8f1bb865ce0ed2e697392d17430db7f90b5984a4f57e336b21e543a62",
+        "list.txt": "eff9122b2c96f78bb075494b61afb6dc44e120593a93aed6eaaf1a9a05de65c8",
+        "bundle.txt": "11bc114ea1c2dd525150f7e8c9b32271b6a5eddc9983baacaf1220c0b2f936c8",
+        "state.txt.xz": "431f06668b1f4d02db2b1f7e36c6327c8986be92e7a38afbb43c1dfa193acfcd",
+        "results.txt.xz": "c92fba35f45d72286b6e8d2b3720ea28b8355fd4a91ddf719a0476c3be8a9d7e",
+        "run.log": "fefb331e8f8590fa90fc336d419b6e6a3f0c8aaf3b4660e84dc3e0d4e0dd2989",
+        "launch.log": "c92ed4d11f10e9fbbc10cff27e8023347fc79e2ec1f43f34be8dadae34d0c6d9",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 2,
+       "name": "refine-d4-j2.results",
+       "exit": 0,
+       "wall_s": 18861,
+       "production_s": 18728.6,
+       "selftest_pass": 1021,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16336,
+       "files": {
+        "settings.txt": "45a09cbbef2fdd08bf4a1040fce26726428a63bcef5d83ce5cf91a1625a8ab31",
+        "list.txt": "424b0930df600c1120d98228409a4dfd52a5e437ae89464310166adb990def96",
+        "bundle.txt": "c53c19aa8a9fac08d3b851dcc8711abef7b45b483dfb2bbb85dffa55a67f6729",
+        "state.txt.xz": "ec4eac8cdcd1e1cfbc9f0f1b3b0ce5d6a5f61cff5a6cd17a5dafce5df96685b8",
+        "results.txt.xz": "317c1a6c767789b2c39fa3f647481a3a903f5edd7147fd8cfae5dd4c533265d5",
+        "run.log": "7a1f2866409180a9b117bd76edbebcfc62266489b69fd75a87498791e714c32b",
+        "launch.log": "2aa9a68c1a6f1747bf8733165de8a6d4bda6e2a724a74c634d9c3850d10f9605",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 3,
+       "name": "refine-d4-j3.results",
+       "exit": 0,
+       "wall_s": 19139,
+       "production_s": 19033.7,
+       "selftest_pass": 1022,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16352,
+       "files": {
+        "settings.txt": "0cdadc8d0ccc449cf649e917689b791d3c6f4b4e8c9be60b0fa6d100d8ff50a7",
+        "list.txt": "f174e475b0fae7870793699f5c5a5a9cd15da58c73363cf5e501a1e150871e96",
+        "bundle.txt": "bb3fc0ed2cc8a6541c33f9e6e04bbdb4118c7d017f11cfc23862ffc664544a25",
+        "state.txt.xz": "f58aa4fb8d34b51eaf5911a6f746b4c15747a3c2a38c6e1de6655685bd1b074a",
+        "results.txt.xz": "d3b8368ec8c76395a90d49289dcf7591897db42d9437189b9c45b0e35b025e63",
+        "run.log": "dcedf0016dc99f7713cc0c70d4480111cc98b2e6b93bc1a327b6db1d3eec0606",
+        "launch.log": "9c2566922ed5483e2f99afee11dc590914ded3bf0e0aeab4384f4b788ed233f8",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 4,
+       "name": "refine-d4-j4.results",
+       "exit": 0,
+       "wall_s": 19139,
+       "production_s": 19044.0,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "52f3569a2719aeb2a6e464ba246e586bfc4489ae67848224cf0d9a08b98cfd42",
+        "list.txt": "9c860316bc2134bd307152463f5558f785c6d0545765762e48becb585ad8608c",
+        "bundle.txt": "abeaf55b55d80d65cd630c31b9720f3956987c3c7215f058a53d646580c37c83",
+        "state.txt.xz": "707505b9e12166581570c3e430af27c596072ade5ea0f76a92c2438843c42491",
+        "results.txt.xz": "00f201e9b9f2e9942254716f4fff66fab04f8cba3f1c736b81817e9639ffcbfd",
+        "run.log": "2fdf7c2bf49774611de8215ea5e41bdb3a0e1d93209d67dcb9dd3414ecaa84e1",
+        "launch.log": "30aa9323c26d2a44faf2e82171e99d0ccaa5593f80bb6e26cff3e77698388575",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 5,
+       "name": "refine-d4-j5.results",
+       "exit": 0,
+       "wall_s": 18706,
+       "production_s": 18608.8,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "45ea323ce02c3b86a03605d1776a5aa8ce228d65ae89625464640faf15d50ef4",
+        "list.txt": "0cb74ab2cec9b0ffe6617020d1b85d8313d783fa39358f20109a758e6bd676c2",
+        "bundle.txt": "a3b00f9f7ed67f8609ad22a603c289e180b0a4897b634d57f618edcea60a44ad",
+        "state.txt.xz": "22598e2d57132a94468dd013d255da53f22d2ba90d19763157a5dac99c96607e",
+        "results.txt.xz": "fb166c2f7ba37413e48b9591035d1a439d792ac9cf9a81cf0fbfa9e2e41a6918",
+        "run.log": "ca5717a9c5f178276602748ef78efd57872a87626c37f9dea02b1f1ed7756810",
+        "launch.log": "efee4bb99c2de2462efa9ed0bc4ec123c1c99abe9e00ff9af9c67eaf73aeb676",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 6,
+       "name": "refine-d4-j6.results",
+       "exit": 0,
+       "wall_s": 19210,
+       "production_s": 19068.1,
+       "selftest_pass": 1022,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16352,
+       "files": {
+        "settings.txt": "c06ab590640d36ec5c916533927e75eec613a11d44856d507e3d057d1c155064",
+        "list.txt": "f33a4670df1051340c1134102235e7881da25a5b32085011e20e5e81cfaed0f1",
+        "bundle.txt": "904f188b0f43bf8f739475047d3ba6e0b173799e677c6bb25835d44140149d8c",
+        "state.txt.xz": "ba67ba2ce7259cc88c67caad78697b30c31eb40b4d1834e46331e7dcb1753286",
+        "results.txt.xz": "a7f7ebc04f8900be4bb178987737b1eac04d0bbbf086ec2ac752c9391f067313",
+        "run.log": "5800c06894caaa776c7d73c2234639e4cade8e33e5ddacaf0d6c364499adcea0",
+        "launch.log": "992dc4f7eda2d8a56a96634019e1cb7694e34e38ede4aa631dbd5e5adf08d882",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 7,
+       "name": "refine-d4-j7.results",
+       "exit": 0,
+       "wall_s": 19137,
+       "production_s": 19028.3,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "65aa1865d62f18a7f13160b36d9e0dbf331534e13d2275af70c868154b4b1f95",
+        "list.txt": "b0fcf83d99339671f7c9a22f5e9ae0e5bc506f3e8d196b537cd3b24bc3162f87",
+        "bundle.txt": "fbda4bbc23742078d86c292c08e817cf698ffa895edbb768a3338804c5d9443f",
+        "state.txt.xz": "c53693ebd4f16b984c5e7d60cf2f1bf3eaa8393d86b241e3682337a84dd4db52",
+        "results.txt.xz": "8d861cdd39edae919eb05b6ea48870ae2da4cc4a6c49068abbb9697a4a3c9fe1",
+        "run.log": "34a51614bd4c60aae733207eedc0d9a04217ac730106d1c67c4344c10001560a",
+        "launch.log": "b06397018b0623bb9cbcd23c1beb35c8ba68acae8554a64df944d18ed213955d",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 8,
+       "name": "refine-d4-j8.results",
+       "exit": 0,
+       "wall_s": 19049,
+       "production_s": 18952.7,
+       "selftest_pass": 1022,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16352,
+       "files": {
+        "settings.txt": "38ca3cb4488cfbc43cd690510c69d26cbbb38a52543a3bb011f190b47f3ffe56",
+        "list.txt": "cc6bc5fea19973ca5c2ecb1bfde1d320c8cfd54d4ae690e6ad66287f3e29f722",
+        "bundle.txt": "f107481404a4d5c27155383bf4e2e8ea2320994b8a0304e7afaaeddcec837eb3",
+        "state.txt.xz": "e511af951182e83ca826ba6cc6eddfa0e16089add898143060996e973f9f5bba",
+        "results.txt.xz": "33308c55b50aac20b84fa0b1366049a33939deef2c20864bf5d7699bce2e8e2d",
+        "run.log": "32b82f910c29e81622407535cd696adf32ffa91d86775077cdb6e10cdc8e5264",
+        "launch.log": "7cd913733e69f8f8d29a64b7883a6beb4a41d7c7ee85b4e824555b9bdb41fe14",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 9,
+       "name": "refine-d4-j9.results",
+       "exit": 0,
+       "wall_s": 18765,
+       "production_s": 18624.5,
+       "selftest_pass": 1022,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16352,
+       "files": {
+        "settings.txt": "031549bf32ac3d0229e59437977637097d6b08442b94191d230e412a8d6ff99b",
+        "list.txt": "e116977ee639f0ffe73b9fe79d36ed23bd360ee1f9ed3d692d28886edae0e862",
+        "bundle.txt": "a47ec869cf1ea6ddd419592d93fb0c49453957b81d7faf7523008fcef8c5933f",
+        "state.txt.xz": "62e332c4c6f4acb2bddfb2ecfe42537c079d8ddf0ce3470337995bb5dc5b2ca7",
+        "results.txt.xz": "cec2563bfc57b215b598754b4c7298c2c2aaa7986d01841528621d84b108a7dc",
+        "run.log": "176bf02129c44ab72424615b6edde9e3b84b050797bcdd4f54d2bccddd9a73d4",
+        "launch.log": "1f327a5996f8a0fe5707db9613d68b55bb11809f584d324f08352c57e3476756",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 10,
+       "name": "refine-d4-j10.results",
+       "exit": 0,
+       "wall_s": 19150,
+       "production_s": 19004.9,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "049676f7df333ae514a1294136fb61c7019e064f2326c1f9d26a8bb3d3822fde",
+        "list.txt": "b3fcee11435bf541553cdb576b30e8da5eefc3d84571667adef050db6c3b634c",
+        "bundle.txt": "f215e76d27fbfc497dbfcc8ebd6230c99e242a13987c4678f7d8612b5986f37d",
+        "state.txt.xz": "37cb67428b83137bd2b1cfc4a57b310dec260f287874be0d2939139680ab7098",
+        "results.txt.xz": "0448632153d998b2f171cd5344e53c5acc01132f874cbea0f017c01f3bacb768",
+        "run.log": "226e5bcf4aca566e6b5f6ad650a370dfd8a6f9ea1cd8a04c2d24a59dc0d11e0f",
+        "launch.log": "b87ca8afb8c3c96347d1298306536d1f71259eb29e475885995200b89c92cd74",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 11,
+       "name": "refine-d4-j11.results",
+       "exit": 0,
+       "wall_s": 18911,
+       "production_s": 18816.7,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "f2f4caf8fe1c980c1e3acec462c831839450b346654827634c65d90631f82435",
+        "list.txt": "e851e0788cff69578a53d72144bff63e21c3bdd91dfc1171e0f2c71a7a5505a2",
+        "bundle.txt": "be19665e03bd92c08cb2cf53656ed4a784352fe391e4fcf4eea857e8260e0a0a",
+        "state.txt.xz": "9738a63afe0134572bd30a00a895184ead2ec8326b63294b8e702bb69698a28b",
+        "results.txt.xz": "7078f200d7247a34214751fa3b25a073c5e7f008cd0347f98a66dff0be3c6c09",
+        "run.log": "d0326458b5ecc0b00e96d48fc64a7bf12e48d356e5268c8ea4dea1ea966fe9f0",
+        "launch.log": "37d89b73625da2faf3494ef903f01a29530fd4e66c1f674a30bdfadb96ab57ec",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 12,
+       "name": "refine-d4-j12.results",
+       "exit": 0,
+       "wall_s": 19194,
+       "production_s": 19098.5,
+       "selftest_pass": 1023,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 16368,
+       "files": {
+        "settings.txt": "353e21ba3d8908e4e194a04a95b81f7ee92b37ba62749490181e8ea46ab0061e",
+        "list.txt": "72a76e62709d11a3f7784dc5315bf6716f758aeec3c1b0b289fc4064efeb0495",
+        "bundle.txt": "8346875be616f6172d8b7222fda85b8b55d2790210c848163316ca05f8d89bb4",
+        "state.txt.xz": "91c3a1f6b2b911b8f3c8fbeebcb820aba06454225b150ef1422bec47b607f927",
+        "results.txt.xz": "e9a4c21c5b110dab667e23ad73c9dbfb1cca85df151fd997790aede2fdfa59fc",
+        "run.log": "f087f27385a24cf925b3c5aa5aff7e6207ddc3cf4d2fbf59cf948f78ecb73811",
+        "launch.log": "b47a98d9fb5766774c8aaf63f737c5c3b81bba23c8d6fcba1fd498e0eeb2e2e1",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 13,
+       "name": "refine-d4-j13.results",
+       "exit": 0,
+       "wall_s": 19148,
+       "production_s": 19034.2,
+       "selftest_pass": 1028,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16448,
+       "files": {
+        "settings.txt": "a0517f412fb82baa0fa714618a3532042679f344fd5990b02b3662de21aa6a00",
+        "list.txt": "93bb6fd1f0b119099c53d7df53a8eb099e8a695d09d32cf62e9c8ad87530be85",
+        "bundle.txt": "bcac551f2c61143fdbdbce60e24e73dafd14c60a065b9cd1fe8082e28dd888fa",
+        "state.txt.xz": "86306403106719bebbe7ff2cafcb8935ed3b87a4e884015c08f136b3719348d5",
+        "results.txt.xz": "4086a08caf969ca1c6859b73363ee4a250305cd786462349ced152169f6a1f77",
+        "run.log": "015451acc2031ee5b46333507d60a4e5055f14ec76f4138e267cc137da071d03",
+        "launch.log": "cd3167c54357aa61ddeede08d1858892fa6d7df0f57b99ac494e8fdbed50d016",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 14,
+       "name": "refine-d4-j14.results",
+       "exit": 0,
+       "wall_s": 19032,
+       "production_s": 18895.8,
+       "selftest_pass": 1022,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 16352,
+       "files": {
+        "settings.txt": "9208bfd8668a3a00798df2f9764fd40d49d00cf0ad04628eaf5ef07fdb4687a8",
+        "list.txt": "5ae30cf6e55babcc5b3abe64f1be6610c31e1c31579529ced0460418a05df131",
+        "bundle.txt": "103f65fc8912a6adfd4aa29c17427d4f1e122ad8c91268339fd37c6e8c118729",
+        "state.txt.xz": "a6b4035bc4ec96d45e7f8fb80f9ad00b1917210e9ba4c2c4ff0bb28583ce806d",
+        "results.txt.xz": "c49dfc2068b1975c3384a1029b8847c9c0abf06e4ddf1df0f0ed5d6bb45a92bd",
+        "run.log": "f293792d82ff7a358f76fb97a61cdc7cc56c323c1c3fb23bd11fd12f375e8de1",
+        "launch.log": "1c924749e53d75cf54a6bbd548593ad537cc87317795a96ab7595ed6d0dc7978",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 15332,
+     "coverage": {
+      "units": 15332,
+      "sha256": "da4dbe94258b2932c90f352096bdb89505c136dfbe99997e70ab2c2f463a0681"
+     },
+     "classes": 245392,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       15332
+      ]
+     ],
+     "samples": 64277626714304,
+     "device_s": 281141.55519,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 16239.218780540694,
+       "dof": 15332,
+       "p": 1.8303895705359445e-07,
+       "max_z": 4.973901200455617,
+       "p_bonferroni": 0.010060668497199238,
+       "worst": [
+        {
+         "position": 44045,
+         "z": -4.973901200455617
+        },
+        {
+         "position": 49261,
+         "z": 4.247430097751224
+        },
+        {
+         "position": 31097,
+         "z": 4.114592172110974
+        },
+        {
+         "position": 17971,
+         "z": 3.809250141394688
+        },
+        {
+         "position": 49638,
+         "z": 3.7173021873386127
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 15457.19772355222,
+        "p": 0.23674007183214527,
+        "p_lower": 0.7632599281678547,
+        "max_u": 4.422145060820898,
+        "p_bonferroni": 0.14983320659364455,
+        "sum_Ez2": 16143.219827809251,
+        "nu_min": 18.437366431418994,
+        "nu_median": 41.33401803099949,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 8826,
+          "sum_u2": 8877.351164709795,
+          "p": 0.347982978373476,
+          "p_lower": 0.652017021626524
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 6503,
+          "sum_u2": 6578.757380329521,
+          "p": 0.25220698115406864,
+          "p_lower": 0.7477930188459314
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 3,
+          "sum_u2": 1.0891785130719647,
+          "p": 0.7796870551463692,
+          "p_lower": 0.22031294485363082
+         }
+        ],
+        "worst": [
+         {
+          "position": 44045,
+          "z": -4.973901200455617,
+          "nu": 45.58509545505592,
+          "u": -4.422145060820898
+         },
+         {
+          "position": 49261,
+          "z": 4.247430097751224,
+          "nu": 38.06995096205393,
+          "u": 3.8184969117005254
+         },
+         {
+          "position": 31097,
+          "z": 4.114592172110974,
+          "nu": 45.17589516036018,
+          "u": 3.7715158807848184
+         },
+         {
+          "position": 17971,
+          "z": 3.809250141394688,
+          "nu": 41.56163449038789,
+          "u": 3.5072692302110795
+         },
+         {
+          "position": 43458,
+          "z": -3.6458762784863974,
+          "nu": 45.61829447408953,
+          "u": -3.3971770048251084
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 16247.328603315378,
+       "dof": 15332,
+       "p": 1.4458776595350117e-07,
+       "max_z": 4.976685734690826,
+       "p_bonferroni": 0.009917076331101752,
+       "worst": [
+        {
+         "position": 49261,
+         "z": 4.976685734690826
+        },
+        {
+         "position": 44045,
+         "z": -4.393100233318502
+        },
+        {
+         "position": 31097,
+         "z": 4.378649148154642
+        },
+        {
+         "position": 50125,
+         "z": -4.319550050788561
+        },
+        {
+         "position": 51290,
+         "z": 4.054243991062982
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 15453.583036474844,
+        "p": 0.2431217451166322,
+        "p_lower": 0.7568782548833678,
+        "max_u": 4.39789207895125,
+        "p_bonferroni": 0.16758995865038886,
+        "sum_Ez2": 16142.678583000374,
+        "nu_min": 18.324167785504642,
+        "nu_median": 41.3464066832319,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 8829,
+          "sum_u2": 8782.128062667864,
+          "p": 0.6362063531276239,
+          "p_lower": 0.3637936468723762
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 6502,
+          "sum_u2": 6670.674031295918,
+          "p": 0.07045984676373049,
+          "p_lower": 0.9295401532362695
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 1,
+          "sum_u2": 0.7809425110435125,
+          "p": 0.37685304134390074,
+          "p_lower": 0.6231469586560993
+         }
+        ],
+        "worst": [
+         {
+          "position": 49261,
+          "z": 4.976685734690826,
+          "nu": 42.990021260595526,
+          "u": 4.39789207895125
+         },
+         {
+          "position": 44045,
+          "z": -4.393100233318502,
+          "nu": 44.191067630503504,
+          "u": -3.979780752490206
+         },
+         {
+          "position": 31097,
+          "z": 4.378649148154642,
+          "nu": 43.228130116941735,
+          "u": 3.961254159095139
+         },
+         {
+          "position": 50125,
+          "z": -4.319550050788561,
+          "nu": 45.58810446756871,
+          "u": -3.9337991564347865
+         },
+         {
+          "position": 17971,
+          "z": 3.973237518400583,
+          "nu": 43.83233819588908,
+          "u": 3.6515646617139694
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-24T21:25:15Z",
+     "forced": false,
+     "warnings": [],
+     "note": "new samples of the keys of d4 in their most reduced form, aimed at halving the errors of d4 and of its gauge differences"
+    }
+   ],
+   "totals": {
+    "units": 63143,
+    "units_sampled": 63143,
+    "runs": 7,
+    "replicas": [
+     [
+      32,
+      46080
+     ],
+     [
+      48,
+      8222
+     ],
+     [
+      64,
+      6086
+     ],
+     [
+      96,
+      1579
+     ],
+     [
+      112,
+      1033
+     ],
+     [
+      128,
+      143
+     ]
+    ],
+    "samples": 92526043064464,
+    "device_s": 427909.592142,
+    "nbad": 1
+   },
+   "opened_utc": "2026-11-07T14:16:53Z"
+  },
+  "d3": {
+   "kind": "d3",
+   "accepts": [
+    "d3"
+   ],
+   "list": {
+    "file": "inputs/d3.txt.xz",
+    "sha256": "8d61ad2264aa0880543d595b74b40866bf9be7f30b003d4d7cfb49a0250d37ac",
+    "sha256_source": "ef4f3b6a0d0dfdd48f327f3bc7478f4c27ccfa94db6adc75c3db607092e5ba95",
+    "units": 2030,
+    "from": "rbar-d4trop-gpu-prod-2026-11-04/data/d3.txt (d3plan.py: the d3 integrals after the leaf integration, unit ids 3000000 + d3 id)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "created_utc": "2026-11-04T22:56:23Z",
+    "cpu_package": {
+     "name": "rbar-d4leaf-cpu-2026-11-04",
+     "sha256": "a82d8714e409957575f8843f626a54c3d1309bc88e6fec62a40f0879ab231327"
+    },
+    "files": {
+     "d3/onept.txt": "e66ad52fc84bbc0324e8e93cb97b794af1710eb73c54e116670ffc5efa496491",
+     "d3/plan.txt": "74e513dd48c310d7ab4e4cc0c930ea0e59c01971d1cf4be2044eff90062f1863",
+     "d4/leaf.bin": "7972cdefd01749b610f7593520517028ef685d049b872518b35090b6ac8dcc5c",
+     "d4/onept.txt": "97c1b33dbe6ce4aec656d8b79fc5a6edb369a8a975d2260cd9be99a3e126e5bd",
+     "d4/plan.txt": "324a2955a99696f96b77bbbf19dc015ad27807e21807f835dc3ee45cc03312a1",
+     "MANIFEST": "520913d58102bd84c06e3506ca45f73f90b3a4595464263de68cf1a520dd214d"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 2030,
+     "sha256": "7255f9dcba45e7efb400b2f3271e6651c84a01bebd20b9d60ce0bb34b0cddc57"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 2030,
+     "sha256": "400fea5bee3234ab5de0bcabd94b44bdf3fc78a7c4a7a5efc7f607ce0f868215"
+    }
+   ],
+   "inputs": {
+    "units": {
+     "file": "inputs/d3-units.json.xz",
+     "sha256": "6a857a496ca5d692555b9d8e1568eb68ff6c762ed043d67d3046454b74108c23",
+     "sha256_source": "0168d5d23dd59f5fdba6aacc781d9be6430d041f350d720c8985fb50fd2132ee",
+     "from": "rbar-d4trop-gpu-prod-2026-11-04/asm/d3-units.json (leafplan_d3.py: idbase 3000000; per d3 integral of the manifests its leaf-reduced key or 'det', its unit, cls, points, core and leaf tables; the units)"
+    },
+    "exact": {
+     "file": "inputs/exact-sunset-d3.txt.xz",
+     "sha256": "5a7067280fae5b49db3980c4cda41b676fd946f4753530cc30a3a25b16ab9b67",
+     "sha256_source": "d38c515e5c94ebd51529b898f6c4bab90fdb070e9a6677abf8e6fb7b2150170a",
+     "from": "integrators/waves: waves-jobs.py sunset, rebar-integrate.waves-sunset at two resolutions (A: -P 60 -f 8, B: -P 40 -f 6, one thread), waves-exact.py",
+     "about": "the exact values of the triangles with a sunset (README, 'Exact values')"
+    }
+   },
+   "onept": {
+    "h025": {
+     "file": "onept-h025.txt.xz",
+     "sha256": "272f638b1ec8134068161955d01741618e90f925b76eea7b0140dbce903311e8",
+     "sha256_source": "e66ad52fc84bbc0324e8e93cb97b794af1710eb73c54e116670ffc5efa496491",
+     "ids": 2262,
+     "kernel_sha256_prefix": "b6d86d4b00ae9b69a9de5e5f",
+     "present": true,
+     "from": "the production bundle's d3/onept.txt (rbar-d4trop-gpu-prod-2026-11-04/out-d3-j0/bundle/tree/leafbundle-d4leaf-q24/d3/onept.txt: leafbuild --det over leafplan-d3.txt's 2262 D lines on d4's leaf tables, q 24, kernel table s3-h025.bin; ids 3000000 + d3 integral id), copied on 2026-11-11"
+    }
+   },
+   "tablecorr": {
+    "file": "data/d3-gpu-table.txt.xz",
+    "sha256": "e92ed8e495fe2b5109351cd531ddafdea3bbc863b4187b27268d3ae8eef77f67",
+    "key": "integral",
+    "from": "instanton/data/d3-gpu-table.txt.xz: the published kernel-table run of d3, per INTEGRAL (8 replicas on the four kernel tables; check L18); valid for any estimate of the same integral on the h = 0.025 table, hence for the leaf-reduced units and the one-point quadrature"
+   },
+   "assembly": {
+    "rel_leaf": 4.2e-06,
+    "minreps": 2,
+    "d2": "generated/d2-d3.json",
+    "replace": [
+     "w1s",
+     "w1"
+    ],
+    "symmetry_zero": true,
+    "exact": true,
+    "cured": [
+     "d3-rsurr2"
+    ]
+   },
+   "contributions": [
+    {
+     "id": "20261105-d3-seed1001",
+     "seed": 1001,
+     "first": 0,
+     "reps": 32,
+     "part_label": "d3",
+     "scale": "1",
+     "njobs": 2,
+     "package": {
+      "name": "rbar-d4trop-gpu-prod-2026-11-04",
+      "sha256": "978760a2cbf53d47fadcd122d83920bff0b9ba8ad70c2757c68191c4ebc3f7c9"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "out-d3-j0",
+       "exit": 0,
+       "wall_s": 3243,
+       "production_s": 3186.4,
+       "selftest_pass": 1055,
+       "selftest_fail": 0,
+       "refcheck_pass": 67,
+       "refcheck_fail": 0,
+       "classes": 33760,
+       "files": {
+        "settings.txt": "bac874a7e35083993093d29ca7b987f8e4fc83fce735b0b2bd76eda25823891e",
+        "list.txt": "5b8b71770ee3ee02899e6c7fb840f2d7b344c3e31d005131c2f73b6d05d2998e",
+        "bundle.txt": "1ae7fbad263e8a4fce5695a2382d523799a4b0a9b87e542d97ded7b84cfb888e",
+        "state.txt.xz": "f70c20bf371facaac48631fb8f6903a0de492b28f1147efc96f347a33bb35af3",
+        "results.txt.xz": "b0e36de44c9a5b62d12650a9e78d02a2e5a0eb17db4f51957d5a6795c381d8e1",
+        "run.log": "104015bae1e538b97cbc4e69c16985f70f7426ae789c65dcfbcbe785fa98f1da",
+        "launch.log": "7cb60a8db4bf36acde9ce8e404c2abf5cf32a366bc75ffba7bc56ffee326a978"
+       }
+      },
+      {
+       "job": 1,
+       "name": "out-d3-j1",
+       "exit": 0,
+       "wall_s": 3240,
+       "production_s": 3185.4,
+       "selftest_pass": 1041,
+       "selftest_fail": 0,
+       "refcheck_pass": 68,
+       "refcheck_fail": 0,
+       "classes": 33312,
+       "files": {
+        "settings.txt": "4896d32b519792c20b191e4b05e79d8ede1236cf994b1fa075be55413865e900",
+        "list.txt": "ebe0dd0f22aa147ad777ede0922e0aaf484c45d239ca467fe8d1a4eccc6bed80",
+        "bundle.txt": "81b57ea7a8877589e02e7c5f5f9a68ef6a20203f29f0ae48d9dccf444d8c92cb",
+        "state.txt.xz": "af84b60dbc2be9ee2ffe0c24aacdbfbdf0630fffdfef607249a2e4b2601a20f5",
+        "results.txt.xz": "72459bf5957a7c699823b59ebe1dca1afb053c8eef0fa9282e8121ab2188faae",
+        "run.log": "2caa1875eb0da034357af245b95500bed8515be9cb00c7ffd9fcaab0b23dc5cb",
+        "launch.log": "64765f4b7e2275ef48b8c94090b3f7ef98a4465f2ad0b834b352c19d31b4398f"
+       }
+      }
+     ],
+     "units": 2030,
+     "coverage": "all",
+     "classes": 67072,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       32,
+       2030
+      ]
+     ],
+     "samples": 1918959723680,
+     "device_s": 6226.162469,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-07T14:40:04Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the H200 production of 2026-11-05, part d3"
+    },
+    {
+     "id": "20261118-d3-seed70001",
+     "seed": 70001,
+     "first": 32,
+     "reps": 16,
+     "part_label": "d3",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-d3eta-gpu-2026-11-18",
+      "sha256": "959f2fbf9ba57aa27e3c8ee46588effca1203a591644c74d4aabb8f25ce6df42"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d3eta-j0.results",
+       "exit": 0,
+       "wall_s": 4734,
+       "production_s": 4615.7,
+       "selftest_pass": 218,
+       "selftest_fail": 0,
+       "refcheck_pass": 18,
+       "refcheck_fail": 0,
+       "classes": 3488,
+       "files": {
+        "settings.txt": "f9f62f9899e83a5bd1034dab5389c3a021f3b28bf24035c214252a52dad362db",
+        "list.txt": "a44e61fef564c7de0b636ff775ba13f826d2ac21567de59ce94627a3a3790523",
+        "bundle.txt": "3e86887be888f020ed0942474d4baeaded8ee6fc4811d5fff0e38b06e91bcfd6",
+        "state.txt.xz": "682756cb5c2f7296ca44c40145315437ac28d40d7b388a7b7c3f54f178808fcb",
+        "results.txt.xz": "b2ab7cae1dab6b5d8f781f324b5454eba6784598839c9080330438af5722444a",
+        "run.log": "f05f9f467ec590b1183d172ba84c5079d0f0cc67c28e600544b8920bcb1ab626",
+        "launch.log": "933bd0bf7c64cf7ad1ab042ae50cbfe9fbf5635ef8f92c1ead87edd8003be8de",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d3eta-j1.results",
+       "exit": 0,
+       "wall_s": 4709,
+       "production_s": 4596.7,
+       "selftest_pass": 220,
+       "selftest_fail": 0,
+       "refcheck_pass": 18,
+       "refcheck_fail": 0,
+       "classes": 3520,
+       "files": {
+        "settings.txt": "87a010c032b46b294974e94a6a38f2cc047446d95aff8331ed7d6fbab47934f9",
+        "list.txt": "b55bfefdeb60612417a8a7862ee6b1a796598639cbf361e1967577a35f5efceb",
+        "bundle.txt": "0434af7864807684070ac2a14a614782c697343336d4c37b3bc93fffbcbced90",
+        "state.txt.xz": "347af6fd5a1c3c755cce640410d3554835411848ea48ae0bbbd12bfec13578f5",
+        "results.txt.xz": "4a328dcfa8a38e5438e8929b640e4770d46db74ea753d5720ceac43957672c04",
+        "run.log": "502c9855b955cf47ccfc05b9d004c1e087b3031a6e80fb1cea9e831035f561ed",
+        "launch.log": "7b79d5625d50c7a34af50f2d8d6f3ea652c90102f953580fb68797cb110da92e",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 2,
+       "name": "d3eta-j2.results",
+       "exit": 0,
+       "wall_s": 4726,
+       "production_s": 4607.1,
+       "selftest_pass": 222,
+       "selftest_fail": 0,
+       "refcheck_pass": 18,
+       "refcheck_fail": 0,
+       "classes": 3552,
+       "files": {
+        "settings.txt": "6eeb742bec57c7f61ba9d50e70f3721ba604a7cadd7af053eae5d4e49e43d148",
+        "list.txt": "fe7c09b7d248518ad7a60f0dfb1e039202efe9a3d3f7c8082b6f8fcd0e24f933",
+        "bundle.txt": "eb82b8816c79cc8fed960ae100af94cd296103232b9088fcc8b011cb568339c8",
+        "state.txt.xz": "4026f38881ccce2dcdf21e064800315a2d34d636d4a7cc80f54dc74c6b21254d",
+        "results.txt.xz": "9eddd6f9e9657b98c328cb1bd7dcb84b89feaff24b286302f6847df62bc59808",
+        "run.log": "6cf5c864faa704594c0ac8744e60c19961355275d82642954e22679cfceae1cd",
+        "launch.log": "7cb6c7526d7d3fb5020cf35e01207e8510f6861216d4ed1789ca4d1b648f6e0d",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 3,
+       "name": "d3eta-j3.results",
+       "exit": 0,
+       "wall_s": 4662,
+       "production_s": 4584.8,
+       "selftest_pass": 219,
+       "selftest_fail": 0,
+       "refcheck_pass": 18,
+       "refcheck_fail": 0,
+       "classes": 3504,
+       "files": {
+        "settings.txt": "b85b581181df60fcf7908a90cf2531b3a5c349526d0364a031dd57d440f7b456",
+        "list.txt": "f33b736e76bfa7a085965f86801300b694fe36ad55bc9027e858b8977a6dea12",
+        "bundle.txt": "2bcf4e6d0077c910ac7042ebcccc80b1f195d9858d5389053968ecde4728cef9",
+        "state.txt.xz": "c124e3044c79a29508b2c5c3772e84f369eb31d1c88523efeacfda8c95356f7c",
+        "results.txt.xz": "9d7b35f734fdbb6c95a1e7365b2f8afbd29c489465aae615befd1b4bf4e44bef",
+        "run.log": "a76b8294ea7727289e023fb2d490e4a583d041cea42b8a36c293c0280f9960f1",
+        "launch.log": "b215c3c532cb2d9004ea8de5d67cb7c250e92f6d78f292466894c0bd85ecc26b",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 877,
+     "coverage": {
+      "units": 877,
+      "sha256": "ab84d94560de502d7994bbd21be16061cc4c91010e1afbd8a64060140d4bfd65"
+     },
+     "classes": 14064,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       877
+      ]
+     ],
+     "samples": 5670297256272,
+     "device_s": 18346.479651,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 927.9014904869639,
+       "dof": 877,
+       "p": 0.11343038389256256,
+       "max_z": 4.012014291658317,
+       "p_bonferroni": 0.052797903338112226,
+       "worst": [
+        {
+         "position": 1871,
+         "z": 4.012014291658317
+        },
+        {
+         "position": 1875,
+         "z": 3.157366246587372
+        },
+        {
+         "position": 1815,
+         "z": 3.1560773620641016
+        },
+        {
+         "position": 1033,
+         "z": 3.0952386830967664
+        },
+        {
+         "position": 955,
+         "z": -2.9850604743786913
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 876.8220827557199,
+        "p": 0.4953441017927114,
+        "p_lower": 0.5046558982072886,
+        "max_u": 3.6491926480810575,
+        "p_bonferroni": 0.23070868394010402,
+        "sum_Ez2": 930.6790787540999,
+        "nu_min": 15.288333883104993,
+        "nu_median": 38.048781069216005,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 447,
+          "sum_u2": 433.32718407568376,
+          "p": 0.6699149940733371,
+          "p_lower": 0.33008500592666296
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 338,
+          "sum_u2": 351.1931635115095,
+          "p": 0.2992579666807069,
+          "p_lower": 0.7007420333192931
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 92,
+          "sum_u2": 92.30173516852783,
+          "p": 0.47154793076314383,
+          "p_lower": 0.5284520692368562
+         }
+        ],
+        "worst": [
+         {
+          "position": 1871,
+          "z": 4.012014291658317,
+          "nu": 39.141020830225266,
+          "u": 3.6491926480810575
+         },
+         {
+          "position": 1815,
+          "z": 3.1560773620641016,
+          "nu": 45.778346265124455,
+          "u": 2.9859995662679397
+         },
+         {
+          "position": 1875,
+          "z": 3.157366246587372,
+          "nu": 37.70323420350507,
+          "u": 2.9548347765728886
+         },
+         {
+          "position": 1033,
+          "z": 3.0952386830967664,
+          "nu": 40.17163918122102,
+          "u": 2.9134231725512247
+         },
+         {
+          "position": 955,
+          "z": -2.9850604743786913,
+          "nu": 43.961981914922326,
+          "u": -2.8325372561433984
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 912.555740026228,
+       "dof": 877,
+       "p": 0.19665452746441014,
+       "max_z": 3.4089609311128855,
+       "p_bonferroni": 0.5718988744733576,
+       "worst": [
+        {
+         "position": 1757,
+         "z": 3.4089609311128855
+        },
+        {
+         "position": 1033,
+         "z": 3.0953605171202363
+        },
+        {
+         "position": 1875,
+         "z": 3.093082734785943
+        },
+        {
+         "position": 1871,
+         "z": 3.0917443389712975
+        },
+        {
+         "position": 1012,
+         "z": -2.922216548798304
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 865.0738619868719,
+        "p": 0.6064690848832823,
+        "p_lower": 0.3935309151167176,
+        "max_u": 3.167210015150407,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 930.7068944689909,
+        "nu_min": 15.326345491728985,
+        "nu_median": 37.93837710266356,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 443,
+          "sum_u2": 435.6295951926048,
+          "p": 0.5896207698734992,
+          "p_lower": 0.41037923012650085
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 340,
+          "sum_u2": 351.416919290885,
+          "p": 0.3232928621990005,
+          "p_lower": 0.6767071378009994
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 94,
+          "sum_u2": 78.0273475033816,
+          "p": 0.8827729899710488,
+          "p_lower": 0.11722701002895118
+         }
+        ],
+        "worst": [
+         {
+          "position": 1757,
+          "z": 3.4089609311128855,
+          "nu": 38.6077173134666,
+          "u": 3.167210015150407
+         },
+         {
+          "position": 1033,
+          "z": 3.0953605171202363,
+          "nu": 43.89615920574159,
+          "u": 2.927457625402462
+         },
+         {
+          "position": 1871,
+          "z": 3.0917443389712975,
+          "nu": 38.83597864367537,
+          "u": 2.9048979738400336
+         },
+         {
+          "position": 1875,
+          "z": 3.093082734785943,
+          "nu": 36.25545066603727,
+          "u": 2.894234964908474
+         },
+         {
+          "position": 1012,
+          "z": -2.922216548798304,
+          "nu": 32.50697860147233,
+          "u": -2.7328909535616583
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-19T02:53:35Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the eta-targeted run of d3"
+    },
+    {
+     "id": "20261120-d3-seed93001",
+     "seed": 93001,
+     "first": 48,
+     "reps": 16,
+     "part_label": "d3",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-d3gdiff-gpu-2026-11-20",
+      "sha256": "f09e8716bc7e55c5ee7f30ab92d62fbc9d867abe8e1950e25b23fb7668c87cb5"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d3gdiff-d3-j0.results",
+       "exit": 0,
+       "wall_s": 17942,
+       "production_s": 17819.8,
+       "selftest_pass": 159,
+       "selftest_fail": 0,
+       "refcheck_pass": 14,
+       "refcheck_fail": 0,
+       "classes": 2544,
+       "files": {
+        "settings.txt": "2c29abbacbd4642f2f1baae7b151730cca9bc4b0247c266bc48e2c5298dee7ef",
+        "list.txt": "870a848a1b402adcf9349ab5c4bbdf4943e9d2f9f7387b30363765947635bd14",
+        "bundle.txt": "a40bae25d8e94eb727e4fa7893c997cc97458429787775af048594f0cf575815",
+        "state.txt.xz": "f64b7624f61c41ab110f38001f0729616e65ad172017294129af7f191e50bc9e",
+        "results.txt.xz": "551f9e46c12c22bdaba418df102b8147651469ab4c3a215458e57d17398306a3",
+        "run.log": "12f20242950ae96309d021e0d3a7aa03a131cb2a097a6e734cff0186986c9225",
+        "launch.log": "29655964706480b8a7b123fb845328d611711afcf2159bc1fa2997f04f61f532",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 1,
+       "name": "d3gdiff-d3-j1.results",
+       "exit": 0,
+       "wall_s": 17787,
+       "production_s": 17708.4,
+       "selftest_pass": 157,
+       "selftest_fail": 0,
+       "refcheck_pass": 14,
+       "refcheck_fail": 0,
+       "classes": 2512,
+       "files": {
+        "settings.txt": "6a1c02120efcd95ed3469a804581f08ec4244da5d07375faa597f44b0b53d5b6",
+        "list.txt": "003d6af6a5256216db0decd0405d9b43b8672198d8cdbfabe0b7516e5531ca16",
+        "bundle.txt": "42480383436c099f2b264b028af3eee9795b9ccdb43ba5fe0f8c75bb031908f7",
+        "state.txt.xz": "6016d99dca90026914fca85255ec6404c89f217fa038f4e8d7b172a2c3356d34",
+        "results.txt.xz": "f6008bbbc05bb0c3c79935a8bba24a1ad3b7ac7564751346f3bfb71c857dd48d",
+        "run.log": "08b6c8ea447e9176e97183eb41b760af967f6b8edf8f71b204154ecd1fa1ff8b",
+        "launch.log": "456fe0ec689fb30c4ab6792c8eb590b4c702db071eb7f6f77bee9466174cb987",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 2,
+       "name": "d3gdiff-d3-j2.results",
+       "exit": 0,
+       "wall_s": 17830,
+       "production_s": 17756.8,
+       "selftest_pass": 157,
+       "selftest_fail": 0,
+       "refcheck_pass": 14,
+       "refcheck_fail": 0,
+       "classes": 2512,
+       "files": {
+        "settings.txt": "560cc97e6c4fc13c5fce85ddd24173b8382d817c3c88e6e4d24e22abbb77a0e6",
+        "list.txt": "db7622aa3b605eeadef6fb442db18c240caa4fe1e76d5e28a1012995ffad8860",
+        "bundle.txt": "d6cb2f7da475b6ecb37eff20282501f8fee2d026c86ab2c760f22f4c3de1734f",
+        "state.txt.xz": "e11300a97eab119d36aeac386a497a3a381ac2d618963e43d4fad2434983276e",
+        "results.txt.xz": "710b3afabe2a6bfb8be26c056ccca80ef7c90f271b3f7a0e6bbbbcf61bfa7261",
+        "run.log": "eaecd40d1b65367fda2c571ed9cf088a6d9d5877effa379604d2f937fd15ef91",
+        "launch.log": "bbcf16d789401e62214e0a7080f4ec6e2df676ec549413e8e78662b5e5d8ffa6",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      },
+      {
+       "job": 3,
+       "name": "d3gdiff-d3-j3.results",
+       "exit": 0,
+       "wall_s": 17824,
+       "production_s": 17744.5,
+       "selftest_pass": 157,
+       "selftest_fail": 0,
+       "refcheck_pass": 13,
+       "refcheck_fail": 0,
+       "classes": 2512,
+       "files": {
+        "settings.txt": "67f4b94d11e0d08daaf415def09379d55e69b95457795005681bf1eaf53df6cc",
+        "list.txt": "e2c91474ad7799d86e6a6c5088a48371565d9e9f480de307046b980403c248b4",
+        "bundle.txt": "278bcc7f2d3870af9f099a3d2e2290d0bf74b1f65c3235a02cb53910e646605f",
+        "state.txt.xz": "d50eb94a15178e736e7d0b5e1b9e0788f20658d0798ec73f1c782edc561aa5a5",
+        "results.txt.xz": "47f293973f14feeb3ce9b0cd36fdc27c827440cb780aa85307d3f0edbfa71e97",
+        "run.log": "8898446cca70fa225b4ef0d2fe253509e52427e2c9ba6e989c53bae7b1a12406",
+        "launch.log": "27b2d62be6e5acfcca6b5eeacbf4f9b688d8de12c2c6a7994eac669fc3ebdc5d",
+        "onept.SHA256SUMS": "4bca25bd8a823f75f313421bbcc7e43b924d03ad6e0ba01c70c122fc4b300276"
+       }
+      }
+     ],
+     "units": 628,
+     "coverage": {
+      "units": 628,
+      "sha256": "f951f07488e267fed26c97118653e1fa0502123ab5a516929ec631d304f7ff88"
+     },
+     "classes": 10080,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       628
+      ]
+     ],
+     "samples": 28093970077264,
+     "device_s": 70908.540959,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 653.4199976883992,
+       "dof": 628,
+       "p": 0.23374742811844013,
+       "max_z": 3.8181923776582747,
+       "p_bonferroni": 0.08442397386198829,
+       "worst": [
+        {
+         "position": 1429,
+         "z": 3.8181923776582747
+        },
+        {
+         "position": 635,
+         "z": 2.9984567215580387
+        },
+        {
+         "position": 242,
+         "z": -2.963676108906692
+        },
+        {
+         "position": 1456,
+         "z": -2.7957979238101767
+        },
+        {
+         "position": 183,
+         "z": 2.7140462403405508
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 620.3720225802741,
+        "p": 0.5781965202960586,
+        "p_lower": 0.42180347970394133,
+        "max_u": 3.309529951527349,
+        "p_bonferroni": 0.5868833752491277,
+        "sum_Ez2": 664.650621377914,
+        "nu_min": 17.55145167470576,
+        "nu_median": 39.82842465510289,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 226,
+          "sum_u2": 219.71980338453199,
+          "p": 0.6051652598442812,
+          "p_lower": 0.39483474015571884
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 399,
+          "sum_u2": 398.77177665102965,
+          "p": 0.49380740789396615,
+          "p_lower": 0.5061925921060338
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 3,
+          "sum_u2": 1.8804425447129542,
+          "p": 0.5975880816105098,
+          "p_lower": 0.4024119183894902
+         }
+        ],
+        "worst": [
+         {
+          "position": 1429,
+          "z": 3.8181923776582747,
+          "nu": 22.070275885360434,
+          "u": 3.309529951527349
+         },
+         {
+          "position": 635,
+          "z": 2.9984567215580387,
+          "nu": 45.968134736341725,
+          "u": 2.8502809115935355
+         },
+         {
+          "position": 242,
+          "z": -2.963676108906692,
+          "nu": 51.44652572591326,
+          "u": -2.834063971799731
+         },
+         {
+          "position": 1456,
+          "z": -2.7957979238101767,
+          "nu": 45.68253882881688,
+          "u": -2.671691408987021
+         },
+         {
+          "position": 183,
+          "z": 2.7140462403405508,
+          "nu": 57.3197777330335,
+          "u": 2.6211026269795425
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 626.0448177682727,
+       "dof": 628,
+       "p": 0.5145217230502377,
+       "max_z": 3.363200925183138,
+       "p_bonferroni": 0.4838379930364224,
+       "worst": [
+        {
+         "position": 1429,
+         "z": 3.363200925183138
+        },
+        {
+         "position": 1456,
+         "z": -2.674730582263269
+        },
+        {
+         "position": 2007,
+         "z": 2.5994383332378423
+        },
+        {
+         "position": 1079,
+         "z": -2.584313734188337
+        },
+        {
+         "position": 1920,
+         "z": 2.548728889002884
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 596.985967926997,
+        "p": 0.808138248165698,
+        "p_lower": 0.191861751834302,
+        "max_u": 3.022425486535231,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 664.8841146982141,
+        "nu_min": 17.531412394312444,
+        "nu_median": 39.55610151066157,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 225,
+          "sum_u2": 203.0678722863681,
+          "p": 0.8503269901681655,
+          "p_lower": 0.14967300983183449
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 400,
+          "sum_u2": 392.48034504440403,
+          "p": 0.596359133684145,
+          "p_lower": 0.403640866315855
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 3,
+          "sum_u2": 1.4377505962246984,
+          "p": 0.6967101257876922,
+          "p_lower": 0.30328987421230774
+         }
+        ],
+        "worst": [
+         {
+          "position": 1429,
+          "z": 3.363200925183138,
+          "nu": 24.746768765629742,
+          "u": 3.022425486535231
+         },
+         {
+          "position": 1456,
+          "z": -2.674730582263269,
+          "nu": 45.52207271854096,
+          "u": -2.563796264795756
+         },
+         {
+          "position": 1079,
+          "z": -2.584313734188337,
+          "nu": 48.33442161918653,
+          "u": -2.4883967365537183
+         },
+         {
+          "position": 2007,
+          "z": 2.5994383332378423,
+          "nu": 38.051117640735555,
+          "u": 2.4778591779543504
+         },
+         {
+          "position": 1920,
+          "z": 2.548728889002884,
+          "nu": 46.12888299018115,
+          "u": 2.4520798705008175
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-20T18:55:22Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the run aimed at the gauge difference of d3(eta): units of d3, replicas 48..63"
+    }
+   ],
+   "totals": {
+    "units": 2030,
+    "units_sampled": 2030,
+    "runs": 3,
+    "replicas": [
+     [
+      32,
+      1013
+     ],
+     [
+      48,
+      529
+     ],
+     [
+      64,
+      488
+     ]
+    ],
+    "samples": 35683227057216,
+    "device_s": 95481.183079,
+    "nbad": 1
+   },
+   "opened_utc": "2026-11-07T14:16:53Z"
+  },
+  "w1": {
+   "kind": "w1",
+   "accepts": [
+    "w1"
+   ],
+   "list": {
+    "file": "inputs/w1-list.txt.xz",
+    "sha256": "4b9ef9d03dcbce2de19adf4e16686f0719101d0f32fd7d4fb95157d02b6cd022",
+    "sha256_source": "10414a55f4a8c2bb50db3ddb70d2f5036d85d6c0a899a42c4a4aa0bd9d04b871",
+    "units": 7991,
+    "from": "rbar-w1core-gpu-2026-11-19/data/w1-list.txt (597aa630c9b3c568)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-r24.bin",
+     "sha256": "45a20153503864ed2bf9045594d773fc3515aa47286f89101c455b00d62fc596",
+     "cpu_package": {
+      "name": "rbar-w1leaf-cpu-2026-11-19",
+      "sha256": "9b5ffbdca4726307234cd7deaf69183bce9431e2c31c1525a371e259ee9ce6fc"
+     },
+     "plan": "inputs/w1-plan.txt.xz",
+     "recipe": "inputs/w1-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025-r24.bin",
+    "sha256": "5e5f910bcf102750170a5d912ace098df65552ed14cef7274d0dd236def353e7",
+    "h": 0.025,
+    "nr": 241,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 7991,
+     "sha256": "5b797eac44315d08f6e2fbcbafe5dda7dbadff5cb97b5bfd7263c2d25624c0c8"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 7991,
+     "sha256": "609b138aef6fb208efc32e9efdc0146c0a00cdfeb7f1e1a0db8bda3f69e7acaf"
+    }
+   ],
+   "inputs": {
+    "reduction": {
+     "file": "inputs/w1-reduction.txt.xz",
+     "sha256": "05a8f8137eec9c06d2c70139b54de6bce37f02cb11d31f3187d602843893294b",
+     "sha256_source": "c0a1eddfca96f67e9e722bd917899d06bc45bd424c0d5a5a79cc65a45c1193e0",
+     "from": "decomp.txt of w1-plan.py --all-new --core-ids 6000000 on w1-reduce.py --rules 1 (instanton/tools)"
+    },
+    "plan": {
+     "file": "inputs/w1-plan.txt.xz",
+     "sha256": "006a025aae95dd6c6f144a6f5043ab28870de67311a68e8f8d30b45c07bdd1d0",
+     "sha256_source": "a16fbf430c62da7c8c684dca70a3ae4cfabdf2afcade06c834f99239123e4244",
+     "from": "rbar-w1leaf-cpu-2026-11-19/data/plan.txt"
+    },
+    "recipe": {
+     "file": "inputs/w1-recipe.txt.xz",
+     "sha256": "cc0984d531004b7a391213029a18dd5b6f5ab52a286b50a1a009e6b6544ed7fd",
+     "sha256_source": "88b6abdade259407f2f6dca90c39a4f6ef0cafe60ba78228bdcb939cd1c8e4b8",
+     "from": "rbar-w1leaf-cpu-2026-11-19/data/recipe.txt"
+    },
+    "exact": {
+     "file": "inputs/exact-sunset-w1.txt.xz",
+     "sha256": "95d379b8ae6ad37dddf5486789cc20d23a7d607d14a66b0ee19be37b672f1b76",
+     "sha256_source": "5c812c65f459f5b974c6648569f7d0c3cd6a2d0dde04f97fe004e4b54784b892",
+     "from": "integrators/waves: waves-jobs.py sunset, rebar-integrate.waves-sunset at two resolutions (A: -P 60 -f 8, B: -P 40 -f 6, one thread), waves-exact.py",
+     "about": "the exact values of the triangles with a sunset (README, 'Exact values')"
+    }
+   },
+   "onept": {
+    "r24": {
+     "file": "onept-r24.txt.xz",
+     "sha256": "3a5fd96e6ce68e7660bf8f6cb848511b49467057b42ede4c677a301dc95cacbe",
+     "sha256_source": "1a7d96f6604e0f0f29851820faa1a6bad5d4ecf3eab1605f21e3fec3620f5e5e",
+     "ids": 12020,
+     "kernel_sha256_prefix": null,
+     "present": true,
+     "from": "rbar-w1leaf-cpu-2026-11-19, its run's det-r24.txt (SHA-256 535e876731549fc8)"
+    }
+   },
+   "tablecorr": {},
+   "assembly": {
+    "role": "values",
+    "table": "r24",
+    "version": "w1",
+    "targets": [
+     "d3",
+     "d4"
+    ],
+    "exact": true,
+    "cured": [
+     "w1-rsurr2"
+    ]
+   },
+   "contributions": [
+    {
+     "id": "20261119-w1-seed80001",
+     "seed": 80001,
+     "first": 0,
+     "reps": 8,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-w1core-gpu-2026-11-19",
+      "sha256": "597aa630c9b3c568f22629070b324eceb5c6561b8efc4cd03f7faf9a1b245631"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "w1core-r24-j0",
+       "exit": 0,
+       "wall_s": 1032,
+       "production_s": 908.3,
+       "selftest_pass": 2032,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16256,
+       "files": {
+        "settings.txt": "99730aef42bb7d585bfa3325e84d94a20f6ffcd117bc3dbe4cb0ab552dc44c7f",
+        "list.txt": "abd0e0046de7b4b10fd3217db8a24e04ae8427f0f73409d96ccfb82a53496cf1",
+        "bundle.txt": "54a9fc47bb4007eb94d19c93a67fa6dee9fa3cbc7cd7428ca207251a8dda9ff5",
+        "state.txt.xz": "e8e3d8112aac63adf7d0b51b3cb3582d16cbd4da67ec2c73582d66678efe8806",
+        "results.txt.xz": "80e547df8846433364523cd958d30bd8fc848efdef53baedac28ee1140476900",
+        "run.log": "5330d36bb49ac64f67fcf459dc224eb683642d92e96bf9769630d859268303ea",
+        "launch.log": "2ae25e84402d46eaf2f107eaa0f32ec4f5a0edfba4b71733fc43689adbbfd91d"
+       }
+      },
+      {
+       "job": 1,
+       "name": "w1core-r24-j1",
+       "exit": 0,
+       "wall_s": 932,
+       "production_s": 808.7,
+       "selftest_pass": 2034,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16272,
+       "files": {
+        "settings.txt": "0d2169cf0479dbfe7ff7306316f6100b7ad861531c66f849a8a9fc4a1f8e8b1c",
+        "list.txt": "bd0fc0d8684049f8152023187fc44455b4b9b204311d47f78ab22bd2c931097a",
+        "bundle.txt": "2c5204c823ea3ef4626eaf0d6fba0df392c3851272869a75b8e145cc5aa2f4b5",
+        "state.txt.xz": "9878b5675dbbf1ac1cf798a7be81d62b3b611bd6899fa9d298749620309b4268",
+        "results.txt.xz": "1287d6aaf0b8154f08d437ea329e1d3cd5962166b812de2c61703851a7b6d170",
+        "run.log": "14bf125b5ceea7d2d1e2846f9032a4029b9fed448632ebf08fd547e803af6f8a",
+        "launch.log": "99bad9bccd32b1652c0cc680f9ce16e90e1d7d4dfce6641557b2496a5e5cfb0f"
+       }
+      },
+      {
+       "job": 2,
+       "name": "w1core-r24-j2",
+       "exit": 0,
+       "wall_s": 926,
+       "production_s": 805.4,
+       "selftest_pass": 2034,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16272,
+       "files": {
+        "settings.txt": "816d70f48fa634846e7459172bd4fdf3ef87843e12fc5edd50badf2b147d7e0b",
+        "list.txt": "892b5e4a72a62e00e681556056cbe18bb19d933b7ce49062f816d9f8b49a2e4d",
+        "bundle.txt": "87bd4dcf99a0b0a37182bcc36a797bd5c1b22db970cbef6727d65b86aa999df5",
+        "state.txt.xz": "f63ebca6c35832992be4d500308cebe32c4987583e7b124b0185c2e9f456a124",
+        "results.txt.xz": "0940da99b3ed94f1ec00927845da624ac45a79e650a60f0aff8b88013c153dfd",
+        "run.log": "f55b0e961d85e356e28e58cbf5ed5f18959b8cfe57e0e8427e625548515ab068",
+        "launch.log": "2909ef6a97caf7e83a3b071cfc13167d02ca01fe76e1cbd04902c4a8c711e29c"
+       }
+      },
+      {
+       "job": 3,
+       "name": "w1core-r24-j3",
+       "exit": 0,
+       "wall_s": 985,
+       "production_s": 899.9,
+       "selftest_pass": 2033,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16264,
+       "files": {
+        "settings.txt": "86ecdd41bcf5c5fa9cef152aa15390744fa8b8a95467ecf11e52e58938b7bb17",
+        "list.txt": "843e9422d5e9c3bfab246a925fec902d6abc940440cd9d2217148994152ee58a",
+        "bundle.txt": "13cca9507d9f9561723e0fbdeb4580ef53a210b620be98db0731f5166bc1126e",
+        "state.txt.xz": "a0a2269728a795907aef8dbc6b72f1d522e16329910c4778a4714d1cd68267a1",
+        "results.txt.xz": "aa7be96ef34a2155eb4967874249d41dd4bdc9a4ca07e27de4fb82c476ccd4c8",
+        "run.log": "50886d35013ea482804df67b81bd32a9a7785912139ad17c9025b69ec9e960d0",
+        "launch.log": "483725db6216a353abdd3bd7c7321a83532ad93db5a08c32bffca15d4bd711fc"
+       }
+      }
+     ],
+     "units": 7991,
+     "coverage": "all",
+     "classes": 65064,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       8,
+       7991
+      ]
+     ],
+     "samples": 1330769433640,
+     "device_s": 3278.76025,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-19T21:16:52Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the values: the sampled cores of the reduced units on the kernel table extended to r = 24"
+    },
+    {
+     "id": "20261120-w1-seed91001",
+     "seed": 91001,
+     "first": 8,
+     "reps": 16,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4prec-gpu-2026-11-20",
+      "sha256": "9d20149a57e2f42426568874736f5d8b347e7b24bc4646f48939ccc224a97f46"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4prec-w1.results",
+       "exit": 0,
+       "wall_s": 293,
+       "production_s": 219.1,
+       "selftest_pass": 96,
+       "selftest_fail": 0,
+       "refcheck_pass": 8,
+       "refcheck_fail": 0,
+       "classes": 1536,
+       "files": {
+        "settings.txt": "b8dd967cecd02c872bf868de4e02f3ca77facd8be833508374e032ad17bd132c",
+        "list.txt": "2972aa23f78f79a3f4929d6224c4e52496aab03f2844c5798f1fd9f615f85799",
+        "bundle.txt": "14c182d6c7844f4b7daaf21d285417398df4d737bc9e082839eca21dedfe5054",
+        "state.txt.xz": "6bf912a05d6909fcd557a11bbcde445a44e13cc723ce93d70640c5118e229078",
+        "results.txt.xz": "44986221acb695edb28b840e6fe62b592b4d86fef1311828b4cb5628c6b21f81",
+        "run.log": "b7cb8062e83e1ec2b4dcf870cbaa41ca02a90153c9e0a86a9cb3a6dc1425f967",
+        "launch.log": "406eb7122b475a42089a93b56aa9af9017dad4bffa03421a5712a31f5004c206"
+       }
+      }
+     ],
+     "units": 96,
+     "coverage": {
+      "units": 96,
+      "sha256": "7c70ebe0403c49e827a986c9cc202f741d8717d1703ab20cfd9a2d7f8e88d499"
+     },
+     "classes": 1536,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       96
+      ]
+     ],
+     "samples": 137536760384,
+     "device_s": 215.553437,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 117.77543673155223,
+       "dof": 96,
+       "p": 0.06506646864553012,
+       "max_z": 2.4967150909027547,
+       "p_bonferroni": 1.0,
+       "worst": [
+        {
+         "position": 32,
+         "z": 2.4967150909027547
+        },
+        {
+         "position": 95,
+         "z": -2.4868578740138623
+        },
+        {
+         "position": 92,
+         "z": -2.4281759148237874
+        },
+        {
+         "position": 116,
+         "z": -2.2913168751898816
+        },
+        {
+         "position": 52,
+         "z": 2.137060052831625
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 101.20915127520537,
+        "p": 0.33824092113906334,
+        "p_lower": 0.6617590788609367,
+        "max_u": 2.3072546382728367,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 118.90072489745627,
+        "nu_min": 7.290323025558853,
+        "nu_median": 10.668773210710786,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 65,
+          "sum_u2": 64.63560525877249,
+          "p": 0.48942087999394013,
+          "p_lower": 0.5105791200060599
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 29,
+          "sum_u2": 34.95739329902257,
+          "p": 0.20594228515475915,
+          "p_lower": 0.7940577148452408
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 2,
+          "sum_u2": 1.6161527174103327,
+          "p": 0.44571463717295545,
+          "p_lower": 0.5542853628270445
+         }
+        ],
+        "worst": [
+         {
+          "position": 95,
+          "z": -2.4868578740138623,
+          "nu": 21.797506031521817,
+          "u": -2.3072546382728367
+         },
+         {
+          "position": 92,
+          "z": -2.4281759148237874,
+          "nu": 15.316029839508632,
+          "u": -2.1982453041419987
+         },
+         {
+          "position": 32,
+          "z": 2.4967150909027547,
+          "nu": 9.106657075553485,
+          "u": 2.1229385108887393
+         },
+         {
+          "position": 116,
+          "z": -2.2913168751898816,
+          "nu": 11.767508414052747,
+          "u": -2.04117294042272
+         },
+         {
+          "position": 52,
+          "z": 2.137060052831625,
+          "nu": 10.03468030559313,
+          "u": 1.8939582502280623
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 123.22254499268159,
+       "dof": 96,
+       "p": 0.03203203042881972,
+       "max_z": 2.5849922894273742,
+       "p_bonferroni": 0.9348592813257968,
+       "worst": [
+        {
+         "position": 52,
+         "z": 2.5849922894273742
+        },
+        {
+         "position": 92,
+         "z": -2.573542770153554
+        },
+        {
+         "position": 116,
+         "z": -2.438211193361269
+        },
+        {
+         "position": 95,
+         "z": -2.3134702968028455
+        },
+        {
+         "position": 168,
+         "z": 2.313201523439278
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 105.90679279952933,
+        "p": 0.22980605140264423,
+        "p_lower": 0.7701939485973558,
+        "max_u": 2.3161656316361725,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 118.60336553924682,
+        "nu_min": 7.291022184086064,
+        "nu_median": 10.563698943890513,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 59,
+          "sum_u2": 57.0559253463882,
+          "p": 0.5475130020081238,
+          "p_lower": 0.45248699799187625
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 35,
+          "sum_u2": 46.53845518661823,
+          "p": 0.09189837018609306,
+          "p_lower": 0.908101629813907
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 2,
+          "sum_u2": 2.3124122665229274,
+          "p": 0.31467776460292074,
+          "p_lower": 0.6853222353970793
+         }
+        ],
+        "worst": [
+         {
+          "position": 92,
+          "z": -2.573542770153554,
+          "nu": 15.806630282577741,
+          "u": -2.3161656316361725
+         },
+         {
+          "position": 116,
+          "z": -2.438211193361269,
+          "nu": 17.16672043196726,
+          "u": -2.227541939035352
+         },
+         {
+          "position": 52,
+          "z": 2.5849922894273742,
+          "nu": 10.563698943890513,
+          "u": 2.22456695452803
+         },
+         {
+          "position": 95,
+          "z": -2.3134702968028455,
+          "nu": 21.75614126015245,
+          "u": -2.162972661432357
+         },
+         {
+          "position": 168,
+          "z": 2.313201523439278,
+          "nu": 8.881262984599875,
+          "u": 1.9920884783160613
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-20T18:55:17Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the d4-precision run: cores of the first reduction on the table extended to r = 24, replicas 8..23"
+    },
+    {
+     "id": "20261120-w1-seed94001",
+     "seed": 94001,
+     "first": 24,
+     "reps": 16,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d3gdiff-gpu-2026-11-20",
+      "sha256": "f09e8716bc7e55c5ee7f30ab92d62fbc9d867abe8e1950e25b23fb7668c87cb5"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d3gdiff-w1.results",
+       "exit": 0,
+       "wall_s": 3296,
+       "production_s": 3223.0,
+       "selftest_pass": 108,
+       "selftest_fail": 0,
+       "refcheck_pass": 8,
+       "refcheck_fail": 0,
+       "classes": 1728,
+       "files": {
+        "settings.txt": "35803398525c5197a4ff0581638563819d2288aa790a447c1130b367655dbfa2",
+        "list.txt": "f5bf024cb48ad8031edbfaff0eb6684fe3f297f9fe074b93556926749beb81cf",
+        "bundle.txt": "c237250be41ae2f47374540ca08b3e0f2ecf3a58aa96597c2f78318a7219a321",
+        "state.txt.xz": "5c5a2c52fcff5a9641558eaaf80990a79c56683783866550597d495947cc57d2",
+        "results.txt.xz": "ad72009156a8f127aee44a48861aa1a925dae00a11069b1364e6790812313d31",
+        "run.log": "2a51333cf2d57af7c8c5ad1b3dafba39b0667d14ceb43a6ecdece19cfcfdc859",
+        "launch.log": "684ceeb69bbfb0e29c21a21029c89497b1ce2faf110d62c252cf416603686615"
+       }
+      }
+     ],
+     "units": 108,
+     "coverage": {
+      "units": 108,
+      "sha256": "32b2816b3e3db367abf7138116f30b93fd553fc2cfdd63f13e5016eaa5b0ed03"
+     },
+     "classes": 1728,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       108
+      ]
+     ],
+     "samples": 2099993554080,
+     "device_s": 3210.96395,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 133.53359838738643,
+       "dof": 108,
+       "p": 0.0483344297735544,
+       "max_z": 3.6653049331013237,
+       "p_bonferroni": 0.026680757587929163,
+       "worst": [
+        {
+         "position": 116,
+         "z": -3.6653049331013237
+        },
+        {
+         "position": 167,
+         "z": 3.552680655916528
+        },
+        {
+         "position": 24,
+         "z": -2.564042167654282
+        },
+        {
+         "position": 111,
+         "z": 2.54826460058021
+        },
+        {
+         "position": 29,
+         "z": 2.0702226150146537
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 119.12075297823056,
+        "p": 0.21853197966926524,
+        "p_lower": 0.7814680203307347,
+        "max_u": 3.331184753001958,
+        "p_bonferroni": 0.09339536209344494,
+        "sum_Ez2": 121.1242636945988,
+        "nu_min": 7.48943950917894,
+        "nu_median": 22.27938899272244,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 83,
+          "sum_u2": 91.4995425333136,
+          "p": 0.24516742901111743,
+          "p_lower": 0.7548325709888826
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 24,
+          "sum_u2": 27.42781951556018,
+          "p": 0.28490971779955715,
+          "p_lower": 0.7150902822004428
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 1,
+          "sum_u2": 0.19339092935679897,
+          "p": 0.6601092350101836,
+          "p_lower": 0.3398907649898164
+         }
+        ],
+        "worst": [
+         {
+          "position": 116,
+          "z": -3.6653049331013237,
+          "nu": 32.83652257184231,
+          "u": -3.331184753001958
+         },
+         {
+          "position": 167,
+          "z": 3.552680655916528,
+          "nu": 22.32572661784745,
+          "u": 3.1290604107443345
+         },
+         {
+          "position": 111,
+          "z": 2.54826460058021,
+          "nu": 26.4298486388103,
+          "u": 2.3873971434312367
+         },
+         {
+          "position": 24,
+          "z": -2.564042167654282,
+          "nu": 20.999746058358603,
+          "u": -2.363928253817943
+         },
+         {
+          "position": 29,
+          "z": 2.0702226150146537,
+          "nu": 22.766873150294316,
+          "u": 1.9603052717625018
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 131.0759868522388,
+       "dof": 108,
+       "p": 0.0648769619755337,
+       "max_z": 3.7514651649909276,
+       "p_bonferroni": 0.018986851691572056,
+       "worst": [
+        {
+         "position": 167,
+         "z": 3.7514651649909276
+        },
+        {
+         "position": 24,
+         "z": -2.7241442693554605
+        },
+        {
+         "position": 111,
+         "z": 2.646938600024631
+        },
+        {
+         "position": 94,
+         "z": 2.1364893477074087
+        },
+        {
+         "position": 29,
+         "z": 2.110059385382194
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 117.41205778329604,
+        "p": 0.2521438609412695,
+        "p_lower": 0.7478561390587305,
+        "max_u": 3.2590214838022504,
+        "p_bonferroni": 0.12074097763931257,
+        "sum_Ez2": 121.33139918858764,
+        "nu_min": 7.497906705208149,
+        "nu_median": 21.788768737138575,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 84,
+          "sum_u2": 99.79259472205773,
+          "p": 0.11503350296598401,
+          "p_lower": 0.884966497034016
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 23,
+          "sum_u2": 17.600267792556927,
+          "p": 0.7787962270840567,
+          "p_lower": 0.22120377291594334
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 1,
+          "sum_u2": 0.01919526868143934,
+          "p": 0.8898081343246317,
+          "p_lower": 0.11019186567536833
+         }
+        ],
+        "worst": [
+         {
+          "position": 167,
+          "z": 3.7514651649909276,
+          "nu": 21.788768737138575,
+          "u": 3.2590214838022504
+         },
+         {
+          "position": 24,
+          "z": -2.7241442693554605,
+          "nu": 21.789553165660557,
+          "u": -2.4990432545310073
+         },
+         {
+          "position": 111,
+          "z": 2.646938600024631,
+          "nu": 27.05468054101378,
+          "u": 2.473584275591546
+         },
+         {
+          "position": 94,
+          "z": 2.1364893477074087,
+          "nu": 24.056497059199078,
+          "u": 2.023573107955385
+         },
+         {
+          "position": 29,
+          "z": 2.110059385382194,
+          "nu": 23.56568728025874,
+          "u": 1.9984635590602946
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-20T18:55:23Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the run aimed at the gauge difference of d3(eta): cores of the first reduction on the table extended to r = 24, replicas 24..39"
+    },
+    {
+     "id": "20261123-w1-seed102001",
+     "seed": 102001,
+     "first": 56,
+     "reps": 16,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4refine-gpu-2026-11-22",
+      "sha256": "a89b2bb1ba91192c08a75bc566e6afcb1baf171ea7a892e984b2cac2ba49b47f"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "refine-w1.results",
+       "exit": 0,
+       "wall_s": 9415,
+       "production_s": 9283.8,
+       "selftest_pass": 2823,
+       "selftest_fail": 0,
+       "refcheck_pass": 180,
+       "refcheck_fail": 0,
+       "classes": 45168,
+       "files": {
+        "settings.txt": "908f04b4209f098f24a8e046c1ab6f0a74c1dde15a691f3c7409cb19495149e4",
+        "list.txt": "4ee3716cbb6de065827cda03803ebb077117022494aca8e9087af5a82088c278",
+        "bundle.txt": "b7f3a9b30165a854f891c937177e240d0b0168d8c4d1335a2c3214b34af25a70",
+        "state.txt.xz": "b9ba6802807223f5df20a47fb63f8ad40d7c642c74655dcbdd0d5c71046310b7",
+        "results.txt.xz": "2e95709135137027eb8e9db4792b49586836da9131c2c3d7384c7230b8faf7da",
+        "run.log": "d1f802135f38cddadb30968d0becc8d35ebffd26a4d0520eedd58ee4bc2d4c8d",
+        "launch.log": "0139fff4c338d41d4f94c7420c0ae8bb30a65f7a115d7dbc227fb67b34cd2370"
+       }
+      }
+     ],
+     "units": 2823,
+     "coverage": {
+      "units": 2823,
+      "sha256": "c74c4c7af49b72b43e05c644633123cfd0b64e23399684a377cc31df1bce234c"
+     },
+     "classes": 45168,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2823
+      ]
+     ],
+     "samples": 2999765508544,
+     "device_s": 9156.733774,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 3174.3734735651774,
+       "dof": 2823,
+       "p": 3.33430779140257e-06,
+       "max_z": 6.739883974174772,
+       "p_bonferroni": 4.47482648977256e-08,
+       "worst": [
+        {
+         "position": 1515,
+         "z": -6.739883974174772
+        },
+        {
+         "position": 6641,
+         "z": -5.048846053548792
+        },
+        {
+         "position": 6315,
+         "z": 4.419722383583949
+        },
+        {
+         "position": 4280,
+         "z": 4.3591000054601405
+        },
+        {
+         "position": 2938,
+         "z": 4.309098053703299
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2621.9462702731425,
+        "p": 0.9968629247354351,
+        "p_lower": 0.003137075264564873,
+        "max_u": 3.948220356924189,
+        "p_bonferroni": 0.2222669749720001,
+        "sum_Ez2": 3533.81946664953,
+        "nu_min": 7.025494498528566,
+        "nu_median": 9.667677723562933,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 1926,
+          "sum_u2": 1557.783220308069,
+          "p": 0.9999999998914291,
+          "p_lower": 1.0857096328541696e-10
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 858,
+          "sum_u2": 1004.0329047365503,
+          "p": 0.0003912416712419348,
+          "p_lower": 0.9996087583287581
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 39,
+          "sum_u2": 60.13014522851096,
+          "p": 0.01646185559459198,
+          "p_lower": 0.983538144405408
+         }
+        ],
+        "worst": [
+         {
+          "position": 1515,
+          "z": -6.739883974174772,
+          "nu": 9.137668248010357,
+          "u": -3.948220356924189
+         },
+         {
+          "position": 6641,
+          "z": -5.048846053548792,
+          "nu": 13.607473181110404,
+          "u": -3.7269456691924843
+         },
+         {
+          "position": 6315,
+          "z": 4.419722383583949,
+          "nu": 14.963836982226153,
+          "u": 3.4809470777908667
+         },
+         {
+          "position": 2938,
+          "z": 4.309098053703299,
+          "nu": 14.385106338898737,
+          "u": 3.3978140990906267
+         },
+         {
+          "position": 4013,
+          "z": 4.071445304365436,
+          "nu": 17.302440393956275,
+          "u": 3.3636403913304234
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 3174.1214564627676,
+       "dof": 2823,
+       "p": 3.3833599429595115e-06,
+       "max_z": 5.214951447520375,
+       "p_bonferroni": 0.0005190519901618447,
+       "worst": [
+        {
+         "position": 1515,
+         "z": -5.214951447520375
+        },
+        {
+         "position": 2857,
+         "z": -4.746927950678903
+        },
+        {
+         "position": 6641,
+         "z": -4.2888034359935965
+        },
+        {
+         "position": 7976,
+         "z": 4.09835875568323
+        },
+        {
+         "position": 6315,
+         "z": 4.004829848520483
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 2633.199965916275,
+        "p": 0.9950020672439738,
+        "p_lower": 0.004997932756026255,
+        "max_u": 3.8111995049448613,
+        "p_bonferroni": 0.3904042319764694,
+        "sum_Ez2": 3531.327937114796,
+        "nu_min": 7.033168563968399,
+        "nu_median": 9.678520758317816,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 1914,
+          "sum_u2": 1534.2274967884714,
+          "p": 0.9999999999776794,
+          "p_lower": 2.2320580602585585e-11
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 863,
+          "sum_u2": 1033.172446103484,
+          "p": 5.443467595915887e-05,
+          "p_lower": 0.9999455653240409
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 46,
+          "sum_u2": 65.80002302431699,
+          "p": 0.029177410403645444,
+          "p_lower": 0.9708225895963546
+         }
+        ],
+        "worst": [
+         {
+          "position": 2857,
+          "z": -4.746927950678903,
+          "nu": 19.10631894393006,
+          "u": -3.8111995049448613
+         },
+         {
+          "position": 6408,
+          "z": -3.885732367356055,
+          "nu": 21.63788437352489,
+          "u": -3.347197637549227
+         },
+         {
+          "position": 1515,
+          "z": -5.214951447520375,
+          "nu": 7.857071117455109,
+          "u": -3.3342263214436665
+         },
+         {
+          "position": 6641,
+          "z": -4.2888034359935965,
+          "nu": 12.635307139756488,
+          "u": -3.3083438898009785
+         },
+         {
+          "position": 6315,
+          "z": 4.004829848520483,
+          "nu": 15.447129266321557,
+          "u": 3.266639236248486
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-24T20:49:29Z",
+     "forced": false,
+     "warnings": [],
+     "note": "new samples of the keys of d4 in their most reduced form, aimed at halving the errors of d4 and of its gauge differences"
+    }
+   ],
+   "totals": {
+    "units": 7991,
+    "units_sampled": 7991,
+    "runs": 4,
+    "replicas": [
+     [
+      8,
+      5056
+     ],
+     [
+      24,
+      2843
+     ],
+     [
+      40,
+      92
+     ]
+    ],
+    "samples": 6568065256648,
+    "device_s": 15862.011411,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-19T21:16:45Z"
+  },
+  "w1-h025": {
+   "kind": "w1",
+   "accepts": [
+    "w1"
+   ],
+   "list": {
+    "file": "inputs/w1-list.txt.xz",
+    "sha256": "4b9ef9d03dcbce2de19adf4e16686f0719101d0f32fd7d4fb95157d02b6cd022",
+    "sha256_source": "10414a55f4a8c2bb50db3ddb70d2f5036d85d6c0a899a42c4a4aa0bd9d04b871",
+    "units": 7991,
+    "from": "rbar-w1core-gpu-2026-11-19/data/w1-list.txt (597aa630c9b3c568)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-h025.bin",
+     "sha256": "466762e27c5e166599fa7f63502f677befc694e98e05fc24b77896272da8e220",
+     "cpu_package": {
+      "name": "rbar-w1leaf-cpu-2026-11-19",
+      "sha256": "9b5ffbdca4726307234cd7deaf69183bce9431e2c31c1525a371e259ee9ce6fc"
+     },
+     "plan": "inputs/w1-plan.txt.xz",
+     "recipe": "inputs/w1-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 7991,
+     "sha256": "5b797eac44315d08f6e2fbcbafe5dda7dbadff5cb97b5bfd7263c2d25624c0c8"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 7991,
+     "sha256": "ea2d18bd4a818756addffda819f260350ad3061aa3145b5a6c20979797f16fdb"
+    }
+   ],
+   "inputs": {
+    "reduction": {
+     "file": "inputs/w1-reduction.txt.xz",
+     "sha256": "05a8f8137eec9c06d2c70139b54de6bce37f02cb11d31f3187d602843893294b",
+     "sha256_source": "c0a1eddfca96f67e9e722bd917899d06bc45bd424c0d5a5a79cc65a45c1193e0",
+     "from": "decomp.txt of w1-plan.py --all-new --core-ids 6000000 on w1-reduce.py --rules 1 (instanton/tools)"
+    },
+    "plan": {
+     "file": "inputs/w1-plan.txt.xz",
+     "sha256": "006a025aae95dd6c6f144a6f5043ab28870de67311a68e8f8d30b45c07bdd1d0",
+     "sha256_source": "a16fbf430c62da7c8c684dca70a3ae4cfabdf2afcade06c834f99239123e4244",
+     "from": "rbar-w1leaf-cpu-2026-11-19/data/plan.txt"
+    },
+    "recipe": {
+     "file": "inputs/w1-recipe.txt.xz",
+     "sha256": "cc0984d531004b7a391213029a18dd5b6f5ab52a286b50a1a009e6b6544ed7fd",
+     "sha256_source": "88b6abdade259407f2f6dca90c39a4f6ef0cafe60ba78228bdcb939cd1c8e4b8",
+     "from": "rbar-w1leaf-cpu-2026-11-19/data/recipe.txt"
+    }
+   },
+   "onept": {
+    "h025": {
+     "file": "onept-h025.txt.xz",
+     "sha256": "cf1b0fff1295f8e66f3370ebd1deae4ca1161c1b7868ff9231f7a5b7a3391b20",
+     "sha256_source": "9dce209408cb3fd578850cff786dbacc9bc7a5043ae54465cb57c5b8f4cd27c3",
+     "ids": 12020,
+     "kernel_sha256_prefix": null,
+     "present": true,
+     "from": "rbar-w1leaf-cpu-2026-11-19, its run's det-h025.txt (SHA-256 0c118227de7c834f)"
+    }
+   },
+   "tablecorr": {},
+   "assembly": {
+    "role": "comparison",
+    "table": "h025",
+    "version": "w1",
+    "targets": [
+     "d3",
+     "d4"
+    ],
+    "values": "w1"
+   },
+   "contributions": [
+    {
+     "id": "20261119-w1-h025-seed80001",
+     "seed": 80001,
+     "first": 0,
+     "reps": 8,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-w1core-gpu-2026-11-19",
+      "sha256": "597aa630c9b3c568f22629070b324eceb5c6561b8efc4cd03f7faf9a1b245631"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "w1core-h025-j0",
+       "exit": 0,
+       "wall_s": 984,
+       "production_s": 905.7,
+       "selftest_pass": 2032,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16256,
+       "files": {
+        "settings.txt": "39443c703cedc1a351d1d96f3dee10ae09a255e7a39a0f7212d92442e19aa1d0",
+        "list.txt": "abd0e0046de7b4b10fd3217db8a24e04ae8427f0f73409d96ccfb82a53496cf1",
+        "bundle.txt": "74ff5486e381b5ad6003885aec30d1f13cdc441066fd7c85c148607e85f5a1bd",
+        "state.txt.xz": "e72353b103cca5d4c1c066b3d5c99e91c61291f62a8737abefa76c803d1fbaa9",
+        "results.txt.xz": "d68c753e6b49891328f75004243ab68101c96781fe91493aedccf35bd332bd3c",
+        "run.log": "3d4e33a4ae944c267aed9d91ba8f7bfaea529f9d558598ec4bd9ee0348552542",
+        "launch.log": "cbe457f81522cd37cc78818fae58bf2f3e2becf0fe668a98b4cf9b6f405c5ac9"
+       }
+      },
+      {
+       "job": 1,
+       "name": "w1core-h025-j1",
+       "exit": 0,
+       "wall_s": 898,
+       "production_s": 807.1,
+       "selftest_pass": 2034,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16272,
+       "files": {
+        "settings.txt": "c19b10a45fe6cef4736884c7a36605156439b8a1ad5352c20b3482fc13d8c4d1",
+        "list.txt": "bd0fc0d8684049f8152023187fc44455b4b9b204311d47f78ab22bd2c931097a",
+        "bundle.txt": "2f83cf65748b0663aa61d6ee5fbf1109be7f9a63b10569aef76ef2495dbd7e73",
+        "state.txt.xz": "7d8e069cb887aae529268aef9d5464ce89827286581d161fcdd572e0efb6d012",
+        "results.txt.xz": "7e3fdc5c21ef8158b22f390359ca147458ad085816b9b29fb8d8b4d6ac1988fa",
+        "run.log": "38494045607df7573d1a86c0949880b0ae7a1ba4c9289640085d2340ac39368e",
+        "launch.log": "9d22db4377794314c25266cc32ac59e91b54832cd6d6da97f508c1c14892e924"
+       }
+      },
+      {
+       "job": 2,
+       "name": "w1core-h025-j2",
+       "exit": 0,
+       "wall_s": 933,
+       "production_s": 810.2,
+       "selftest_pass": 2034,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16272,
+       "files": {
+        "settings.txt": "69dc612cfe7090ba32a7bdcf8657fc4299a41776f4f763447e69b6a6669352bd",
+        "list.txt": "892b5e4a72a62e00e681556056cbe18bb19d933b7ce49062f816d9f8b49a2e4d",
+        "bundle.txt": "926fcdcfccaec7fea4575c3fd40b3688831a7430828d517a9ab6cbc4792063a7",
+        "state.txt.xz": "98275130ef48e68439e4a34877422dda28ad3d090b1cfb836fd80d3d41654d5f",
+        "results.txt.xz": "70c76779669a148d6e5ac0175f0ca13429a7bdfde85839eeea24f54a9bc4b01e",
+        "run.log": "24da1aa6e46bf7bb7a44b4b6cd060e00737d72b6d3c2cc3563f442fe3d592787",
+        "launch.log": "52e693dab5c4a5cf7f374dd905ffad4d92cd85046fd7062f3efb26f458c8e02a"
+       }
+      },
+      {
+       "job": 3,
+       "name": "w1core-h025-j3",
+       "exit": 0,
+       "wall_s": 995,
+       "production_s": 903.5,
+       "selftest_pass": 2033,
+       "selftest_fail": 0,
+       "refcheck_pass": 129,
+       "refcheck_fail": 0,
+       "classes": 16264,
+       "files": {
+        "settings.txt": "11c1f4ad4cc811322102e56bfee2eb845987ab738dac1d20528b6db685ceed0a",
+        "list.txt": "843e9422d5e9c3bfab246a925fec902d6abc940440cd9d2217148994152ee58a",
+        "bundle.txt": "fecf2c94562d7b49040a66c119ce64fe43bc9cbc784b0281d94f746c50392cde",
+        "state.txt.xz": "40dd474cec6b743a81c84ae74ac202d7297d8bd62d0f85ae42fb0e919d1c2442",
+        "results.txt.xz": "c9d53f07d2455807bea5943ddc8aea0eb1dc98be162c5452c05a82620f342aa8",
+        "run.log": "647dec9f070cd5997b0de12ae8a4c10f686ac0738981fb88276d16ce34a2cadd",
+        "launch.log": "da5c05e09f918ae563cc8f6655725ffcff4fbe7ec4aed5f0340456c6be02b822"
+       }
+      }
+     ],
+     "units": 7991,
+     "coverage": "all",
+     "classes": 65064,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       8,
+       7991
+      ]
+     ],
+     "samples": 1330769433640,
+     "device_s": 3283.714647,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-19T21:17:02Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the comparison: the same samples as the run of part w1 (same seeds and replicas) on the production's table"
+    }
+   ],
+   "totals": {
+    "units": 7991,
+    "units_sampled": 7991,
+    "runs": 1,
+    "replicas": [
+     [
+      8,
+      7991
+     ]
+    ],
+    "samples": 1330769433640,
+    "device_s": 3283.714647,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-19T21:16:52Z"
+  },
+  "w1s": {
+   "kind": "w1",
+   "accepts": [
+    "w1"
+   ],
+   "list": {
+    "file": "inputs/w1s-list.txt.xz",
+    "sha256": "20f9932f62b507b219faa7a28047e8aa2540e1369ddb37e39fa30dbf8772a29d",
+    "sha256_source": "aaecf361d5c6b5391734fd3a4d245fac6f83004e50b2349b61abae6b260fd98d",
+    "units": 1376,
+    "from": "rbar-w1core2-gpu-2026-11-19/data/w1-list.txt (78e3f7944820543e)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-r24.bin",
+     "sha256": "b2bb691989e26eb55713b13b6a9069a8578792804df20a8bba157f1ec3480b2f",
+     "cpu_package": {
+      "name": "rbar-w1leaf2-cpu-2026-11-19",
+      "sha256": "349f320d71f3d75276b193f309c206d9803a1d06daf33f940f311258216a63f2"
+     },
+     "plan": "inputs/w1s-plan.txt.xz",
+     "recipe": "inputs/w1s-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025-r24.bin",
+    "sha256": "5e5f910bcf102750170a5d912ace098df65552ed14cef7274d0dd236def353e7",
+    "h": 0.025,
+    "nr": 241,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 1376,
+     "sha256": "ce8b0db3c63b38521a571b53bebd1527e796e640cd8c3d92a50b26c9e2c6112d"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 1376,
+     "sha256": "611b273b669cb3220b806c436a2c04011f81544b9641d99c06231a60a325b008"
+    }
+   ],
+   "inputs": {
+    "reduction": {
+     "file": "inputs/w1s-reduction.txt.xz",
+     "sha256": "43db47349b99133d71f83c13e35dc600c7091e538f157b90eddceb49b2a36605",
+     "sha256_source": "1e6926f85a4b9e90df0b851cd9a63b9b07b8e1324a774267aaebd0dfff7e90f0",
+     "from": "decomp.txt of w1-plan.py --core-ids 6100000 on w1-supplement.py's selection of w1-reduce.py (instanton/tools)"
+    },
+    "plan": {
+     "file": "inputs/w1s-plan.txt.xz",
+     "sha256": "e3d526b1b0ad7ebbbefe5f13436cd179b881ca694bc7a4acac956ada63be8137",
+     "sha256_source": "de577110d47db5d1fa98b5214c4e2fc7b57057f80728ba568639b06ee34f3cfc",
+     "from": "rbar-w1leaf2-cpu-2026-11-19/data/plan.txt"
+    },
+    "recipe": {
+     "file": "inputs/w1s-recipe.txt.xz",
+     "sha256": "ce0b8d3c11513a09f77e79c81fb8c24a14117b78f6d4786b36b11f2b01121710",
+     "sha256_source": "5a41a20ca24cbfd911e38b5c5cf181555c97ac10c66864b7ef7f3590f7e400b0",
+     "from": "rbar-w1leaf2-cpu-2026-11-19/data/recipe.txt"
+    }
+   },
+   "onept": {
+    "r24": {
+     "file": "onept-r24.txt.xz",
+     "sha256": "a8ba215c49df9e33384ec73a5c19e407f2784d3904c2deddac0a5ec41dbbba96",
+     "sha256_source": "cc19783fb574ebaa41bc2dd14f190e969470f55949a06d159e59fb75967ac846",
+     "ids": 11633,
+     "kernel_sha256_prefix": null,
+     "present": true,
+     "from": "rbar-w1leaf2-cpu-2026-11-19, its run's det-r24.txt (SHA-256 3e858bd73ba8e7ff)"
+    }
+   },
+   "tablecorr": {},
+   "assembly": {
+    "role": "values",
+    "table": "r24",
+    "version": "w1s",
+    "targets": [
+     "d3",
+     "d4"
+    ],
+    "cured": [
+     "w1s-rsurr2"
+    ]
+   },
+   "contributions": [
+    {
+     "id": "20261119-w1s-seed81001",
+     "seed": 81001,
+     "first": 0,
+     "reps": 8,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-w1core2-gpu-2026-11-19",
+      "sha256": "78e3f7944820543e75881495e4e2689b2efd80dc8620fc8ebaa3c5d403fd65e9"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "w1core2-r24-j0",
+       "exit": 0,
+       "wall_s": 154,
+       "production_s": 39.6,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "f672cebda85d75450645ef1f7a9ec28d6dc052a8aef280a8913755fc18e161f7",
+        "list.txt": "c60197c8ef75548e0db237f607c2814012b3dc84ffbb3cae10db55b1dce55b69",
+        "bundle.txt": "e6e305facc974127e901455c342cde764ca4091f51e25a0d756f782813445ca1",
+        "state.txt.xz": "b45818d96a0a04487106790b26ff86a91039e06b3ffc0c5273012f3dffbb4e27",
+        "results.txt.xz": "799a1b9112ad9a79b332e8304e2a640f6ab7325125f49efe0ea5b82144e3e0a1",
+        "run.log": "bcb70e3f5bb511cef54eb442917bea8095086febc1fbf81f0a2341f7a3828e1a",
+        "launch.log": "2da83c7192aa35e541f50d4db72a3dae2c264781f56d0a501d18de27f3209a24"
+       }
+      },
+      {
+       "job": 1,
+       "name": "w1core2-r24-j1",
+       "exit": 0,
+       "wall_s": 149,
+       "production_s": 37.7,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 23,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "199bd868d167827e06a1699b61fb879e2a3862f0aa8b229f88e421df3b4b3e2d",
+        "list.txt": "de37115c1f21bc874ea2f5f64aeb6559b8a325a2f521503b5de0f31837bbf232",
+        "bundle.txt": "6e09fee6697cfc2f5f96c0bde3fb7010f0fcf76c1b488c6f0235f0acb9e8ed89",
+        "state.txt.xz": "bbb0486406b33e8049b3956c67d2f840a64a419ebd5de51de644f04d6d9b124a",
+        "results.txt.xz": "592d8c2aecf4f16c5988c565a0bb8e4b9168cd247b21a9cf27908ede8ae7e431",
+        "run.log": "ddbff9f9cf6531267d0fc2b3ccedf64ad572865e8d09aba22eb933f2a7a9c5fc",
+        "launch.log": "92b770e51f6c07f2d752a4b6ed032981732fd0898a0ad9775f9fd0d84ea0bf32"
+       }
+      },
+      {
+       "job": 2,
+       "name": "w1core2-r24-j2",
+       "exit": 0,
+       "wall_s": 149,
+       "production_s": 35.8,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "16b35a6504c520723d8915eeefa83618806fcaf47e60741ee6bed5c907461764",
+        "list.txt": "7251358c0ee479d1722eb4695484a0416f913b9748543391983400b8ba1fc1a6",
+        "bundle.txt": "682d0e6fed7b43e877dde34f8ce460611f3c6cc56004c694da92391e294d54a0",
+        "state.txt.xz": "3346bdc85637ac09c1584d3b071e90413077eae17926cf1b6128b42b86c2e8ca",
+        "results.txt.xz": "d03fc34d91cb7dd7adef3a34d76ad22ef59f3aa466ef98cbd9bbba46f9aa48cc",
+        "run.log": "0147569ebd3d95201e65b9b605277382603b241fefdb1a2c76ff3c5ef0bd935b",
+        "launch.log": "8685f49c653efaafb23254a43975fcacd87f307b76b3702b466d498b0389a315"
+       }
+      },
+      {
+       "job": 3,
+       "name": "w1core2-r24-j3",
+       "exit": 0,
+       "wall_s": 114,
+       "production_s": 41.4,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "4714888a43e04f7aea64d23321a7e83ee079d198d6e664175c73a3e5c10f7825",
+        "list.txt": "75f695ad5a52c76d41b8af5d68d22c53214f5c71f552c062d602f142fd268f5b",
+        "bundle.txt": "1af8ef1a4e4aebf94c79a35b3a02abf4d859d40f84c1baaf0c931ef4137fcad3",
+        "state.txt.xz": "69c815227f6792bee4abeb7b7f50d832f5d30b040f80f9d4e8aec9db6e063e70",
+        "results.txt.xz": "c99db3f69eea125598c47d8f337c09c1a90a5dad64218e2429feccfce2457aa3",
+        "run.log": "d616e7dc451bd21333dd6363a158cf34f102e4559a7bd6de7fc2039ac3637f06",
+        "launch.log": "635cfae4b292edc472175e2f4197571e3eb43abaee3d4a06ad8d4751da5a025b"
+       }
+      }
+     ],
+     "units": 1376,
+     "coverage": "all",
+     "classes": 11008,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       8,
+       1376
+      ]
+     ],
+     "samples": 83538210000,
+     "device_s": 134.598149,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-19T21:17:05Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the values: the sampled cores of the reduced units on the kernel table extended to r = 24"
+    },
+    {
+     "id": "20261120-w1s-seed92001",
+     "seed": 92001,
+     "first": 8,
+     "reps": 16,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4prec-gpu-2026-11-20",
+      "sha256": "9d20149a57e2f42426568874736f5d8b347e7b24bc4646f48939ccc224a97f46"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "d4prec-w1s.results",
+       "exit": 0,
+       "wall_s": 102,
+       "production_s": 25.7,
+       "selftest_pass": 19,
+       "selftest_fail": 0,
+       "refcheck_pass": 2,
+       "refcheck_fail": 0,
+       "classes": 304,
+       "files": {
+        "settings.txt": "358c82ad615bc52bbfdb2182f842c128e56a4e2753a606f3113b8ba490f6c3b1",
+        "list.txt": "0ee2e45004d0174a540333d3ac355cc6f4a750e77e71d0e22c57ece1a9ad3a84",
+        "bundle.txt": "893138f13847b8baa50110738dde166ca8a59fdfb71504a3b4183a151cec6f3f",
+        "state.txt.xz": "0cdd8142110be1882ca7e33410d6136960884ace973814f313f26712612b358c",
+        "results.txt.xz": "ce37f97d6927db9f6d06ce322bde669b781e7dd00a19f7ff18964e0e5aa6bcf0",
+        "run.log": "d0e5bb8bec535f67a508c8279e6fa95c9bd651454ade72cf67f6469c9bb2c36f",
+        "launch.log": "03f630c5a4c50b7fab3abbdb79fd163f199740354efd213fbfead0db385175d0"
+       }
+      }
+     ],
+     "units": 19,
+     "coverage": {
+      "units": 19,
+      "sha256": "62c9bb5535b6eccb22a051d46df7905a761ace5c2339bd54d8b6bf01ff6df973"
+     },
+     "classes": 304,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       19
+      ]
+     ],
+     "samples": 19675467936,
+     "device_s": 24.568241,
+     "complete": true,
+     "check": {
+      "dd": {
+       "chi2": 10.486678672423405,
+       "dof": 19,
+       "p": 0.9399020119092464,
+       "max_z": 1.4046448664648257,
+       "p_bonferroni": 1.0,
+       "worst": [
+        {
+         "position": 799,
+         "z": -1.4046448664648257
+        },
+        {
+         "position": 1,
+         "z": -1.1836123664780496
+        },
+        {
+         "position": 775,
+         "z": 1.1771511977107045
+        },
+        {
+         "position": 771,
+         "z": -1.1509799695727803
+        },
+        {
+         "position": 1218,
+         "z": -0.9076544364733686
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 9.611988653864186,
+        "p": 0.961876928559076,
+        "p_lower": 0.03812307144092398,
+        "max_u": 1.3395265833794938,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 22.941064304878328,
+        "nu_min": 7.511687305591695,
+        "nu_median": 12.33288020048037,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 9,
+          "sum_u2": 4.87893657654041,
+          "p": 0.844731338631293,
+          "p_lower": 0.15526866136870698
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 10,
+          "sum_u2": 4.7330520773237765,
+          "p": 0.9082822959762374,
+          "p_lower": 0.09171770402376259
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 0,
+          "sum_u2": 0.0,
+          "p": null,
+          "p_lower": null
+         }
+        ],
+        "worst": [
+         {
+          "position": 799,
+          "z": -1.4046448664648257,
+          "nu": 15.072529466275123,
+          "u": -1.3395265833794938
+         },
+         {
+          "position": 771,
+          "z": -1.1509799695727803,
+          "nu": 16.710000813888037,
+          "u": -1.1124499223194069
+         },
+         {
+          "position": 775,
+          "z": 1.1771511977107045,
+          "nu": 9.978417232994184,
+          "u": 1.1112743402118834
+         },
+         {
+          "position": 1,
+          "z": -1.1836123664780496,
+          "nu": 8.395371990579594,
+          "u": -1.1053783133368786
+         },
+         {
+          "position": 1218,
+          "z": -0.9076544364733686,
+          "nu": 10.987168800741506,
+          "u": -0.8713981922528593
+         }
+        ]
+       }
+      },
+      "gd": {
+       "chi2": 11.08441148849056,
+       "dof": 19,
+       "p": 0.9209663822134003,
+       "max_z": 1.6647204772737438,
+       "p_bonferroni": 1.0,
+       "worst": [
+        {
+         "position": 1,
+         "z": -1.6647204772737438
+        },
+        {
+         "position": 799,
+         "z": -1.491221376595151
+        },
+        {
+         "position": 533,
+         "z": 1.0327243862597404
+        },
+        {
+         "position": 775,
+         "z": 0.9410958255381758
+        },
+        {
+         "position": 1218,
+         "z": -0.8701433024038775
+        }
+       ],
+       "student": {
+        "rule": "t-WS-1",
+        "sum_u2": 10.003675768927264,
+        "p": 0.9528550662846451,
+        "p_lower": 0.04714493371535484,
+        "max_u": 1.5108748602180637,
+        "p_bonferroni": 1.0,
+        "sum_Ez2": 22.943616531347793,
+        "nu_min": 7.73031963913992,
+        "nu_median": 11.172428266972302,
+        "strata": [
+         {
+          "share_from": 0.0,
+          "share_to": 0.25,
+          "n": 11,
+          "sum_u2": 5.330539876531543,
+          "p": 0.9141083152828448,
+          "p_lower": 0.08589168471715523
+         },
+         {
+          "share_from": 0.25,
+          "share_to": 0.75,
+          "n": 8,
+          "sum_u2": 4.673135892395722,
+          "p": 0.7918719019867391,
+          "p_lower": 0.20812809801326096
+         },
+         {
+          "share_from": 0.75,
+          "share_to": 1.0,
+          "n": 0,
+          "sum_u2": 0.0,
+          "p": null,
+          "p_lower": null
+         }
+        ],
+        "worst": [
+         {
+          "position": 1,
+          "z": -1.6647204772737438,
+          "nu": 8.86983551966991,
+          "u": -1.5108748602180637
+         },
+         {
+          "position": 799,
+          "z": -1.491221376595151,
+          "nu": 17.1041985234637,
+          "u": -1.4251432021873374
+         },
+         {
+          "position": 533,
+          "z": 1.0327243862597404,
+          "nu": 21.694628511475837,
+          "u": 1.0087201616994532
+         },
+         {
+          "position": 775,
+          "z": 0.9410958255381758,
+          "nu": 8.420706812874391,
+          "u": 0.8911170185779895
+         },
+         {
+          "position": 1218,
+          "z": -0.8701433024038775,
+          "nu": 9.798884722965274,
+          "u": -0.8326650525622601
+         }
+        ]
+       }
+      }
+     },
+     "merged_utc": "2026-11-20T18:55:18Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the d4-precision run: cores of the second reduction on the table extended to r = 24, replicas 8..23"
+    }
+   ],
+   "totals": {
+    "units": 1376,
+    "units_sampled": 1376,
+    "runs": 2,
+    "replicas": [
+     [
+      8,
+      1357
+     ],
+     [
+      24,
+      19
+     ]
+    ],
+    "samples": 103213677936,
+    "device_s": 159.16639,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-19T21:17:02Z"
+  },
+  "w1s-h025": {
+   "kind": "w1",
+   "accepts": [
+    "w1"
+   ],
+   "list": {
+    "file": "inputs/w1s-list.txt.xz",
+    "sha256": "20f9932f62b507b219faa7a28047e8aa2540e1369ddb37e39fa30dbf8772a29d",
+    "sha256_source": "aaecf361d5c6b5391734fd3a4d245fac6f83004e50b2349b61abae6b260fd98d",
+    "units": 1376,
+    "from": "rbar-w1core2-gpu-2026-11-19/data/w1-list.txt (78e3f7944820543e)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-h025.bin",
+     "sha256": "88a31dfef626e4650fbedd3bda05b70ddb56da80b5792cfd8e334ac7defe668b",
+     "cpu_package": {
+      "name": "rbar-w1leaf2-cpu-2026-11-19",
+      "sha256": "349f320d71f3d75276b193f309c206d9803a1d06daf33f940f311258216a63f2"
+     },
+     "plan": "inputs/w1s-plan.txt.xz",
+     "recipe": "inputs/w1s-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 1376,
+     "sha256": "ce8b0db3c63b38521a571b53bebd1527e796e640cd8c3d92a50b26c9e2c6112d"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 1376,
+     "sha256": "a1c2801c26b471c33da12e594f842e9b7e59903bef216396d11b07acb5f0f630"
+    }
+   ],
+   "inputs": {
+    "reduction": {
+     "file": "inputs/w1s-reduction.txt.xz",
+     "sha256": "43db47349b99133d71f83c13e35dc600c7091e538f157b90eddceb49b2a36605",
+     "sha256_source": "1e6926f85a4b9e90df0b851cd9a63b9b07b8e1324a774267aaebd0dfff7e90f0",
+     "from": "decomp.txt of w1-plan.py --core-ids 6100000 on w1-supplement.py's selection of w1-reduce.py (instanton/tools)"
+    },
+    "plan": {
+     "file": "inputs/w1s-plan.txt.xz",
+     "sha256": "e3d526b1b0ad7ebbbefe5f13436cd179b881ca694bc7a4acac956ada63be8137",
+     "sha256_source": "de577110d47db5d1fa98b5214c4e2fc7b57057f80728ba568639b06ee34f3cfc",
+     "from": "rbar-w1leaf2-cpu-2026-11-19/data/plan.txt"
+    },
+    "recipe": {
+     "file": "inputs/w1s-recipe.txt.xz",
+     "sha256": "ce0b8d3c11513a09f77e79c81fb8c24a14117b78f6d4786b36b11f2b01121710",
+     "sha256_source": "5a41a20ca24cbfd911e38b5c5cf181555c97ac10c66864b7ef7f3590f7e400b0",
+     "from": "rbar-w1leaf2-cpu-2026-11-19/data/recipe.txt"
+    }
+   },
+   "onept": {
+    "h025": {
+     "file": "onept-h025.txt.xz",
+     "sha256": "9f7b3673d02e6569b29168e0231c5a985535a15b45ec174508cf4363c1bfdb63",
+     "sha256_source": "d72cf1058d638b3e75dd6d6e86066a2af07d1603a8ece1f0c222e9be20cc0618",
+     "ids": 11633,
+     "kernel_sha256_prefix": null,
+     "present": true,
+     "from": "rbar-w1leaf2-cpu-2026-11-19, its run's det-h025.txt (SHA-256 119dc80856fa5928)"
+    }
+   },
+   "tablecorr": {},
+   "assembly": {
+    "role": "comparison",
+    "table": "h025",
+    "version": "w1s",
+    "targets": [
+     "d3",
+     "d4"
+    ],
+    "values": "w1s"
+   },
+   "contributions": [
+    {
+     "id": "20261119-w1s-h025-seed81001",
+     "seed": 81001,
+     "first": 0,
+     "reps": 8,
+     "part_label": "w1",
+     "scale": "1",
+     "njobs": 4,
+     "package": {
+      "name": "rbar-w1core2-gpu-2026-11-19",
+      "sha256": "78e3f7944820543e75881495e4e2689b2efd80dc8620fc8ebaa3c5d403fd65e9"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "w1core2-h025-j0",
+       "exit": 0,
+       "wall_s": 113,
+       "production_s": 39.1,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "55fb538380790806e2560cef52a390c867df60c12c606a0b58bb69a57f03b47e",
+        "list.txt": "c60197c8ef75548e0db237f607c2814012b3dc84ffbb3cae10db55b1dce55b69",
+        "bundle.txt": "24c5bbe44c6e4e370b6d24b3ef8cda92f7938c54ab02f2a96e2033c36b7553f4",
+        "state.txt.xz": "397fec193f9af02b4ccd8ef789abac826aa4990cdfc2879d77479343261e8b80",
+        "results.txt.xz": "5160740e3db9d57e46952bd10ec3b775b16046c6a787b1f7f704a6e5029420f3",
+        "run.log": "7beb34adf8b7438625ff8ed668cb6e4fbe608b7ffe421f71f0a671035872cae0",
+        "launch.log": "076038a3d72b87ac9a80ad76a82b108cbda91d1851524e5979ef42e9db82d225"
+       }
+      },
+      {
+       "job": 1,
+       "name": "w1core2-h025-j1",
+       "exit": 0,
+       "wall_s": 115,
+       "production_s": 37.3,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 23,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "53a63db0c628bbd995fe1a5625d2c4cbc4a30de9ed5a2595bf15ef61d471861a",
+        "list.txt": "de37115c1f21bc874ea2f5f64aeb6559b8a325a2f521503b5de0f31837bbf232",
+        "bundle.txt": "118c0cd9658be7ca685b3a53098a5664e4bf5f0daad4f8455746c79468fd779c",
+        "state.txt.xz": "b0db9ce8ba015ce2d4beabb231135487d973b869d7b52aa3495545b079063cd0",
+        "results.txt.xz": "2570e551adceb65c0b2bff2c13e414e6e406d583d76c0804b42f4dd657fcbc76",
+        "run.log": "ddf6519de9bd685e7a50f243995f0195bfe7f74fa6f8179daff222748f46629d",
+        "launch.log": "82b909d9ed1acc432aef767cb1abd6e8c86c6892014807b9f734891839791f34"
+       }
+      },
+      {
+       "job": 2,
+       "name": "w1core2-h025-j2",
+       "exit": 0,
+       "wall_s": 152,
+       "production_s": 35.4,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "01f6e70fd0cf3fb9a8287991d875ef542fa0e3f5ec50e219328f3391aee30320",
+        "list.txt": "7251358c0ee479d1722eb4695484a0416f913b9748543391983400b8ba1fc1a6",
+        "bundle.txt": "7fb8f3e62c0913e8f878c45c1a5b15f7d79689cf7ac35798f95d6fb32be17126",
+        "state.txt.xz": "665102664d38aa83ee1c340598d2f722ae1eaf0eef051e3687f0c0d8ff7b9906",
+        "results.txt.xz": "9b700b5fe4c761e04acdf199f347585def87b4995d9c1b895d9f17a9d1366df8",
+        "run.log": "4e381443bbb2731846bd49ca83ddeaba89277b43d6c7e915e9c04bd625a245f4",
+        "launch.log": "9cedcb4907bd4cb2c40e433c47feb89c2e60dcc2176c3a93da73d2577abc2610"
+       }
+      },
+      {
+       "job": 3,
+       "name": "w1core2-h025-j3",
+       "exit": 0,
+       "wall_s": 117,
+       "production_s": 41.1,
+       "selftest_pass": 344,
+       "selftest_fail": 0,
+       "refcheck_pass": 25,
+       "refcheck_fail": 0,
+       "classes": 2752,
+       "files": {
+        "settings.txt": "0717ac5d6a330ad4d21b6b1869036e77d660234aff0dba6aa4d7ea13c363efa5",
+        "list.txt": "75f695ad5a52c76d41b8af5d68d22c53214f5c71f552c062d602f142fd268f5b",
+        "bundle.txt": "84d01173402a2424f59bb53041b36251359f22536a402816aa2b9b1c5690f5a6",
+        "state.txt.xz": "20b56395c836e09463fe529f51556d9379591e64ac4567bc097e75992eb3a95a",
+        "results.txt.xz": "3cd0ea8a85c432034d49dacbff015435c64e642051114865787861cf58ee312e",
+        "run.log": "2aa140ccb4c915bb2a9610f77b2fd513c92509ee7b7d85d51b597f05d2677da8",
+        "launch.log": "c018fa18394fc8d5f9c45945bbbbed9ac86d4f2e09410507bf9532e89f3a81d9"
+       }
+      }
+     ],
+     "units": 1376,
+     "coverage": "all",
+     "classes": 11008,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       8,
+       1376
+      ]
+     ],
+     "samples": 83538210000,
+     "device_s": 132.972575,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-19T21:17:08Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the comparison: the same samples as the run of part w1s (same seeds and replicas) on the production's table"
+    }
+   ],
+   "totals": {
+    "units": 1376,
+    "units_sampled": 1376,
+    "runs": 1,
+    "replicas": [
+     [
+      8,
+      1376
+     ]
+    ],
+    "samples": 83538210000,
+    "device_s": 132.972575,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-19T21:17:05Z"
+  },
+  "d4-rsurr2": {
+   "kind": "cured",
+   "accepts": [
+    "d4-rsurr2"
+   ],
+   "list": {
+    "file": "inputs/d4-list.txt.xz",
+    "sha256": "c87753217d36605542397df0e733175baaafde9091f6359778526bf658694203",
+    "sha256_source": "3e2542677e7d68f8dce9e8075bf04cfd779c3f07886be15b0a32f7f9166429d0",
+    "units": 373,
+    "from": "rbar-d4sunset-gpu-2026-11-21/data/d4-list.txt (the package's allocation)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "created_utc": "2026-11-04T22:56:23Z",
+    "cpu_package": {
+     "name": "rbar-d4leaf-cpu-2026-11-04",
+     "sha256": "a82d8714e409957575f8843f626a54c3d1309bc88e6fec62a40f0879ab231327"
+    },
+    "files": {
+     "d3/onept.txt": "e66ad52fc84bbc0324e8e93cb97b794af1710eb73c54e116670ffc5efa496491",
+     "d3/plan.txt": "74e513dd48c310d7ab4e4cc0c930ea0e59c01971d1cf4be2044eff90062f1863",
+     "d4/leaf.bin": "7972cdefd01749b610f7593520517028ef685d049b872518b35090b6ac8dcc5c",
+     "d4/onept.txt": "97c1b33dbe6ce4aec656d8b79fc5a6edb369a8a975d2260cd9be99a3e126e5bd",
+     "d4/plan.txt": "324a2955a99696f96b77bbbf19dc015ad27807e21807f835dc3ee45cc03312a1",
+     "MANIFEST": "520913d58102bd84c06e3506ca45f73f90b3a4595464263de68cf1a520dd214d"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1, R: rsurr 2",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 373,
+     "sha256": "81efd81838ee0488ba08af11985d43cf8b07c48acf256f58df56a288f1789a79"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 373,
+     "sha256": "f26ba2c8db690e7c089f89a3f80a03f6d1a11b8610073d17f9930669d1b8480d"
+    }
+   ],
+   "inputs": {
+    "supersedes": {
+     "file": "inputs/supersedes.txt.xz",
+     "sha256": "0a1868b5db2e8afec00bbc172acf0963292a291d47b0095a4e72bb1dd2424aed",
+     "sha256_source": "79658c2143d9548d109206841ef0031c2ddc6976d587a4b075b1c7acb3d734da",
+     "from": "rbar-d4sunset-gpu-2026-11-21/manifest/supersedes.txt",
+     "about": "the roles of the keys of the cured parts (README, 'Cured parts'): replace (taken from the cured part alone) or validate (an exact value, only compared with it)"
+    }
+   },
+   "onept": {},
+   "tablecorr": {},
+   "assembly": {
+    "role": "supersedes",
+    "of": "d4",
+    "rule": "every key of this part's list is a unit (core) of part d4 with the same key; a key that part d4 samples (no exact value, no zero by symmetry, no reduced form) is taken from this part's registers alone, never pooled with its own (the sampling densities differ, and its own have an infinite variance); a key with an exact value is only compared with it; manifest/supersedes.txt",
+    "replace": 195,
+    "validate": 178
+   },
+   "contributions": [
+    {
+     "id": "20261121-d4-rsurr2-seed95001",
+     "seed": 95001,
+     "first": 112,
+     "reps": 16,
+     "part_label": "d4-rsurr2",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4sunset-gpu-2026-11-21",
+      "sha256": "f366057d3b8fa2728a7a0b5fe5c2ecaf115b5e521525eddaa87e60da906cf7ef"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "sunset-d4.results",
+       "exit": 0,
+       "wall_s": 986,
+       "production_s": 863.0,
+       "selftest_pass": 383,
+       "selftest_fail": 0,
+       "refcheck_pass": 26,
+       "refcheck_fail": 0,
+       "classes": 6128,
+       "files": {
+        "settings.txt": "f28a2f2e777119ae88ac384b46df0a8e9fb8852004d75dbb4dc18ec3679f8a9b",
+        "list.txt": "0e5c388a793c1f6518f748fcd3ecb10c08968176605405db42baf0c47ba2943c",
+        "bundle.txt": "a942408563a9de662805a77daad6534a1637d6045837ac4241e3b02c5d8299ce",
+        "state.txt.xz": "ec5466f6df89855efe20681357f79572f7ba0a9ea5f53cb4e593b7736beaa583",
+        "results.txt.xz": "022a3e88358b5083c121bc44c44dd30e51cfaec0d55e078421e3d0e6c84598d5",
+        "run.log": "672655c7aaf1865f0a230f3aad4ed4fb9db3cca9f95947e427a55d53e7ca0e35",
+        "launch.log": "dfb1c15ba36207cf78a344a4dc13dab4e8b2b92cc3275a8282c65a41576eebe1"
+       }
+      }
+     ],
+     "units": 373,
+     "coverage": "all",
+     "classes": 6128,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       373
+      ]
+     ],
+     "samples": 250226202048,
+     "device_s": 847.610423,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-22T13:18:28Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the integrals with a sunset sampled again with the cured surrogate (d3prod --rsurr 2)"
+    }
+   ],
+   "totals": {
+    "units": 373,
+    "units_sampled": 373,
+    "runs": 1,
+    "replicas": [
+     [
+      16,
+      373
+     ]
+    ],
+    "samples": 250226202048,
+    "device_s": 847.610423,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-22T13:18:26Z"
+  },
+  "d3-rsurr2": {
+   "kind": "cured",
+   "accepts": [
+    "d3-rsurr2"
+   ],
+   "list": {
+    "file": "inputs/d3-list.txt.xz",
+    "sha256": "f3b5bc738e0755a1c6adf73df7442eb5df364a634e47b754a04d17f2ba1ab38d",
+    "sha256_source": "85edfeac720b65d327585369fe1b0630a7daa20281cccb28d9c4764a2f03f517",
+    "units": 21,
+    "from": "rbar-d4sunset-gpu-2026-11-21/data/d3-list.txt (the package's allocation)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "created_utc": "2026-11-04T22:56:23Z",
+    "cpu_package": {
+     "name": "rbar-d4leaf-cpu-2026-11-04",
+     "sha256": "a82d8714e409957575f8843f626a54c3d1309bc88e6fec62a40f0879ab231327"
+    },
+    "files": {
+     "d3/onept.txt": "e66ad52fc84bbc0324e8e93cb97b794af1710eb73c54e116670ffc5efa496491",
+     "d3/plan.txt": "74e513dd48c310d7ab4e4cc0c930ea0e59c01971d1cf4be2044eff90062f1863",
+     "d4/leaf.bin": "7972cdefd01749b610f7593520517028ef685d049b872518b35090b6ac8dcc5c",
+     "d4/onept.txt": "97c1b33dbe6ce4aec656d8b79fc5a6edb369a8a975d2260cd9be99a3e126e5bd",
+     "d4/plan.txt": "324a2955a99696f96b77bbbf19dc015ad27807e21807f835dc3ee45cc03312a1",
+     "MANIFEST": "520913d58102bd84c06e3506ca45f73f90b3a4595464263de68cf1a520dd214d"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025.bin",
+    "sha256": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694",
+    "h": 0.025,
+    "nr": 177,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1, R: rsurr 2",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 21,
+     "sha256": "d7cf97c2a807e5b89f1deebc28fa2a0d00099a7f7562311cab9cbb224c3b9625"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 21,
+     "sha256": "7427544fd8c7bf840ebbf59157b7088b4eeb85c43c5044578c84046debb7767c"
+    }
+   ],
+   "inputs": {
+    "supersedes": {
+     "file": "inputs/supersedes.txt.xz",
+     "sha256": "0a1868b5db2e8afec00bbc172acf0963292a291d47b0095a4e72bb1dd2424aed",
+     "sha256_source": "79658c2143d9548d109206841ef0031c2ddc6976d587a4b075b1c7acb3d734da",
+     "from": "rbar-d4sunset-gpu-2026-11-21/manifest/supersedes.txt",
+     "about": "the roles of the keys of the cured parts (README, 'Cured parts'): replace (taken from the cured part alone) or validate (an exact value, only compared with it)"
+    }
+   },
+   "onept": {},
+   "tablecorr": {},
+   "assembly": {
+    "role": "supersedes",
+    "of": "d3",
+    "rule": "every key of this part's list is a unit (core) of part d3 with the same key; a key that part d3 samples (no exact value, no zero by symmetry, no reduced form) is taken from this part's registers alone, never pooled with its own (the sampling densities differ, and its own have an infinite variance); a key with an exact value is only compared with it; manifest/supersedes.txt",
+    "replace": 3,
+    "validate": 18
+   },
+   "contributions": [
+    {
+     "id": "20261121-d3-rsurr2-seed96001",
+     "seed": 96001,
+     "first": 64,
+     "reps": 16,
+     "part_label": "d3-rsurr2",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4sunset-gpu-2026-11-21",
+      "sha256": "f366057d3b8fa2728a7a0b5fe5c2ecaf115b5e521525eddaa87e60da906cf7ef"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "sunset-d3.results",
+       "exit": 0,
+       "wall_s": 197,
+       "production_s": 81.1,
+       "selftest_pass": 25,
+       "selftest_fail": 0,
+       "refcheck_pass": 3,
+       "refcheck_fail": 0,
+       "classes": 400,
+       "files": {
+        "settings.txt": "1f598303c71260d0f14c3e3a3de3908c621404c917af9d2d1625d31d233a27d4",
+        "list.txt": "264d3e780b32f75cc424620f939b78daec89a85ea6a1a31f954f2cd2e52731b1",
+        "bundle.txt": "4833e328efc594a7baca1147c5c1c743efb5c3bdbc0a5c79920067495ea1ea0d",
+        "state.txt.xz": "6c2b1dbfd7bf46ee041671bc665dbcee3a5be33cc35e5717b3a5ed52c469ee5c",
+        "results.txt.xz": "755b05c17a1a791cbe9bc05f2b0a0f43e6c812679f3879f555fe95ff09f5e2e5",
+        "run.log": "945b475d75c1f992b466eb3e96a04b29e3a08bfbe9603d7d956e8790aeab0af7",
+        "launch.log": "f7887d271e72efd6c150b57cdbb142f408b809effa312ba8a067a2ee98300dde"
+       }
+      }
+     ],
+     "units": 21,
+     "coverage": "all",
+     "classes": 400,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       21
+      ]
+     ],
+     "samples": 28011789968,
+     "device_s": 79.871563,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-22T13:18:28Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the integrals with a sunset sampled again with the cured surrogate (d3prod --rsurr 2)"
+    }
+   ],
+   "totals": {
+    "units": 21,
+    "units_sampled": 21,
+    "runs": 1,
+    "replicas": [
+     [
+      16,
+      21
+     ]
+    ],
+    "samples": 28011789968,
+    "device_s": 79.871563,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-22T13:18:28Z"
+  },
+  "w1-rsurr2": {
+   "kind": "cured",
+   "accepts": [
+    "w1-rsurr2"
+   ],
+   "list": {
+    "file": "inputs/w1-list.txt.xz",
+    "sha256": "fe328b95b73e5fb20a30487960654721ed30807396612d30c4d24de7a7ffdf7b",
+    "sha256_source": "24dd7f6ba3b3caaa4d49db83ba20413292c9bdfc794d43c806f0e1ee81a9a950",
+    "units": 28,
+    "from": "rbar-d4sunset-gpu-2026-11-21/data/w1-list.txt (the package's allocation)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-r24.bin",
+     "sha256": "45a20153503864ed2bf9045594d773fc3515aa47286f89101c455b00d62fc596",
+     "cpu_package": {
+      "name": "rbar-w1leaf-cpu-2026-11-19",
+      "sha256": "9b5ffbdca4726307234cd7deaf69183bce9431e2c31c1525a371e259ee9ce6fc"
+     },
+     "plan": "inputs/w1-plan.txt.xz",
+     "recipe": "inputs/w1-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025-r24.bin",
+    "sha256": "5e5f910bcf102750170a5d912ace098df65552ed14cef7274d0dd236def353e7",
+    "h": 0.025,
+    "nr": 241,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1, R: rsurr 2",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 28,
+     "sha256": "3f57964ad351945c2b55135d08f1fcc4f6b0b0afe581adc7e1b1a1c17ce61d47"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 28,
+     "sha256": "1c8d1933fc0f04431c119b1a50aba093942d36348f0f717959471436c25dc565"
+    }
+   ],
+   "inputs": {
+    "supersedes": {
+     "file": "inputs/supersedes.txt.xz",
+     "sha256": "0a1868b5db2e8afec00bbc172acf0963292a291d47b0095a4e72bb1dd2424aed",
+     "sha256_source": "79658c2143d9548d109206841ef0031c2ddc6976d587a4b075b1c7acb3d734da",
+     "from": "rbar-d4sunset-gpu-2026-11-21/manifest/supersedes.txt",
+     "about": "the roles of the keys of the cured parts (README, 'Cured parts'): replace (taken from the cured part alone) or validate (an exact value, only compared with it)"
+    }
+   },
+   "onept": {},
+   "tablecorr": {},
+   "assembly": {
+    "role": "supersedes",
+    "of": "w1",
+    "rule": "every key of this part's list is a unit (core) of part w1 with the same key; a key that part w1 samples (no exact value, no zero by symmetry, no reduced form) is taken from this part's registers alone, never pooled with its own (the sampling densities differ, and its own have an infinite variance); a key with an exact value is only compared with it; manifest/supersedes.txt",
+    "replace": 24,
+    "validate": 4
+   },
+   "contributions": [
+    {
+     "id": "20261121-w1-rsurr2-seed97001",
+     "seed": 97001,
+     "first": 40,
+     "reps": 16,
+     "part_label": "w1-rsurr2",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4sunset-gpu-2026-11-21",
+      "sha256": "f366057d3b8fa2728a7a0b5fe5c2ecaf115b5e521525eddaa87e60da906cf7ef"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "sunset-w1.results",
+       "exit": 0,
+       "wall_s": 141,
+       "production_s": 25.2,
+       "selftest_pass": 36,
+       "selftest_fail": 0,
+       "refcheck_pass": 4,
+       "refcheck_fail": 0,
+       "classes": 576,
+       "files": {
+        "settings.txt": "627ebc35759d14b958e72d3a64aa78a22fc1b2cfb792598641e7c8abe9c77f0c",
+        "list.txt": "e063bfd8078832ed7452e870b9025e33d536902c4c7fd2adc2ac12a473f236cb",
+        "bundle.txt": "52307f2e8d3f13c0f32454ade831f15e0b54e5f87754000620dc4eef9e0696b4",
+        "state.txt.xz": "49e28e6bfe3c8a88bf6cf4223ce42dee4fc844df6d1ac65eb9e9197bee8af3c4",
+        "results.txt.xz": "f6f4b368bb43df56097c3583c0249b20945c9b415ff24fec47cbc0c49e6b314e",
+        "run.log": "e6407bf3b527efe3ef1a7fa96c248a3ecbb52be674782a92e92a3b2775b3be19",
+        "launch.log": "9a8ff7530c79eacce805d63c2786b9e60f2ba4a607a98922d01d1c13111ff3a4"
+       }
+      }
+     ],
+     "units": 28,
+     "coverage": "all",
+     "classes": 576,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       28
+      ]
+     ],
+     "samples": 8125549936,
+     "device_s": 23.791704,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-22T13:18:29Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the integrals with a sunset sampled again with the cured surrogate (d3prod --rsurr 2)"
+    }
+   ],
+   "totals": {
+    "units": 28,
+    "units_sampled": 28,
+    "runs": 1,
+    "replicas": [
+     [
+      16,
+      28
+     ]
+    ],
+    "samples": 8125549936,
+    "device_s": 23.791704,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-22T13:18:29Z"
+  },
+  "w1s-rsurr2": {
+   "kind": "cured",
+   "accepts": [
+    "w1s-rsurr2"
+   ],
+   "list": {
+    "file": "inputs/w1s-list.txt.xz",
+    "sha256": "87b5fdfa023eb61e6f7b22164b4133192fa75c0d7a5da6d1a8f6f97a602da870",
+    "sha256_source": "9c3982110b0032a6c4983f366334c27aa6c694acbebafffc413efc2bf01e5858",
+    "units": 2,
+    "from": "rbar-d4sunset-gpu-2026-11-21/data/w1s-list.txt (the package's allocation)"
+   },
+   "bundle": {
+    "sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+    "label": "d4leaf-q24",
+    "q": 24,
+    "about": "the production's leaf bundle, which every job carries for its replay check of the production (bundle.txt); the cores read the leaf file below",
+    "leaf": {
+     "file": "leafc-r24.bin",
+     "sha256": "b2bb691989e26eb55713b13b6a9069a8578792804df20a8bba157f1ec3480b2f",
+     "cpu_package": {
+      "name": "rbar-w1leaf2-cpu-2026-11-19",
+      "sha256": "349f320d71f3d75276b193f309c206d9803a1d06daf33f940f311258216a63f2"
+     },
+     "plan": "inputs/w1s-plan.txt.xz",
+     "recipe": "inputs/w1s-recipe.txt.xz"
+    }
+   },
+   "kernel": {
+    "file": "s3-h025-r24.bin",
+    "sha256": "5e5f910bcf102750170a5d912ace098df65552ed14cef7274d0dd236def353e7",
+    "h": 0.025,
+    "nr": 241,
+    "nth": 65,
+    "svar": 1,
+    "hsub": 1,
+    "mu": 4
+   },
+   "sampler": "mode A mu 0.4 soft 0.5 adapt 3 lamcap 1, subG0: subnu artv 0 mart 1, R: rsurr 2",
+   "files": [
+    {
+     "name": "units-0000000.tsv",
+     "first": 0,
+     "rows": 2,
+     "sha256": "6d0ed6935bb3c352747408e1be47ff934e1a8daf54fb7a56cc2e656b892d7a43"
+    },
+    {
+     "name": "stats-0000000.tsv",
+     "first": 0,
+     "rows": 2,
+     "sha256": "4a7600378542e86295414c8f27333d68e5b86b26b81834beb69701a0721430d3"
+    }
+   ],
+   "inputs": {
+    "supersedes": {
+     "file": "inputs/supersedes.txt.xz",
+     "sha256": "0a1868b5db2e8afec00bbc172acf0963292a291d47b0095a4e72bb1dd2424aed",
+     "sha256_source": "79658c2143d9548d109206841ef0031c2ddc6976d587a4b075b1c7acb3d734da",
+     "from": "rbar-d4sunset-gpu-2026-11-21/manifest/supersedes.txt",
+     "about": "the roles of the keys of the cured parts (README, 'Cured parts'): replace (taken from the cured part alone) or validate (an exact value, only compared with it)"
+    }
+   },
+   "onept": {},
+   "tablecorr": {},
+   "assembly": {
+    "role": "supersedes",
+    "of": "w1s",
+    "rule": "every key of this part's list is a unit (core) of part w1s with the same key; a key that part w1s samples (no exact value, no zero by symmetry, no reduced form) is taken from this part's registers alone, never pooled with its own (the sampling densities differ, and its own have an infinite variance); a key with an exact value is only compared with it; manifest/supersedes.txt",
+    "replace": 2,
+    "validate": 0
+   },
+   "contributions": [
+    {
+     "id": "20261121-w1s-rsurr2-seed98001",
+     "seed": 98001,
+     "first": 24,
+     "reps": 16,
+     "part_label": "w1s-rsurr2",
+     "scale": "1",
+     "njobs": 1,
+     "package": {
+      "name": "rbar-d4sunset-gpu-2026-11-21",
+      "sha256": "f366057d3b8fa2728a7a0b5fe5c2ecaf115b5e521525eddaa87e60da906cf7ef"
+     },
+     "bundle_sha256": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+     "jobs": [
+      {
+       "job": 0,
+       "name": "sunset-w1s.results",
+       "exit": 0,
+       "wall_s": 90,
+       "production_s": 1.2,
+       "selftest_pass": 2,
+       "selftest_fail": 0,
+       "refcheck_pass": 1,
+       "refcheck_fail": 0,
+       "classes": 32,
+       "files": {
+        "settings.txt": "c523b5868107bfadaf7b8c71fa59e9ee68fc19ef46b357a795d5ffc4c9815125",
+        "list.txt": "dad7f4c118a4f34c2ca48226a5e761ef7be0400df0bcaa53affa0195e16258fd",
+        "bundle.txt": "792cfb51d5c1ec0e6715227ccfd8612de68eb11ad5214e861961347f18cc1b10",
+        "state.txt.xz": "1199f9f3d7028dbcd992f407ab5c239f5259847919ef1524b341ab3240406fed",
+        "results.txt.xz": "b5b20961814077ccc31a4f3bd7032406ac150264d9965b533a4e7b659459671a",
+        "run.log": "d482eac23eb7d4f426de702dc0a5e7bcd62dadf809d19222f3decef926073a0d",
+        "launch.log": "6e540dfbab1b59ce08ca504e9a2e6215dfbec56a21a149c806a814b665567208"
+       }
+      }
+     ],
+     "units": 2,
+     "coverage": "all",
+     "classes": 32,
+     "duplicates": 0,
+     "lines_cut": 0,
+     "replicas": [
+      [
+       16,
+       2
+      ]
+     ],
+     "samples": 320000000,
+     "device_s": 0.825273,
+     "complete": true,
+     "check": null,
+     "merged_utc": "2026-11-22T13:18:30Z",
+     "forced": false,
+     "warnings": [],
+     "note": "the integrals with a sunset sampled again with the cured surrogate (d3prod --rsurr 2)"
+    }
+   ],
+   "totals": {
+    "units": 2,
+    "units_sampled": 2,
+    "runs": 1,
+    "replicas": [
+     [
+      16,
+      2
+     ]
+    ],
+    "samples": 320000000,
+    "device_s": 0.825273,
+    "nbad": 0
+   },
+   "opened_utc": "2026-11-22T13:18:29Z"
+  }
+ }
+}

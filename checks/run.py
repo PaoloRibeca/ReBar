@@ -25,7 +25,7 @@
 """run.py -- run the checks and write REPORT.md.
 
 usage: run.py [--quick] [--list] [--report FILE] [ID ...]
-  ID ...     the checks to run (G1 ... T6, L1 ... L22; default: all)
+  ID ...     the checks to run (G1 ... T10, L1 ... L38; default: all)
   --quick    only the checks marked QUICK (each about a minute or less once the CPU binary exists)
   --list     print the checks (id, quick, claim) and exit
   --report   where to write the report (default checks/REPORT.md)
@@ -122,8 +122,8 @@ def commit():
 def write_report(path, allc, rows, dates, now_ids, argv):
     now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
     L = ["# Reproducibility checks: report", "",
-         "Written by `checks/run.py%s` on %s (Python %s, commit %s). Each claim is the paper's; the docstring of "
-         "`checks/<id>_*.py` gives its inputs, what runs and what PASS means, and `checks/README.md` how to run them. SKIP: the "
+         "Written by `checks/run.py%s` on %s (Python %s, commit %s). Each claim is that of a paper; the docstring of "
+         "`checks/<id>_*.py` gives its source, its inputs, what runs and what PASS means, and `checks/README.md` how to run them. SKIP: the "
          "part that needs the missing resource did not run here; the parts that could run passed, and the stored outputs of "
          "the run that had it were checked (see the numbers)." % ((" " + " ".join(argv)) if argv else "", now, platform.python_version(),
                                                                   commit()),
@@ -132,6 +132,10 @@ def write_report(path, allc, rows, dates, now_ids, argv):
     env = " ".join(k if "/" in os.environ[k] else "%s=%s" % (k, os.environ[k]) for k in sorted(os.environ) if k.startswith("REBAR_"))
     if env:
         L[2] += " Set: `%s`." % env
+    old = [c for c in allc if c in rows and c not in now_ids]
+    if old:
+        L[2] += (" The rows come from several runs: those of the checks named in this command from this one, the others from "
+                 "earlier runs, whose dates are at the end.")
     for cid, (p, claim, quick) in allc.items():
         if cid in rows:
             r = rows[cid]
@@ -140,7 +144,6 @@ def write_report(path, allc, rows, dates, now_ids, argv):
             L.append("| %s | %s | -- | not run yet | -- |" % (cid, cell(claim)))
     n = {s: sum(1 for c in allc if c in rows and rows[c][1] == s) for s in ("PASS", "FAIL", "SKIP")}
     L += ["", "%d PASS, %d FAIL, %d SKIP of %d checks." % (n["PASS"], n["FAIL"], n["SKIP"], len(allc))]
-    old = [c for c in allc if c in rows and c not in now_ids]
     if old:
         L.append("Rows kept from earlier runs: " + ", ".join("%s (%s)" % (c, dates.get(c, "?")) for c in old) + ".")
     L += ["", "<!-- rows: %s -->" % " ".join("%s=%s" % (c, dates[c]) for c in allc if c in dates)]

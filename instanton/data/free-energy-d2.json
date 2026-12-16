@@ -1,0 +1,181 @@
+{
+ "about": "The two-loop free energy of the one-component theory (N = 1) in d = 2, in the notation of Malatesta, Parisi and Rizzo, Nucl. Phys. B 922 (2017) 293 (MPR): their normalization and mass counterterm, dm^2 = -3 g G0(0) + 6 g^2 K(0) (with K(0) in every dimension, as there), and the determinant of the Faddeev-Popov matrix of the translations. 'result': the constants and the identities of the instanton, the partial sums of S, R, and per gauge ('perp': L_perp, the delta gauge of the translations; 'G': L_G, the Gaussian gauge) the diagrams, S extrapolated with its error, xi_ren and A X; 'AX', the 1/k coefficient of the free energy, -A xi_ren, in the gauge G, with its error; 'runs': the outputs of the programs, line by line. Written by instanton/freeenergy/freeenergy.py; its docstring gives the assembly and the errors.",
+ "provenance": "The programs of instanton/freeenergy (radial Green functions in partial waves, the instanton in long double), written from MPR's paper and first principles only, independently of instanton/numerics.",
+ "settings": {
+  "runs": [
+   "diag1 2 100 0.002",
+   "sdiag 2 100 0.004",
+   "rterm2"
+  ],
+  "grid": "s = log(1e-10) .. 30, r = log(1 + e^s); the step is the last argument of diag1 and sdiag",
+  "quadrature_allowance": 1.1e-07
+ },
+ "result": {
+  "d": 2,
+  "constants": {
+   "Phi0": 2.206200864650756,
+   "I2": 11.70089652456,
+   "I4": 23.401793049119,
+   "I6": 71.080171542043,
+   "A": 5.85044826228
+  },
+  "identities": {
+   "(107c)": [
+    3e-12,
+    0.0
+   ],
+   "L Delta Phi + x.grad Phi/2, largest": 8.165e-13,
+   "A, (1/d) int (grad Phi)^2, (I4 - I2)/d, I2/(4 - d)": [
+    5.85044826228,
+    5.85044826228,
+    5.85044826228,
+    5.85044826228
+   ],
+   "l = 1 zero eigenvalue": -3.661e-13,
+   "l = 2 part": [
+    5.850448262277,
+    5.85044826228
+   ],
+   "<tr E^2>": [
+    5.850448262279,
+    5.85044826228
+   ],
+   "tensor a, b": [
+    [
+     -1.462612065568,
+     1.462612065569
+    ],
+    [
+     -1.46261206557,
+     1.46261206557
+    ]
+   ]
+  },
+  "S_partial": {
+   "20": [
+    -0.125856423096,
+    -0.110044192246
+   ],
+   "40": [
+    -0.12585039887,
+    -0.110037795516
+   ],
+   "60": [
+    -0.125849993062,
+    -0.110037368441
+   ],
+   "80": [
+    -0.1258499095,
+    -0.110037276333
+   ],
+   "100": [
+    -0.125849887055,
+    -0.110037253172
+   ]
+  },
+  "R": -0.0071981540849,
+  "perp": {
+   "D104": 0.024526739007,
+   "a": -0.012241798208,
+   "b": -0.186199969126,
+   "b_identity": -0.186199969126,
+   "intH": -0.360668124493,
+   "S": {
+    "value": -0.12584987148340107,
+    "error": 1.21080196815616e-07,
+    "error_cutoff": 1.1080196815616006e-08,
+    "p": 4,
+    "p_measured": 4.064745008190393,
+    "three_point": [
+     -0.12584986040320426,
+     -0.12584987185798033
+    ],
+    "cutoffs": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ]
+   },
+   "base": 0.3403572669730198,
+   "J2": 0.0854635367384897,
+   "xi_ren": 0.42582080371150954,
+   "AX": -2.4912425811166736
+  },
+  "G": {
+   "D104": 0.007515969103,
+   "a": 1.4344655e-05,
+   "b": -0.011013230485,
+   "b_identity": -0.011013230485,
+   "intH": -0.018813977539,
+   "S": {
+    "value": -0.11003723710366395,
+    "error": 1.2811930182282762e-07,
+    "error_cutoff": 1.8119301822827616e-08,
+    "p": 4,
+    "p_measured": 4.3122984094980605,
+    "three_point": [
+     -0.11003721898436213,
+     -0.11003723885396043
+    ],
+    "cutoffs": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ]
+   },
+   "base": 0.3403572680219563,
+   "J2": 0.0854635367384897,
+   "xi_ren": 0.42582080476044604,
+   "AX": -2.4912425872534225
+  },
+  "gauge_difference": 1.0489364932197986e-09,
+  "xi_ren": [
+   0.42582080476044604,
+   3.8540684196170266e-07
+  ],
+  "AX": [
+   -2.4912425872534225,
+   2.2548027888256656e-06
+  ]
+ },
+ "runs": {
+  "diag1": [
+   "d=2  N=26513 ds=0.002  Phi(0)=2.206200864650756  C_tail=2.807007511775108",
+   "I2=11.700896524560 I4=23.401793049119 I6=71.080171542043  A=I4/4=5.850448262280  (1/d)int(grad Phi)^2=5.850448262280  virial (I4-I2)/d=5.850448262280 I2/(4-d)=5.850448262280",
+   "(107c) <DPhi|L|DPhi> = 0.000000000003   exact -d(d-2)A/4 = 0.000000000000",
+   "max |L DeltaPhi + x.gradPhi/2| on grid = 8.165e-13",
+   "l=2: sum_{mu nu}<S_mn|L|S_mn> = 5.850448262277   predicted A(d-1)(d+2)/4 = 5.850448262280",
+   "<tr E^2> = 5.850448262279 (pred d^2 A/4 = 5.850448262280)   <(tr E)^2> = 0.000000000003",
+   "tensor coefficients: a=-1.462612065568  b=1.462612065569   (pred a=-A/4=-1.462612065570, b=A/4=1.462612065570)",
+   "l=1 discrete zero eigenvalue eps0 = -3.661e-13",
+   "l=2 diag check linear vs Riccati at r=1.001: 1.128781277263754e-01  1.128781277263552e-01",
+   "A=5.850448262280  N_r=int r^{d-1}Phi'^2=1.862255520490  check A = Om N_r/d: 5.850448262280",
+   "---- gauge: L_perp (delta gauge) ----",
+   "(104)=int H^2 = 0.024526739007",
+   "(107a) = -0.012241798208",
+   "(107b) = -0.186199969126  via identity -0.186199969126",
+   " int H = -0.360668124493",
+   "Cauchy-Schwarz: |(107b)| <= 0.5*||Phi x.gradPhi||*sqrt(104) = 0.5*3.178360*sqrt(104) ; with MPR (104)=0.058015: 0.382775",
+   "---- gauge: L_G=(M+P)^-1 (Gaussian gauge) ----",
+   "(104)=int H^2 = 0.007515969103",
+   "(107a) = 0.000014344655",
+   "(107b) = -0.011013230485  via identity -0.011013230485",
+   " int H = -0.018813977539",
+   "Cauchy-Schwarz: |(107b)| <= 0.5*||Phi x.gradPhi||*sqrt(104) = 0.5*3.178360*sqrt(104) ; with MPR (104)=0.058015: 0.382775"
+  ],
+  "sdiag": [
+   "L=  20  S_perp=-0.125856423096  S_G=-0.110044192246",
+   "L=  40  S_perp=-0.125850398870  S_G=-0.110037795516",
+   "L=  60  S_perp=-0.125849993062  S_G=-0.110037368441",
+   "L=  80  S_perp=-0.125849909500  S_G=-0.110037276333",
+   "L= 100  S_perp=-0.125849887055  S_G=-0.110037253172"
+  ],
+  "rterm2": [
+   "d=2: I2=11.700896524560  R=-7.1981540849e-03   (MPR: -7.19815e-3)"
+  ]
+ }
+}

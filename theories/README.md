@@ -1,4 +1,4 @@
-# theories — a theory as data, and the graphs that follow from it
+# A theory as data, and the graphs that follow from it
 
 A theory is described here by a file, and the programs of this directory turn that file into the graphs of its
 correlation functions, each with its name and its exact coefficient. Nothing in them knows how the graphs will be
@@ -7,7 +7,9 @@ integrated.
 | File | What it is |
 |---|---|
 | [`phi4-zm.json`](phi4-zm.json) | the massive $\phi^4$ theory at zero momentum: the theory of the ten-loop computation |
-| [`groups/`](groups/README.md) | the index structure of a theory as data: $O(N)$, the cubic model, $O(n)\times O(m)$, and the colour of QCD and the charge of QED as tests of the format |
+| [`groups/`](groups/README.md) | the index structure of a theory as data: $O(N)$, the cubic model, $O(n)\times O(m)$, $U(n)\times U(m)$, and two test files of the format |
+| [`instanton-ON.json`](instanton-ON.json), [`instanton-ON-reduced.json`](instanton-ON-reduced.json) | the expansion around the $O(N)$ instanton to relative order $t^4$ ([`../instanton/`](../instanton/README.md)): the elements of the fluctuation action and of the Jacobian, the sources, the conventions; and the colours of its reduced and regrouped lists |
+| [`SCHEMA.md`](SCHEMA.md), [`IDENTIFIER.md`](IDENTIFIER.md) | every key of a theory file, on the instance of the instanton; the grammar and the algorithm of the name of a graph |
 | `rules.py` | the reader of a theory file: it checks every key, rejects the unknown ones, and converts the rationals and the polynomials (`python3 rules.py FILE` prints a summary) |
 | `forge.py`, `src/`, `Makefile` | the generator of the graphs, in Python and in C++ (`make` builds `bin/rebar-forge.graphs`) |
 | `strands.py` | the group factor of a graph from a group file (its C++ counterpart is `../groups/build/rebar-forge.groups`) |
@@ -48,7 +50,7 @@ element contributes, and with which conventions the coefficients are to be read.
 | `decorations` | the marks a graph may carry |
 | `identifier` | which name the lists of the theory carry (Sec. 4) |
 | `glyphs` | the symbols with which the graphs are drawn (Sec. 7) |
-| `implementations`, `notes`, `todo` | where the conventions are implemented, the conventions in words, the open points |
+| `implementations`, `notes`, `todo` | where the conventions are implemented, the conventions in words, notes |
 
 The $\phi^4$ file in short: one field, `phi`, with $N$ components, whose line has the colour `G`; three point colours,
 the quartic vertex `g4`, the insertion `m2` of $\frac12\phi^2$, and the end `ext` of an external leg; one element,
@@ -100,14 +102,15 @@ The lists of $\phi^4$ carry the Nickel index (`ee11|ee|`, `e111|e|`), which is s
 ## 5. The group factor
 
 The factor that the internal symmetry gives a graph is computed from a **group file** ([`groups/`](groups/README.md)),
-not from the theory file: the index of a field is a tuple of strands, a vertex is a sum of patterns that join the
-strand ends of its legs with polynomial coefficients, and the factor of a graph is a product of matrices with
-polynomial entries over the partitions of the open strand ends. `strands.py` is the reference implementation;
-`../groups/build/rebar-forge.groups` is the one in C++ that produces the weights of the cubic and $O(n)\times O(2)$ models.
+not from the theory file: the index of a field is a tuple of strands, a vertex is a sum of patterns that join the strand
+ends of its legs with polynomial coefficients, and the factor of a graph is a product of matrices with polynomial
+entries over the partitions of the open strand ends. `strands.py` is the reference implementation;
+`../groups/build/rebar-forge.groups` is the one in C++ that produces the weights of the cubic and $O(n)\times O(2)$
+models.
 
 ```
 python3 strands.py groups/ON.json --nickel 'ee11|ee|'
-python3 strands.py groups/QCD.json --graph 'qqg qqg : 0.1-1.0 0.2-1.2'
+python3 strands.py groups/OnxOm.json --nickel 'ee12|e22|e|' --set m=2
 ```
 
 ## 6. The generator
@@ -134,14 +137,15 @@ python3 forge.py check 6                                   # the lists of phi^4 
   end. Nine loops of $\Gamma^{(4)}$ take three and a half minutes and 350 MB, nearly all of it the enumeration.
 - With `--topologies-from` the bare graphs are read from a stored list instead of enumerated. The ten-loop list of
   $\Gamma^{(4)}$, whose enumeration needs several GB, is decorated in seven minutes and 270 MB.
-- `bin/rebar-forge.graphs --pieces DESCRIPTION.json` generates the pieces of a theory whose functions need more than the section
-  `functions` states (sources at two points, an index rule followed by the generator), from a description written as
-  data.
+- `bin/rebar-forge.graphs --pieces DESCRIPTION.json` generates the pieces of a theory whose functions need more than the
+  section `functions` states (sources at two points, an index rule followed by the generator), from a description
+  written as data.
 
 What has been compared: the graphs and coefficients of $\Gamma^{(4)}$ at one to ten loops and of $\Gamma^{(2)}$ at two
 to ten are those of the lists of the ten-loop computation (1 593 254 graphs at ten loops), and with the group file of
-$O(N)$ the weight polynomials are those of the ledger's classes. The enumeration of the bare graphs is shared with the
-program that made the lists.
+$O(N)$ the weight polynomials are those of the ledger's classes; the graphs of the expansion around the instanton
+generated from `instanton-ON.json` are those of its Wick generator, term by term (checks L14 and L21). The enumeration
+of the bare graphs is shared with the program that made the lists.
 
 ## 7. Glyphs and automatic drawing
 
@@ -160,10 +164,11 @@ python3 drawgraph.py --rules phi4-zm.json --styles         # one FeynCAD macro p
 | Check | What it establishes |
 |---|---|
 | G6 | the conventions of the $\phi^4$ file give the symmetry factors of the lists, by direct Wick contraction and through the automorphisms |
-| G7 | the group factors from the group files: the $O(N)$ weights of the ledger's classes, the cubic and $O(n)\times O(2)$ weights of the two programs with those models written in, and 23 colour factors of QCD and QED against their closed forms |
+| G7 | the group factors from the group files: the $O(N)$ weights of the ledger's classes, the cubic and $O(n)\times O(2)$ weights of the two programs with those models written in, and 23 group factors in closed form |
 | G8 | the generator in C++ prints what the one in Python prints; its graphs and coefficients are those of the lists; with the group file of $O(N)$ it gives the ledger's weight polynomials |
 | T7 | the strand engine in C++ prints what the one in Python prints, and its per-order sums are those of the two earlier programs, file for file |
 | I5 | the integrator builds its kinds of integrand as its file and the renormalization rules state ([`../transformations/`](../transformations/README.md)) |
 | I6 | the programs of the transformation layer apply the rule files as I5's reference and the integrator do ([`../transformations/`](../transformations/README.md)) |
+| L14, L21 | the graphs of the expansion around the instanton generated from `instanton-ON.json` and the bare topologies (`../instanton/topological/`) are those of the Wick generator, term by term in the neutral identifier, to relative order $t^3$ and $t^4$ |
 
-They are run by `make -C ../checks G6 G7 G8 T7 I5 I6`.
+They are run by `make -C ../checks G6 G7 G8 T7 I5 I6 L14 L21`.

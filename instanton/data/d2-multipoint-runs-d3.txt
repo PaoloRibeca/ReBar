@@ -1,0 +1,59 @@
+# d2-multipoint-runs-d3.txt -- the runs of higher/qmc.cpp behind d2-multipoint-d3.txt (2026-11-01): the
+# production passes on the h = 0.025 table (d3-prod: every integral; d3-prod2: a second pass of the rings and
+# tetrahedra; d3-prod1b: ring 319 again, its first pass gave nan) and the change F(h = 0.0125) - F(h = 0.025) at the
+# same points (d3-tabdiff).  Columns: id, name, dd value and error, gd value and error, wall time (two threads).
+# The keys (higher/multipoint_d2.py has them):
+#   227 4|Phi;Phi;Phi;Phi|0-1L,0-1L,0-2L,1-3L,2-3L,2-3L||0
+#   228 4|Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-2L,1-3L,2-3L||0
+#   242 4|Phi;Phi;Phi;Phi|0-1L,0-1L,0-2L,1-3L,2-3LT,2-3LT||0
+#   251 3|1;Phi;Phi|0-1L,0-1L,0-2L,0-2L,1-2L||0
+#   270 4|Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-2LT,1-3LT,2-3LT||0
+#   284 3|1;Phi;Phi|0-1L,0-1L,0-2LT,0-2LT,1-2L||0
+#   318 4|Phi;Phi;Phi;Phi|0-1L,0-1LT,0-2LT,1-3LT,2-3L,2-3LT||0
+#   319 4|Phi;Phi;Phi;Phi|0-1L,0-2LT,0-2LT,1-3LT,1-3LT,2-3L||0
+#   320 4|Phi;Phi;Phi;Phi|0-1L,0-2LT,0-3LT,1-2LT,1-3LT,2-3L||0
+#   332 3|1;Phi;Phi|0-1L,0-1LT,0-2L,0-2LT,1-2LT||0
+#   335 3|1;Phi;Phi|0-1LT,0-1LT,0-2LT,0-2LT,1-2L||0
+## d3-prod
+# 2026-11-01 10:30 out/s3-h025.bin opts --s 20 --n 262147 --seed 31 --forests --rpl 0.5 --b1 2 --b2 4 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+251 tri L2 L2 L                dd 3.9540355903e-03 3.48e-07 gd 4.5707150670e-03 4.07e-07  61s
+284 tri L2 LT2 L               dd 4.2522691048e-03 1.58e-07 gd 4.7488852592e-03 1.55e-07  60s
+332 tri LLT LLT LT             dd 5.1434131093e-03 2.38e-07 gd 5.6627269592e-03 2.44e-07  62s
+335 tri LT2 LT2 L              dd 4.9571240003e-03 1.27e-07 gd 5.3020309042e-03 1.37e-07  55s
+# 2026-11-01 10:34 out/s3-h025.bin opts --s 20 --n 262147 --seed 32 --forests --rpl 0.5 --b1 3 --b2 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+227 ring L2 L L2 L             dd 1.0876704620e-03 3.39e-07 gd 1.5998354265e-03 5.24e-07  177s
+242 ring L2 L LT2 L            dd 1.2589893554e-03 3.91e-07 gd 1.6593971626e-03 4.13e-07  172s
+318 ring LLT LT LLT LT         dd 9.9133923770e-04 9.87e-08 gd 1.2044109730e-03 1.13e-07  208s
+319 ring L LT2 L LT2           dd nan nan gd nan nan  176s
+# 2026-11-01 10:46 out/s3-h025.bin opts --s 20 --n 262147 --seed 33 --forests --rpl 0.5 --b1 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+228 tetra all L                dd -2.5373995844e-04 1.62e-07 gd -4.2435082608e-04 2.35e-07  563s
+270 tetra L-star LT-triangle   dd -2.7946297221e-05 6.85e-08 gd -8.8199166844e-06 8.06e-08  541s
+320 tetra LT 4-cycle           dd 2.7685289726e-04 4.71e-08 gd 3.7009734358e-04 5.06e-08  685s
+## d3-prod2
+# 2026-11-01 11:24 out/s3-h025.bin opts --s 20 --n 262147 --seed 62 --forests --rpl 0.5 --b1 3 --b2 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+227 ring L2 L L2 L             dd 1.0873868738e-03 4.15e-07 gd 1.5996466967e-03 5.98e-07  228s
+242 ring L2 L LT2 L            dd 1.2594920199e-03 2.89e-07 gd 1.6601314563e-03 3.92e-07  261s
+318 ring LLT LT LLT LT         dd 9.9119802445e-04 1.58e-07 gd 1.2042772673e-03 1.60e-07  240s
+319 ring L LT2 L LT2           dd 1.7209593399e-03 1.48e-07 gd 2.0805745909e-03 1.36e-07  243s
+# 2026-11-01 11:40 out/s3-h025.bin opts --s 20 --n 262147 --seed 63 --forests --rpl 0.5 --b1 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+228 tetra all L                dd -2.5346613492e-04 1.29e-07 gd -4.2368769315e-04 2.43e-07  793s
+270 tetra L-star LT-triangle   dd -2.8002075542e-05 8.85e-08 gd -8.8734179265e-06 1.03e-07  766s
+320 tetra LT 4-cycle           dd 2.7676579692e-04 5.22e-08 gd 3.7003574862e-04 5.05e-08  474s
+## d3-prod1b
+# 2026-11-01 12:14 out/s3-h025.bin opts --s 20 --n 262147 --seed 32 --forests --rpl 0.5 --b1 3 --b2 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+319 ring L LT2 L LT2           dd 1.7211260495e-03 1.26e-07 gd 2.0807688946e-03 1.39e-07  121s
+## d3-tabdiff
+# 2026-11-01 11:16 out/s3-h025.bin opts --s 10 --n 32771 --seed 41 --tab2 out/s3-h0125.bin --forests --rpl 0.5 --b1 2 --b2 4 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+251 tri L2 L2 L                dd 9.2278838134e-08 1.76e-10 gd 1.4483968287e-07 2.22e-10  11s
+284 tri L2 LT2 L               dd 6.8536541904e-08 5.17e-11 gd 9.3290517000e-08 6.25e-11  12s
+332 tri LLT LLT LT             dd 3.9030728840e-08 1.93e-11 gd 4.6042829054e-08 1.56e-11  12s
+335 tri LT2 LT2 L              dd 3.4349254424e-08 2.50e-11 gd 3.6841258551e-08 2.72e-11  7s
+# 2026-11-01 11:17 out/s3-h025.bin opts --s 10 --n 32771 --seed 42 --tab2 out/s3-h0125.bin --forests --rpl 0.5 --b1 3 --b2 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+227 ring L2 L L2 L             dd -2.1575885500e-08 1.66e-10 gd -2.2486046878e-08 2.84e-10  27s
+242 ring L2 L LT2 L            dd -1.4711575472e-08 6.41e-11 gd -6.5573673654e-09 8.30e-11  26s
+318 ring LLT LT LLT LT         dd 2.0476010589e-08 2.26e-11 gd 2.4510449657e-08 2.67e-11  34s
+319 ring L LT2 L LT2           dd -1.6781070876e-08 2.72e-11 gd -1.4188034078e-08 2.45e-11  24s
+# 2026-11-01 11:18 out/s3-h025.bin opts --s 10 --n 32771 --seed 43 --tab2 out/s3-h0125.bin --forests --rpl 0.5 --b1 3 --aiter 4 --alloc --vbins 30 --viter 6 --vtrain 4000
+228 tetra all L                dd 3.4119968032e-08 6.30e-11 gd 5.8073720334e-08 9.35e-11  84s
+270 tetra L-star LT-triangle   dd 2.0304276389e-08 1.05e-11 gd 2.7793327897e-08 1.55e-11  86s
+320 tetra LT 4-cycle           dd 9.0678064188e-09 9.12e-12 gd 1.1767742366e-08 1.05e-11  101s

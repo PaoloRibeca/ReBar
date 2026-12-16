@@ -1,4 +1,4 @@
-# transformations — rules that turn a list of graphs into another
+# Rules that turn a list of graphs into another
 
 The middle layer of three:
 

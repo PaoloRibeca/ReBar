@@ -1,6 +1,6 @@
 {
- "_comment": "The constants of the leading large-order estimate in d = 3 (series/largeorder.py), in its normalization, the only place they are typed. Each value is a decimal string of its certified significant digits ('digits'): every digit but the last is certain, the last uncertain by 'error' (a number of units of it); series/largeorder.py reads them, and more digits need no change of code. Check L5 compares them with what instanton/ computes (integrals-d3.json, numerics' determinants) and with the values of U. D. Jentschura ('confirmed'), S3 with largeorder.py and resum.py.",
- "provenance": "High-precision computation in C++ with FLINT/Arb (a separate program, not part of ReBar). The instanton and its integrals by Taylor-series integration in ball arithmetic, to 146-148 digits: the balls, two runs at different settings and the same solver in d = 1 against the exact values (173 digits) support them. The determinants by Gel'fand-Yaglom partial waves with the tail in l fitted to its asymptotic expansion, to 117 digits: the same code in d = 1 against the exact determinants (139 digits and more), the zero-mode closed forms, and the sum over l with its tail on the potential sech^2 against its exact value (120 digits) support them; the tail of the instanton's own potential has no exact check. The integrals agree with Giorgini et al., Phys. Rev. D 110, 036003 (2024), to all of its digits and with ReBar's 30 digits (instanton/data/integrals-d3.json); the determinants with ReBar's double-precision ones (instanton/numerics, 'double_precision' below) and with U. D. Jentschura's private communication ('confirmed' below).",
+ "_comment": "The constants of the leading large-order estimate in d = 3 (series/largeorder.py), in its normalization, the only place they are typed. Each value is a decimal string of its certified significant digits ('digits'): every digit but the last is certain, the last uncertain by 'error' (a number of units of it); series/largeorder.py reads them, and more digits need no change of code. Check L5 compares them with what instanton/ computes (integrals-d3.json, numerics' determinants) and with the independent evaluations ('confirmed', 'second', 'spectrum'), S3 with largeorder.py and resum.py.",
+ "provenance": "High-precision computation in C++ with FLINT/Arb (a separate program, not part of ReBar). The instanton and its integrals by Taylor-series integration in ball arithmetic, to 146-148 digits: the balls, two runs at different settings and the same solver in d = 1 against the exact values (173 digits) support them. The determinants by Gel'fand-Yaglom partial waves with the tail in l fitted to its asymptotic expansion, to 117 digits: the same code in d = 1 against the exact determinants (139 digits and more), the zero-mode closed forms, and the sum over l with its tail on the potential sech^2 against its exact value (120 digits) support them; the tail of the instanton's own potential has no exact check. The integrals agree with Giorgini et al., Phys. Rev. D 110, 036003 (2024), to all of its digits and with ReBar's 30 digits (instanton/data/integrals-d3.json); the determinants with ReBar's double-precision ones (instanton/numerics, 'double_precision' below) and with the independent evaluations of the co-authors ('confirmed', 'second' and 'spectrum' below).",
  "constants": {
   "Phi0": {
    "value": "4.337387679976994356522109173841761465745284082970785762761882558415947364399340803422700384054752994702911515084113747255874870865983421665673281720",
@@ -78,13 +78,23 @@
   "H3": "13.563312"
  },
  "confirmed": {
-  "_comment": "U. D. Jentschura, private communication (2026)",
+  "_comment": "An independent evaluation of the constants (L. T. Giorgini and U. D. Jentschura); the determinants are those of the key 'second'. Each value is the source's rounded to its digits (check L5).",
   "AA": "113.383507815277",
-  "DBAR1": "10.5457401392",
-  "DBAR13": "1.4571297513",
+  "DBAR1": "10.545740139232",
+  "DBAR13": "1.457129751276",
   "I1": "31.6915218383",
   "I6": "659.8683515446",
   "H3": "13.5633119783",
   "A": "18.89725130254619"
+ },
+ "second": {
+  "_comment": "The determinants by an independent implementation of the partial-wave construction (L. T. Giorgini and U. D. Jentschura): Gel'fand-Yaglom ratios of the radial equations, angular cutoffs 800 and 1000, the tail in the angular momentum from a fit of its asymptotic expansion; 'error' is their total numerical allowance, not a rigorous bound.",
+  "DBAR1": {"value": "10.545740139232", "error": "3.8e-11"},
+  "DBAR13": {"value": "1.457129751276", "error": "1.2e-11"}
+ },
+ "spectrum": {
+  "_comment": "The determinants from the discrete spectrum, a different method (L. T. Giorgini and U. D. Jentschura): the eigenvalues of the radial problems on a lattice uniform in ln r, the products extrapolated in the cutoff on the eigenvalues; 'error' is the margin of that extrapolation.",
+  "DBAR1": {"value": "10.545739", "error": "9.4e-6"},
+  "DBAR13": {"value": "1.45712965", "error": "1.4e-7"}
  }
 }

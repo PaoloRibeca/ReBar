@@ -1,0 +1,1 @@
+46.2 CPU s per table at q 24 on one core of an i7-8550U (shared, loaded)

@@ -1,4 +1,4 @@
-# results/checks — reference data of the reproducibility checks
+# Reference data of the reproducibility checks
 
 What the checks of [`../../checks/`](../../checks/README.md) compare against when a live recomputation is not
 possible here (no GPU, no mpmath) or would depend on a file outside the repository, and the inputs they and
@@ -23,7 +23,10 @@ possible here (no GPU, no mpmath) or would depend on a file outside the reposito
 | `groups/gsums/UnxUm/` | T9, `make -C groups` | the general sums of $U(n)\times U(m)$ (`theories/groups/UnxUm.json`, $n$ and $m$ symbolic) of every class of b1–b10, h2–h10, c1–c10, made on a CPU cluster on 14 November 2026 by the package `rebar-unum-gsums-2026-11-13b.tar` (191 CPU core-hours; no class failed): one file per order, xz-compressed, as `groups/gsums.py` reads them; `summary.txt` of the run, `SHA256SUMS` of the files, `received.sha256` of the files as received, of the class tables, of the group file, of the package and of the archive of its results ([`../../groups/README.md`](../../groups/README.md)) |
 | `groups/weights-cost.tsv` | T5, `make -C groups` | the cost of the tensor weights of the cubic, $O(n)\times O(2)$ and $O(n)\times O(3)$ models made on the workstation (every order of the cubic model, every order but b10 of the other two): per order the summary line of the engine (`groups/build/<model>/<order>.log` of the tree that made the stored sums, 12–15 November 2026), its classes, threads, wall time and the time of its threads, copied by a script; `groups/paper.py` sums the last per model for the paper |
 | `groups/orders/onm/`, `groups/orders/onm3/` | T1, T9, `make -C groups` | the ten-loop four-point order (b10) of the $O(n)\times O(2)$ and $O(n)\times O(3)$ models (`theories/groups/OnxOm.json` with $m=2$ and $m=3$) in the form of the engine's order files with the exact checks of every class, made on a CPU cluster on 26 and 27 November 2026 by the package `rebar-onm-checked-2026-11-26.tar` (about 43 CPU core-hours per model; no class failed, every class passing both checks): one file per model, xz-compressed, as `groups/gsums.py stored` reads it; `summary.txt` of the run, `SHA256SUMS` of the file, `received.sha256` of the file as received, of the class table, of the group file, of the package and of the archive of its results ([`../../groups/README.md`](../../groups/README.md)) |
-| `gau/beta.specs` | G4 | GAU's four-loop tables (P. Ribeca, 2005; GAU's `beta.specs`, SHA-256 `11a479d71dcbb6a87d52ef8f1a3e75954c809c1502500e3eb79feb9cd603b5f0`): one line per graph, with the weight and $O(N)$ polynomial computed by GAU |
+| `gau/beta.specs` | G4 | the four-loop tables of GAU, the 2003 graph code (P. Ribeca, 2005; GAU's `beta.specs`, SHA-256 `11a479d71dcbb6a87d52ef8f1a3e75954c809c1502500e3eb79feb9cd603b5f0`): one line per graph, with the weight and $O(N)$ polynomial computed by GAU |
+
+The reference data of the checks of the expansion around the instanton (the L family) are with its data, in
+[`../../instanton/data/`](../../instanton/README.md) and [`../../instanton/ledger/`](../../instanton/ledger/README.md).
 
 The complete records of these campaigns (reports, logs, environment records) are kept outside the public repository,
 and the run files of the ledger's contributions are in its run archive. The copies here are those files without what

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # N5_pooling.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
-# Check N5: the ledger is what its archived runs give (its invariants, and a replay bit for bit), and independent
-# runs of a class are consistent (the per-class chi^2 of every merge test, and the scatter of every order).
+# Check N5: the ledger is what its archived runs give (its invariants, and a replay, its registers bit for bit), and
+# independent runs of a class are consistent (the per-class chi^2 of every merge test, and the scatter of every order).
 #
 # This program was designed and developed by the author(s),
 # with the assistance of the following AI tool(s):
@@ -36,12 +36,14 @@ the repository).
 What runs:
   (a) series/rebar-merge.py --check, the invariants: every file's SHA-256 as recorded; per order the sum of n over
       the classes equal to the samples folded by its runs, the sum of k (from their coverage) to the classes they
-      folded; the statistics of orders.json equal to those recomputed from the stats; weights for every class;
+      folded; the statistics of orders.json equal to those recomputed from the stats (bitwise with the Python and
+      the libm that wrote them, within 1e-9 relative elsewhere: sum() is compensated from Python 3.12, and a few of
+      the recomputed sums, errors and pulls then differ in their last digits); weights for every class;
   (b) series/rebar-merge.py --replay: the ledger rebuilt from the archived runs, in manifest order, into a temporary
-      directory, every rule and merge test run again, and compared with the ledger byte for byte (every stats and
-      weights file, and orders.json with the manifest; a merge test recorded by an earlier form of the statistic
-      may differ in its numbers, which the tool reports, never in its verdict: check S7); SKIP when the archive is
-      absent;
+      directory, every rule and merge test run again, and compared with the ledger: every stats and weights file
+      byte for byte, orders.json with the manifest as in (a), its statistics within 1e-9 relative (bitwise with the
+      Python and the libm that wrote them); a merge test recorded by an earlier form of the statistic may differ in
+      its numbers, which the tool reports, never in its verdict (check S7); SKIP when the archive is absent;
   (c) the merge test of every run that had classes in common with the pool before it (its manifest entry,
       check_detail: chi^2, dof, p, largest |z|, Bonferroni p; recomputed by (b)), and no forced merge;
   (d) the scatter between seeds of every order with such tests (orders.json scatter: the sum of their chi^2 over the
@@ -49,13 +51,14 @@ What runs:
 PASS: (a) every invariant holds, (b) the replay is identical, every test of (c) has p > 1e-6 and Bonferroni
 p > 1e-6, every order of (d) has p > 1e-6.
 """
-import os, sys
+import os, re, sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
-CLAIM = "the ledger replays bit for bit from its archived runs, and independent runs of a class are consistent (per-class chi^2) (Sec. II C 4, III A)"
+CLAIM = ("the ledger replays from its archived runs (the registers bit for bit, the orders' statistics within 1e-9 "
+         "relative), and independent runs of a class are consistent (per-class chi^2) (Sec. II C 4, III A)")
 QUICK = False   # the replay of the archive takes minutes
 P_MIN = 1e-6
 
@@ -88,7 +91,9 @@ def main():
         lines = so.splitlines()
         print("(b) rebar-merge.py --replay: %s" % (lines[-1] if lines else se.strip()[-300:]))
         ok = ok and st == 0
-        replay = "replay of %d archived runs %s" % (nruns, "identical bit for bit" if st == 0 else "DIFFERENT")
+        close = lines and re.search(r"orders.json within [^,]*, largest [^);]*", lines[-1])
+        how = "identical (registers bit for bit, %s)" % close.group(0) if close else "identical bit for bit"
+        replay = "replay of %d archived runs %s" % (nruns, "DIFFERENT" if st else how)
     # (c) the merge test of every run, (d) the scatter of every order
     ntests, worst, worst_b, forced, scat, nclasses = 0, (1.0, None), (1.0, None), [], [], 0
     print("(c, d) merge tests (each run against the pool before it) and scatter between seeds:")

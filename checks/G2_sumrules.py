@@ -30,7 +30,7 @@ list passes it with the full O(N) polynomial through ten loops, and the rows of 
 Gamma(2) at L = 2-10) are these polynomials; at N = 1 they give Sigma_4,9 = 2245562203/4608 and Sigma_4,10 =
 4057808535/1024 for the 197022 nine-loop and 1593254 ten-loop four-point graphs, and Sigma_2,10 = 506798407/41472
 for the 59614 ten-loop two-point graphs.  The six-, eight- and ten-point lists (gamma6_L1-8, gamma8_L1-7,
-gamma10_L1-5, the zero-momentum couplings of the equation of state) pass the same test against the Gamma_2k
+gamma10_L1-5, the zero-momentum functions of six, eight and ten legs) pass the same test against the Gamma_2k
 coefficients derived by the Legendre transform of the radial generating function (zerodim_on.py).
 
 Inputs: integrators/tropical/data/lists/* (Nickel lists; gamma4_L10.txt.xz is xz-compressed), graphs/lists/* (the

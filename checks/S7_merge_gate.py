@@ -2,8 +2,8 @@
 # S7_merge_gate.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
 # Check S7: the merge gate of the ledger (rule 6 with the errors inflated by their own uncertainty) leaves the
-# ten-loop ledger as it was, accepts the o6 production run against
-# its pilot, refuses a shifted run, and a batch with a refused run merges the others.
+# ten-loop ledger as it was, accepts a production run against its
+# pilot, refuses a shifted run, and a batch with a refused run merges the others.
 #
 # This program was designed and developed by the author(s),
 # with the assistance of the following AI tool(s):
@@ -31,17 +31,16 @@ through z = (v - V)/sqrt(e_eff^2 + E_eff^2), each error inflated by its own unce
 sqrt((kappa - 1)/(4 n))).  The ten-loop orders (b, h, c: kappa/n ~ 1e-4 at ten loops, up to a few 1e-3 at seven) are
 not affected:
 their registers replay byte for byte and their recorded merge tests move by less than 5e-3 relative in chi^2
-(measured: at most 2.0e-3, c7).  The production run of o6 (15466 classes, refused by the plain statistic with
-chi^2/dof 1.061, p 8.4e-8 against a pilot whose classes sit at the 16384-sample floor with kurtosis up to 3.6e4)
-passes against that pilot with the inflated statistic (chi^2/dof 1.050, p 9e-6); the pilot is taken from
-the archive, since the ledger leaves a pilot out of an order with production runs ("Heavy tails", measure 3).  A
+(measured: at most 2.0e-3, c7).  A production run refused by the plain statistic against a pilot whose classes sit
+at the 16384-sample floor passes against it with the inflated one; the pilot is taken from the archive, since the
+ledger leaves a pilot out of an order with production runs ("Heavy tails", measure 3).  A
 run shifted by 5 sigma_eff on 1% of its classes is refused.  A batch in which a run is refused merges the runs after it (the chunks written by the abandoned first pass are read again: the
 register files of orders.json describe the files on disk until the transaction commits).
 
 Inputs: ledger/ (orders.json, the registers), the archive of the runs next to it (ledger-archive/<order>/<id>.json.xz,
 outside git; SKIP without it), integrators/tropical/data/lists.  (c) and (d) take the o6 production run from the archive (the
 first o6 contribution whose seed is below the pilots' 900000) or, before it is merged, from $REBAR_O6_RUN (its run
-JSON, plain or .xz, or the job's eos-results tarball), and its pilot from the archive (the archived o6 runs with a
+JSON, plain or .xz, or the job's results tarball), and its pilot from the archive (the archived o6 runs with a
 seed of 900000 or more); SKIP for those parts without them.
 What runs:
   (a) series/rebar-merge.py --replay into a scratch directory: every stats and weights file byte for byte;
@@ -62,14 +61,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
 CLAIM = ("the merge gate: the errors inflated by their own uncertainty leave the ten-loop ledger "
-         "as it was (registers byte for byte, merge tests to 5e-3 with the same verdicts), the o6 production run passes "
-         "against its pilot, a run shifted by 5 sigma_eff on 1% of its classes is refused, a batch with a refused run "
+         "as it was (registers byte for byte, merge tests to 5e-3 with the same verdicts), a production run passes against "
+         "its pilot, a run shifted by 5 sigma_eff on 1% of its classes is refused, a batch with a refused run "
          "merges the others (doc/LEDGER.md rule 6, Heavy tails)")
 QUICK = False   # the replay of the archive takes minutes
 P_MIN = 1e-6
 REL_MAX = 5e-3           # the largest relative change of a recorded b/h/c chi^2 under the inflated statistic (measured
                          # 2.0e-3, c7 replica 2, 2026-11-08: kappa/n of a seven-loop class is up to a few 1e-3)
-PILOT_SEED = 900000      # the EOS pilots' seeds are 900000 + i (integrators/tropical/eos/README)
+PILOT_SEED = 900000      # the pilots' seeds are 900000 + i
 POLICY_KEYS = ("kind", "L", "list", "list_sha256", "graphs", "target_rel", "closed", "rows")
 CONS = re.compile(r"consistency: chi2 ([0-9.e+-]+) / (\d+) classes \(chi2/dof ([0-9.e+-]+), p = ([0-9.e+-]+)\); largest \|z\| ([0-9.]+) "
                   r"\(Bonferroni p = ([0-9.e+-]+)\)")

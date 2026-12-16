@@ -53,7 +53,8 @@ What runs:
       weight polynomial S_G T_G(N);
   (d) if instanton/ and the cached list are present: topogen.py --describe for every piece and order through
       relative O(t^3), forge --pieces on it, and the term list equal to the cached pieces.json of topogen.py, term
-      for term and in its text (the generator field aside); skipped otherwise (the public tree has no instanton/).
+      for term and in its text (the generator field aside); skipped otherwise (check L14 writes the cached list:
+      run it first).
 PASS: every comparison equal.
 """
 import contextlib
@@ -349,7 +350,7 @@ def main():
     for p in problems[:20]:
         print("  " + p)
     C.verdict("G8", not problems, "%d graphs as forge.py, %d as the lists, %d classes with the O(N) weights, %s%s" % (
-        na, nb, nc, "%d terms as topogen.py" % nd if nd is not None else "topogen.py not compared (no instanton/)",
+        na, nb, nc, "%d terms as topogen.py" % nd if nd is not None else "topogen.py not compared (no cached term list: run L14 first)",
         "" if not problems else "; %d DIFFERENCES" % len(problems)))
 
 

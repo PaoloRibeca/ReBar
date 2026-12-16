@@ -1,0 +1,92 @@
+{
+ "about": "the H200 production of 2026-11-05 with rbar-d4trop-gpu-prod-2026-11-04 (sha256 978760a2...) and the leaf bundle d4leaf-q24 (sha256 764f2a53...); written by the script runsummary.py of the runs (not in the repository)",
+ "parts": {
+  "d3": {
+   "units": 2030,
+   "samples": 1918959723680.0,
+   "device_s": 6226.16246900001,
+   "replicas": [
+    32
+   ],
+   "jobs": [
+    {
+     "job": "out-d3-j0",
+     "exit": 0,
+     "wall_s": 3243,
+     "selftest_pass": 1055,
+     "selftest_fail": 0,
+     "refcheck_pass": 67,
+     "refcheck_fail": 0
+    },
+    {
+     "job": "out-d3-j1",
+     "exit": 0,
+     "wall_s": 3240,
+     "selftest_pass": 1041,
+     "selftest_fail": 0,
+     "refcheck_pass": 68,
+     "refcheck_fail": 0
+    }
+   ],
+   "integrals": {
+    "all": 4292,
+    "onept": 2262,
+    "reduced": 1292,
+    "unchanged": 738
+   }
+  },
+  "d4": {
+   "units": 63143,
+   "samples": 6020602238240.0,
+   "device_s": 30686.5420719999,
+   "replicas": [
+    32
+   ],
+   "jobs": [
+    {
+     "job": "out-d4-j0",
+     "exit": 0,
+     "wall_s": 10199,
+     "selftest_pass": 15904,
+     "selftest_fail": 0,
+     "refcheck_pass": 991,
+     "refcheck_fail": 0
+    },
+    {
+     "job": "out-d4-j1",
+     "exit": 0,
+     "wall_s": 10257,
+     "selftest_pass": 15903,
+     "selftest_fail": 0,
+     "refcheck_pass": 991,
+     "refcheck_fail": 0
+    },
+    {
+     "job": "out-d4-j2",
+     "exit": 0,
+     "wall_s": 10089,
+     "selftest_pass": 15942,
+     "selftest_fail": 0,
+     "refcheck_pass": 991,
+     "refcheck_fail": 0
+    },
+    {
+     "job": "out-d4-j3",
+     "exit": 0,
+     "wall_s": 10064,
+     "selftest_pass": 15921,
+     "selftest_fail": 0,
+     "refcheck_pass": 991,
+     "refcheck_fail": 0
+    }
+   ],
+   "integrals": {
+    "all": 111370,
+    "units": 63143,
+    "specs": 63154,
+    "onept": 30439,
+    "products": 4680
+   }
+  }
+ }
+}

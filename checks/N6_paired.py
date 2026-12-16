@@ -36,10 +36,14 @@ Inputs: results/checks/paired-precision/pairs.tsv (per class: its list line and 
 series/rebar_ledger.py iter_classes), ledger/orders.json (order errors).
 What runs: the stored outputs are re-analysed: per class the mean FP64-FP80 difference in units of its own
 standard error (significance), and its effect on the order sum (|w_G(1)| pref_G times the mean difference) against
-the order's error; then the four six-loop control classes are recomputed with the CPU binary and must reproduce the
-stored output lines byte for byte (the paired sampler uses a fixed Philox stream).
+the order's error; then the four six-loop control classes are recomputed with the CPU binary on the same samples
+(the paired sampler uses a fixed Philox stream) and their output lines compared with the stored ones: the class, the
+mean of the FP80 values and their sd to one unit of their last printed digit; the round-off statistics, which the
+FP64 evaluation's libm moves (on another machine, glibc 2.43, the FP64-FP80 mean of one class moved by 1e-13, 0.008
+of its standard error, its rms and max not at all), the FP64-FP80 mean within 0.1 of its standard error rms/sqrt(n)
+and its rms and max within 1%.  On the machine of the stored runs the lines are identical (the number printed).
 PASS: no |significance| above 4 among the 55 classes, every order's summed bias below 1e-5 of its error, and the
-live recomputation identical.
+live recomputation within those tolerances.
 """
 import math, os, re, sys, tempfile
 
@@ -52,6 +56,27 @@ QUICK = True
 N = 200000
 PAT = re.compile(r"mean\(w80\) (\S+) sd (\S+) \| FP64-FP80: mean (\S+)\s+rms (\S+)\s+max (\S+)")
 LIVE = ("b6", "c6")
+
+
+def unit(s):
+    """one unit of the last digit of a number printed as %e"""
+    m, e = s.lower().split("e")
+    return 10.0 ** (int(e) - (len(m.split(".")[1]) if "." in m else 0))
+
+
+def live_match(new, old):
+    """the fraction of its tolerance that the farthest number of a live line uses against the stored line (<= 1:
+    within the tolerances of the docstring), infinite if the class or the format differs"""
+    a, b = PAT.search(new), PAT.search(old)
+    if not a or not b or new.split()[0] != old.split()[0]:
+        return float("inf")
+    x, y = [float(v) for v in a.groups()], b.groups()
+    used = max(abs(x[k] - float(y[k])) / unit(y[k]) for k in (0, 1))           # mean(w80), sd: one printed unit
+    se = float(y[3]) / math.sqrt(N)                                             # FP64-FP80 mean: 0.1 of its error
+    used = max(used, abs(x[2] - float(y[2])) / max(0.1 * se, unit(y[2])))
+    for k in (3, 4):                                                            # rms, max: 1%
+        used = max(used, abs(x[k] - float(y[k])) / max(0.01 * abs(float(y[k])), unit(y[k])))
+    return used
 
 
 def main():
@@ -88,7 +113,7 @@ def main():
     exe = C.cpu_binary()
     if not exe:
         C.verdict("N6", ok, "stored outputs re-analysed; live part not run", skip="the CPU binary for the live recomputation")
-    same = 0; live = [r for r in rows if r[1] in LIVE]
+    same = 0; ident = 0; wl = 0.0; live = [r for r in rows if r[1] in LIVE]
     with tempfile.TemporaryDirectory() as td:
         for idx, o, kind, L, var, line, out in live:
             lp = os.path.join(td, "class.txt")
@@ -96,12 +121,17 @@ def main():
                 fh.write(line.replace("|TAB|", "\t") + "\n")
             st, so, se = C.run([exe, "check", "--what", "fp", "--kind", kind, "--loops", L, "--list", lp, "--n", str(N)])
             got = [x for x in so.splitlines() if "FP64-FP80" in x]
-            hit = bool(got) and got[0] == out
+            used = live_match(got[0], out) if got else float("inf")
+            hit = used <= 1 + 1e-9
             same += hit
-            print("  live %s %-28s %s" % (o, line.split("|TAB|")[1], "identical" if hit else "DIFFERENT: " + (got[0] if got else se[-200:])))
+            ident += bool(got) and got[0] == out
+            wl = max(wl, used)
+            print("  live %s %-28s %s" % (o, line.split("|TAB|")[1], "identical" if got and got[0] == out else
+                                         "within the tolerances (%.2f of them): %s" % (used, got[0]) if hit else
+                                         "DIFFERENT: " + (got[0] if got else se[-200:])))
     ok = ok and same == len(live)
-    C.verdict("N6", ok, "55 classes: largest |significance| %.2f, largest summed bias %.1e of an order error; %d of %d live recomputations identical"
-              % (worst, worst_order, same, len(live)))
+    C.verdict("N6", ok, "55 classes: largest |significance| %.2f, largest summed bias %.1e of an order error; %d of %d live recomputations within the tolerances (%d identical, at most %.2f of the tolerances)"
+              % (worst, worst_order, same, len(live), ident, wl))
 
 
 if __name__ == "__main__":

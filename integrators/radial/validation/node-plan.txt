@@ -1,0 +1,50 @@
+# node check: d4's global plan (instanton/ledger/d4/inputs/leafplan-all.txt.xz), tables 1136, 275, 31, 39 with their descendants (levels 1-4: L, L+L, H, Y, rPhi with a dot), renumbered (tools/subplan.py), and 40 of its one-point integrals on them
+T 0 0 1 - L 0 0 -
+T 1 2 1 H L,L 0 0 -
+T 2 1 Phi - YLLL 0 0 -
+T 3 1 rPhi H LT 0 1 -
+T 4 1 1 H L 0 0 0
+T 5 2 1 - L,L 0 0 1
+T 6 2 1 - L,L 0 0 5
+T 7 1 1 - L 0 0 4
+T 8 1 1 - L 0 0 7
+D 7 Phi*Phi*Phi*x2*T0 -
+D 8 Phi*Phi*x2*xdPhi*T0 -
+D 9 Phi*Phi*x2*T1 -
+D 15 Phi*Phi*xdPhi*T0 -
+D 16 Phi*Phi*T1 -
+D 22 Phi*xdPhi*xdPhi*T0 -
+D 23 Phi*xdPhi*T1 -
+D 29 Phi*T0 HT
+D 30 Phi*T0 H
+D 31 rPhi*rPhi*xdPhi*T0 -
+D 32 xdPhi*xdPhi*xdPhi*T0 -
+D 33 xdPhi*xdPhi*T1 -
+D 39 xdPhi*T0 HT
+D 40 xdPhi*T0 H
+D 41 xdPhi*T0 -
+D 172 Phi*T2 -
+D 188 xdPhi*T2 -
+D 203 rPhi*xdPhi*xdPhi*T3 -
+D 206 rPhi*T3 HT
+D 207 rPhi*T3 H
+D 216 xdPhi*rPhi*xdPhi*T3 -
+D 219 xdPhi*xdPhi*rPhi*T3 -
+D 300 Phi*Phi*Phi*x2*T4 -
+D 303 Phi*Phi*x2*xdPhi*T4 -
+D 313 Phi*Phi*x2*T5 -
+D 337 Phi*Phi*x2*T0*T0 -
+D 340 Phi*Phi*xdPhi*T4 -
+D 350 Phi*Phi*T5 -
+D 374 Phi*Phi*T0*T0 -
+D 377 Phi*xdPhi*xdPhi*T4 -
+D 387 Phi*xdPhi*T5 -
+D 411 Phi*xdPhi*T0*T0 -
+D 414 Phi*T4 HT
+D 415 Phi*T4 H
+D 423 Phi*T0*T1 -
+D 429 rPhi*rPhi*xdPhi*T4 -
+D 432 xdPhi*xdPhi*xdPhi*T4 -
+D 442 xdPhi*xdPhi*T5 -
+D 466 xdPhi*xdPhi*T0*T0 -
+D 469 xdPhi*T4 HT

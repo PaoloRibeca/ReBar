@@ -1,6 +1,6 @@
-# results/coefficients/2026-10-18 — the polynomials p_X,k(N) and their covariance
+# The polynomials p_X,k(N) and their covariance
 
-The numerator polynomials of the RG functions in the form of the paper's Eq. (series-form),
+The numerator polynomials of the RG functions in the form of the paper's Eq. (7),
 
     beta     = -ubar + ubar^2 + sum_{k>=3} p_beta,k(N)     ubar^k / (N+8)^(k-1)
     eta      =                  sum_{k>=2} p_eta,k(N)      ubar^k / (N+8)^k
@@ -8,7 +8,7 @@ The numerator polynomials of the RG functions in the form of the paper's Eq. (se
     nu       = 1/2            + sum_{k>=1} p_nu,k(N)       ubar^k / (N+8)^k
 
 (ubar = (N+8) g/(48 pi)), with p_X,k(N) = sum_j a_j N^j, for every term the ledger gives (beta to k = 11, the others to
-k = 10), with the covariance of all their coefficients. Tables tab:newpoly and tab:newpolynu of the paper print the new
+k = 10), with the covariance of all their coefficients. Tables IX and X of the paper print the new
 and improved terms (beta_9-11, eta_8-10, eta_phi2,8-10, nu_8-10) from the same numbers.
 
 Written by `series/polynomials.py` from the ledger of 18 October 2026 (the second six-loop refinement merged; latest

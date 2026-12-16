@@ -1,6 +1,6 @@
-# integrator — R̄ (Callan–Symanzik route) integrands of 3-D O(N) φ⁴ on NVIDIA GPUs
+# The integrator of the ten-loop series: R̄ (Callan–Symanzik route) integrands of 3-D O(N) φ⁴ on NVIDIA GPUs
 
-`rebar` computes, graph by graph and order by order, the zero-momentum $\bar R$-subtracted integrals whose
+`rebar-integrate.tropical-cpu` and `rebar-integrate.tropical-gpu` compute, graph by graph and order by order, the zero-momentum $\bar R$-subtracted integrals whose
 per-order sums give the RG functions $\beta$, $\eta$, $\eta_{\phi^2}$ and $\nu$ of the 3-D $O(N)$ $\phi^4$ model in the massive zero-momentum scheme.
 Every graph is one parametric integrand, sampled by tropical (Hepp-sector) Monte Carlo, on CPUs (OpenMP) or on any
 number of NVIDIA GPUs from the same source code. It was validated on a CPU against exact values and the Phi4tools
@@ -11,7 +11,7 @@ time-boxed session, and collects the results in one tarball.
 
 ## Quick start
 
-    cd integrator
+    cd integrators/tropical
     ./run_all.sh                       # ~60 min: build, self-tests, validation, benchmarks, production runs
 
 It names the results tarball at the end: `results-<UTC date>.tar.gz` (a few MB). It runs unattended for
@@ -65,8 +65,8 @@ Three things decide whether a given card works and how fast:
 ## What it computes
 
 $d = 3$, unit renormalised mass $m_M = 1$, zero external momenta, Nickel integral normalisation (one $d^3k/\pi^2$ per loop),
-$u = g/8\pi = 6\bar g/(N+8)$ ($\bar g$ = Phi4tools $\tilde u$, Nickel's normalised coupling $\hat g = (N+8)g/48\pi$ of thesis §2.1.3.3,
-p. 30). The thesis/PARIS and `int4` integrals instead have $m_I = 1$ (thesis §2.3, p. 34). The Callan–Symanzik equation (the
+$u = g/8\pi = 6\bar g/(N+8)$ ($\bar g$ = Phi4tools $\tilde u$, Nickel's normalised coupling $\hat g = (N+8)g/48\pi$ of P. Ribeca's PhD thesis (Università di Genova and Université Paris XI, 2003), §2.1.3.3,
+p. 30). The thesis's and the `int4` integrals instead have $m_I = 1$ (thesis §2.3, p. 34). The Callan–Symanzik equation (the
 thesis's RG equation of §2.2, p. 31, in the massive scheme) gives
 
 $$
@@ -101,18 +101,7 @@ arXiv:2311.12576) through the relations above (`src/refs.h`, `tools/refs.py`). A
 `--kind int4` (Phi4tools' $\Gamma^{(4)}$ in the intermediate scheme; order sum $S_L = (2^L/3)\sum_G S_G I_G$, $S_5 = 400.1741$),
 `bare4`, `bare2d`, `int2d`, `int2` (`int4`, `int2d` and `int2` are the inputs of route B).
 
-The equation-of-state kinds: `s`, `o`, `x` are $\Gamma^{(6)}$, $\Gamma^{(8)}$, $\Gamma^{(10)}$ at zero
-momentum with the same $\bar R$ (2-point parts $t^2$, 4-point parts $t^0$) and no dot: they are superficially convergent at
-every order ($\omega = 3L - 2l = 4 - 2k - L$), so there is no overall subtraction, the prefactor is $\Gamma(l - 3L/2)\pi^{-L/2}$
-and the order sums $G_{2k,L}$ are the coefficients of $r_{2k} = g_{2k}/g_4^{k-1} = \sum_L (-1)^{L+k} G_{2k,L} u^L$ themselves
-(lists `data/lists/gamma{6,8,10}_L*.txt`, $V = L + k - 1$, $l = 2L + k - 2$; `gen --legs 6|8|10` regenerates them). One-vertex-
-reducible graphs vanish when their chain of blocks has a block with no external legs or an end block with two (a 2- or
-4-point part at identically zero momentum, subtracted exactly; `is_1vr_vanishing`, which `--drop-1vr` applies and
-`check --what vanish` tests against the pruning): all of them for `s`, 81 of 99 at `o` 4, 191 of 262 at `x` 4; the 4+4
-and 4+6 splits survive. Exact references at one and two loops for $N = 0,\dots,4$ (`tools/eos_lowref.py`: the one-loop
-integrals, the three-mass sunset and the bubble subtractions, analytically from the lists), e.g. $G_{6,1} = 5(N+26)/36$,
-$G_{6,2} = 5(17N+226)/324$, $G_{10,2}(1) = 23625/4$. Their intermediate-scheme versions `int6`, `int8`, `int10` (sunsets
-$t^0$-subtracted, tadpoles zero, nothing else) are the inputs of route B for $r_6$, $r_8$, $r_{10}$ (`../../series/routeb.py`).
+The integrator also has the kinds `s`, `o`, `x`, which no result of this release uses.
 `survey --kind K --list FILE --loops L [--every k] [--tables]` is the builder's dry run (atoms against `RB_MAXATOMS`, terms,
 vanishing classes, negative faces with `--tables`), one line per class and nothing kept in memory.
 

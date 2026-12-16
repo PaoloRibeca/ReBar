@@ -1,0 +1,166 @@
+d = 3: the continued ratios, envelope of 3 windows x 2 forms: maxima (k range, ratio range, fits with a maximum of 6) and r(20)
+beta N=0      kmax 11  d1 +3.35267 d2 -38.4515 d3 +19.7643 d4 -300.198
+    d1      max at k 25.3-26.9   r 1.054-1.076   (6/6)  r(20) 1.050-1.070
+    d1d2    max at k 24.9-25.6   r 1.065-1.068   (6/6)  r(20) 1.061-1.064
+    d1d2d3  max at k 23.9-24.9   r 1.069-1.071   (6/6)  r(20) 1.065-1.069
+    d1d2d3d4 max at k 23.3-24.5   r 1.071-1.073   (6/6)  r(20) 1.067-1.071
+    d4 -+ 31: r(20) moves by up to 4.4e-05 (1% of the width of the envelope), the maxima by 3.2e-05
+beta N=1      kmax 11  d1 +4.95485 d2 -49.0684 d3 +9.28717 d4 -178.519
+    d1      max at k 21.1-22.6   r 1.097-1.125   (6/6)  r(20) 1.097-1.123
+    d1d2    max at k 21.2-21.6   r 1.111-1.116   (6/6)  r(20) 1.111-1.116
+    d1d2d3  max at k 20.7-21.4   r 1.117-1.121   (6/6)  r(20) 1.116-1.121
+    d1d2d3d4 max at k 20.3-21.2   r 1.119-1.124   (6/6)  r(20) 1.119-1.124
+    d4 -+ 22: r(20) moves by up to 3.1e-05 (1% of the width of the envelope), the maxima by 3.0e-05
+beta N=2      kmax 11  d1 +7.1918 d2 -59.0503 d3 -46.6883 d4 +231.272
+    d1      max at k 15.7-19.3   r 1.178-1.206   (6/6)  r(20) 1.172-1.206
+    d1d2    max at k 17.5-18.0   r 1.190-1.198   (6/6)  r(20) 1.188-1.196
+    d1d2d3  max at k 17.6-18.0   r 1.197-1.205   (6/6)  r(20) 1.196-1.202
+    d1d2d3d4 max at k 17.5-18.1   r 1.201-1.209   (6/6)  r(20) 1.199-1.205
+    d4 -+ 25: r(20) moves by up to 3.5e-05 (1% of the width of the envelope), the maxima by 4.2e-05
+beta N=3      kmax 11  d1 +10.0635 d2 -65.7276 d3 -181.78 d4 +1092.35
+    d1      max at k 11.8-16.0   r 1.315-1.330   (6/6)  r(20) 1.279-1.322
+    d1d2    max at k 13.4-14.8   r 1.319-1.327   (6/6)  r(20) 1.297-1.310
+    d1d2d3  max at k 14.5-15.0   r 1.324-1.334   (6/6)  r(20) 1.307-1.316
+    d1d2d3d4 max at k 15.0-15.2   r 1.327-1.338   (6/6)  r(20) 1.311-1.319
+    d4 -+ 36: r(20) moves by up to 5.1e-05 (1% of the width of the envelope), the maxima by 6.4e-05
+beta N=4      kmax 11  d1 +13.57 d2 -65.2221 d3 -434.866 d4 +2491.2
+    d1      max at k -           r -             (0/6)  r(20) 1.421-1.478
+    d1d2    max at k -           r -             (0/6)  r(20) 1.442-1.462
+    d1d2d3  max at k -           r -             (0/6)  r(20) 1.455-1.467
+    d1d2d3d4 max at k 12.8-12.8   r 1.528-1.528   (1/6)  r(20) 1.461-1.471
+    d4 -+ 56: r(20) moves by up to 7.9e-05 (1% of the width of the envelope), the maxima by 6.6e-05
+eta_phi2 N=0  kmax 10  d1 +0.576838 d2 -28.8297 d3 +65.8625 d4 -476.847
+    d1      max at k 79.0-174.5  r 1.002-1.004   (6/6)  r(20) 0.941-0.958
+    d1d2    max at k 102.3-108.3 r 1.003-1.003   (6/6)  r(20) 0.952-0.957
+    d1d2d3  max at k 97.2-99.0   r 1.003-1.003   (6/6)  r(20) 0.956-0.961
+    d1d2d3d4 max at k 96.8-97.1   r 1.003-1.003   (6/6)  r(20) 0.959-0.962
+    d4 -+ 27: r(20) moves by up to 4.6e-05 (1% of the width of the envelope), the maxima by 2.5e-07
+eta_phi2 N=1  kmax 10  d1 +1.68279 d2 -39.9553 d3 +99.9964 d4 -606.994
+    d1      max at k 44.4-72.0   r 1.011-1.022   (6/6)  r(20) 0.967-0.989
+    d1d2    max at k 47.7-52.1   r 1.016-1.018   (6/6)  r(20) 0.981-0.987
+    d1d2d3  max at k 44.7-47.3   r 1.018-1.018   (6/6)  r(20) 0.986-0.992
+    d1d2d3d4 max at k 44.2-45.2   r 1.018-1.019   (6/6)  r(20) 0.990-0.993
+    d4 -+ 18: r(20) moves by up to 3.0e-05 (1% of the width of the envelope), the maxima by 2.9e-06
+eta_phi2 N=2  kmax 10  d1 +3.42351 d2 -53.357 d3 +119.089 d4 -572.128
+    d1      max at k 31.8-39.9   r 1.037-1.059   (6/6)  r(20) 1.016-1.041
+    d1d2    max at k 30.3-33.3   r 1.051-1.055   (6/6)  r(20) 1.033-1.043
+    d1d2d3  max at k 28.7-31.3   r 1.055-1.058   (6/6)  r(20) 1.040-1.048
+    d1d2d3d4 max at k 28.2-29.7   r 1.057-1.059   (6/6)  r(20) 1.045-1.050
+    d4 -+ 21: r(20) moves by up to 3.5e-05 (1% of the width of the envelope), the maxima by 1.4e-05
+eta_phi2 N=3  kmax 10  d1 +5.79901 d2 -67.3105 d3 +94.1134 d4 -143.543
+    d1      max at k 23.2-24.5   r 1.093-1.115   (6/6)  r(20) 1.091-1.112
+    d1d2    max at k 22.2-23.9   r 1.114-1.126   (6/6)  r(20) 1.112-1.125
+    d1d2d3  max at k 21.4-23.6   r 1.121-1.131   (6/6)  r(20) 1.118-1.131
+    d1d2d3d4 max at k 21.1-22.7   r 1.127-1.133   (6/6)  r(20) 1.125-1.133
+    d4 -+ 31: r(20) moves by up to 5.3e-05 (1% of the width of the envelope), the maxima by 4.7e-05
+eta_phi2 N=4  kmax 10  d1 +8.80929 d2 -78.8823 d3 -16.1922 d4 +957.47
+    d1      max at k 14.1-17.0   r 1.199-1.218   (6/6)  r(20) 1.189-1.214
+    d1d2    max at k 16.7-17.8   r 1.210-1.240   (6/6)  r(20) 1.207-1.237
+    d1d2d3  max at k 17.2-18.3   r 1.223-1.247   (6/6)  r(20) 1.222-1.243
+    d1d2d3d4 max at k 17.0-18.3   r 1.235-1.251   (6/6)  r(20) 1.233-1.246
+    d4 -+ 49: r(20) moves by up to 8.4e-05 (1% of the width of the envelope), the maxima by 1.1e-04
+eta N=0       kmax 10  d1 -2.26296 d2 -19.1425 d3 +30.4993 d4 -493.423
+    d1      max at k -           r -             (0/6)  r(20) 0.823-0.920
+    d1d2    max at k -           r -             (0/6)  r(20) 0.836-0.867
+    d1d2d3  max at k -           r -             (0/6)  r(20) 0.840-0.849
+    d1d2d3d4 max at k -           r -             (0/6)  r(20) 0.841-0.844
+    d4 -+ 138: r(20) moves by up to 1.4e-04 (5% of the width of the envelope), the maxima by -
+eta N=1       kmax 10  d1 -1.30605 d2 -29.9196 d3 +68.5791 d4 -700.296
+    d1      max at k 32.8-34.2   r 1.031-1.049   (2/6)  r(20) 0.845-0.995
+    d1d2    max at k -           r -             (0/6)  r(20) 0.860-0.905
+    d1d2d3  max at k -           r -             (0/6)  r(20) 0.866-0.879
+    d1d2d3d4 max at k -           r -             (0/6)  r(20) 0.866-0.871
+    d4 -+ 111: r(20) moves by up to 1.1e-04 (2% of the width of the envelope), the maxima by -
+eta N=2       kmax 10  d1 +0.285632 d2 -44.4625 d3 +105.096 d4 -806.97
+    d1      max at k 27.7-531.4  r 1.000-1.190   (6/6)  r(20) 0.889-1.142
+    d1d2    max at k 33.4-315.5  r 1.000-1.006   (6/6)  r(20) 0.906-0.981
+    d1d2d3  max at k 305.1-308.0 r 1.000-1.000   (6/6)  r(20) 0.913-0.935
+    d1d2d3d4 max at k 307.8-307.9 r 1.000-1.000   (6/6)  r(20) 0.914-0.922
+    d4 -+ 117: r(20) moves by up to 2.0e-04 (3% of the width of the envelope), the maxima by 1.2e-08
+eta N=3       kmax 10  d1 +2.51209 d2 -61.3304 d3 +115.324 d4 -649.53
+    d1      max at k 24.8-68.2   r 1.017-1.433   (6/6)  r(20) 0.956-1.382
+    d1d2    max at k 22.7-50.4   r 1.025-1.120   (6/6)  r(20) 0.976-1.115
+    d1d2d3  max at k 30.2-46.6   r 1.027-1.035   (6/6)  r(20) 0.984-1.022
+    d1d2d3d4 max at k 43.6-46.1   r 1.027-1.027   (6/6)  r(20) 0.986-0.998
+    d4 -+ 149: r(20) moves by up to 2.1e-04 (2% of the width of the envelope), the maxima by 1.9e-05
+eta N=4       kmax 10  d1 +5.37332 d2 -77.8739 d3 +60.2842 d4 +20.4035
+    d1      max at k 23.0-33.8   r 1.069-1.826   (6/6)  r(20) 1.049-1.755
+    d1d2    max at k 20.1-29.7   r 1.088-1.321   (6/6)  r(20) 1.072-1.320
+    d1d2d3  max at k 19.6-27.9   r 1.095-1.158   (6/6)  r(20) 1.082-1.158
+    d1d2d3d4 max at k 22.7-27.4   r 1.096-1.106   (6/6)  r(20) 1.084-1.105
+    d4 -+ 209: r(20) moves by up to 2.4e-04 (1% of the width of the envelope), the maxima by 1.2e-04
+
+d = 1 calibration (exact series, last known order 11, exact corrections imposed): worst |predicted/exact - 1| of the 6 fits at k = 12, 15, 20, 30, 60; envelope contains the exact value
+beta N=1      d1 2e-03 8e-03 1e-02 9e-03 3e-03 nnyyy | d1d2 6e-04 4e-03 5e-03 3e-03 5e-04 nnnnn | d1d2d3 8e-04 2e-03 3e-03 1e-03 1e-04 yynnn | d1d2d3d4 2e-03 3e-03 2e-03 7e-04 4e-05 yyynn
+eta_phi2 N=1  d1 2e-03 8e-03 1e-02 8e-03 3e-03 nnnyy | d1d2 5e-04 3e-03 5e-03 3e-03 5e-04 nnnnn | d1d2d3 8e-04 2e-03 3e-03 1e-03 1e-04 yynnn | d1d2d3d4 2e-03 3e-03 2e-03 6e-04 4e-05 yyynn
+eta N=1       d1 2e-03 9e-03 1e-02 1e-02 3e-03 nnnny | d1d2 6e-04 4e-03 7e-03 4e-03 7e-04 ynnnn | d1d2d3 2e-03 4e-03 4e-03 2e-03 2e-04 yyynn | d1d2d3d4 3e-03 6e-03 2e-03 8e-04 5e-05 nyyyy
+beta N=2      d1 2e-03 9e-03 1e-02 1e-02 4e-03 nnyyy | d1d2 7e-04 4e-03 6e-03 4e-03 7e-04 nnnnn | d1d2d3 1e-03 2e-03 3e-03 2e-03 2e-04 yynnn | d1d2d3d4 2e-03 3e-03 2e-03 8e-04 4e-05 yyynn
+eta_phi2 N=2  d1 2e-03 9e-03 1e-02 1e-02 3e-03 nnnyy | d1d2 6e-04 4e-03 6e-03 3e-03 6e-04 nnnnn | d1d2d3 1e-03 2e-03 3e-03 2e-03 2e-04 yynnn | d1d2d3d4 2e-03 3e-03 2e-03 7e-04 4e-05 yyynn
+eta N=2       d1 2e-03 1e-02 2e-02 1e-02 4e-03 nnnny | d1d2 6e-04 4e-03 7e-03 4e-03 8e-04 ynnnn | d1d2d3 2e-03 4e-03 4e-03 2e-03 2e-04 yyynn | d1d2d3d4 3e-03 7e-03 2e-03 9e-04 5e-05 nyyyy
+beta N=3      d1 2e-03 1e-02 2e-02 1e-02 5e-03 nnyyy | d1d2 8e-04 5e-03 7e-03 5e-03 9e-04 nnnnn | d1d2d3 1e-03 2e-03 4e-03 2e-03 2e-04 yynnn | d1d2d3d4 2e-03 4e-03 2e-03 8e-04 5e-05 yyyyn
+eta_phi2 N=3  d1 2e-03 1e-02 2e-02 1e-02 4e-03 nnyyy | d1d2 7e-04 4e-03 7e-03 4e-03 8e-04 ynnnn | d1d2d3 1e-03 2e-03 4e-03 2e-03 2e-04 yynnn | d1d2d3d4 2e-03 4e-03 2e-03 8e-04 5e-05 yyyyn
+eta N=3       d1 2e-03 1e-02 2e-02 1e-02 5e-03 nnnny | d1d2 8e-04 5e-03 8e-03 5e-03 1e-03 ynnnn | d1d2d3 2e-03 4e-03 5e-03 2e-03 3e-04 yyynn | d1d2d3d4 4e-03 7e-03 3e-03 1e-03 6e-05 nyyyn
+beta N=4      d1 2e-03 1e-02 2e-02 1e-02 6e-03 nnyyy | d1d2 1e-03 6e-03 9e-03 6e-03 1e-03 ynnnn | d1d2d3 1e-03 3e-03 4e-03 2e-03 3e-04 yynnn | d1d2d3d4 2e-03 5e-03 2e-03 1e-03 7e-05 yyyyn
+eta_phi2 N=4  d1 2e-03 1e-02 2e-02 1e-02 5e-03 nnyyy | d1d2 8e-04 5e-03 8e-03 5e-03 1e-03 ynnnn | d1d2d3 1e-03 3e-03 4e-03 2e-03 2e-04 yyynn | d1d2d3d4 2e-03 5e-03 2e-03 9e-04 6e-05 yyyyn
+eta N=4       d1 2e-03 1e-02 2e-02 2e-02 6e-03 nnnny | d1d2 9e-04 5e-03 9e-03 6e-03 1e-03 ynnnn | d1d2d3 3e-03 5e-03 5e-03 3e-03 3e-04 yyynn | d1d2d3d4 4e-03 8e-03 3e-03 1e-03 7e-05 nyyyn
+
+the continuations in inverse powers by the number m of fitted terms: prediction of the next order for m = 2 .. , the long one (m, status), built without the last order minus the known ratio (m = 2, 3, ...)
+beta N=0      next 1.01433 1.01250 1.01202 1.01192 1.01191 1.01192 1.01193 1.01193 | m 6 (plateau) | withheld +0.00410 +0.00134 +0.00034 +0.00003 -0.00005
+beta N=1      next 1.07476 1.07251 1.07188 1.07173 1.07171 1.07172 1.07173 1.07173 | m 6 (plateau) | withheld +0.00504 +0.00175 +0.00051 +0.00008 -0.00004
+beta N=2      next 1.17607 1.17333 1.17253 1.17234 1.17232 1.17234 1.17236 1.17237 | m 6 (plateau) | withheld +0.00616 +0.00220 +0.00066 +0.00010 -0.00009
+beta N=3      next 1.32361 1.32025 1.31928 1.31905 1.31904 1.31908 1.31912 1.31916 | m 6 (plateau) | withheld +0.00753 +0.00270 +0.00078 +0.00005 -0.00024
+beta N=4      next 1.52705 1.52293 1.52174 1.52149 1.52151 1.52161 1.52170 1.52178 | m 6 (plateau) | withheld +0.00927 +0.00327 +0.00087 -0.00010 -0.00054
+eta_phi2 N=0  next 0.85197 0.84984 0.84904 0.84881 0.84878 0.84883 0.84888 | m 6 (plateau) | withheld +0.00520 +0.00243 +0.00093 +0.00013 -0.00032
+eta_phi2 N=1  next 0.88462 0.88217 0.88121 0.88090 0.88084 0.88087 0.88092 | m 6 (plateau) | withheld +0.00598 +0.00293 +0.00122 +0.00031 -0.00021
+eta_phi2 N=2  next 0.95193 0.94904 0.94784 0.94737 0.94718 0.94711 0.94708 | m 7 (plateau) | withheld +0.00704 +0.00368 +0.00185 +0.00095 +0.00051
+eta_phi2 N=3  next 1.05645 1.05289 1.05127 1.05046 1.04998 1.04964 1.04940 | m 8 (plateau) | withheld +0.00866 +0.00496 +0.00317 +0.00253 +0.00242
+eta_phi2 N=4  next 1.20447 1.19987 1.19751 1.19603 1.19490 1.19398 1.19328 | m None (none) | withheld +0.01119 +0.00722 +0.00582 +0.00590 +0.00657
+eta N=0       next 0.66310 0.66237 0.66400 0.66727 0.67139 0.67553 0.67899 | m None (none) | withheld +0.00178 -0.00499 -0.01287 -0.02137 -0.02952
+eta N=1       next 0.68833 0.68804 0.69058 0.69514 0.70071 0.70625 0.71084 | m None (none) | withheld +0.00069 -0.00775 -0.01792 -0.02894 -0.03946
+eta N=2       next 0.74226 0.74268 0.74665 0.75321 0.76102 0.76868 0.77500 | m None (none) | withheld -0.00103 -0.01215 -0.02577 -0.04055 -0.05461
+eta N=3       next 0.82702 0.82852 0.83466 0.84419 0.85530 0.86607 0.87490 | m None (none) | withheld -0.00367 -0.01880 -0.03742 -0.05764 -0.07683
+eta N=4       next 0.94799 0.95111 0.96042 0.97422 0.99006 1.00528 1.01771 | m None (none) | withheld -0.00760 -0.02851 -0.05424 -0.08215 -0.10859
+
+the band (six continuations and the long one): widest (per cent of the ratio, at k); built without the last 1, 2, 3 orders, relative distance of the ratios left out (1e-4)
+beta N=0      0.57% at 15.3 | s=1: 0.0 | s=2: 0.0 0.0 | s=3: 23.8 48.2 62.8
+beta N=1      0.70% at 15.4 | s=1: 0.0 | s=2: 1.0 1.9 | s=3: 26.0 54.8 73.5
+beta N=2      0.80% at 15.4 | s=1: 0.0 | s=2: 3.4 6.9 | s=3: 25.4 56.2 77.6
+beta N=3      0.87% at 15.4 | s=1: 0.0 | s=2: 6.4 13.0 | s=3: 22.3 53.0 75.7
+beta N=4      0.98% at 15.6 | s=1: 0.0 | s=2: 10.2 20.3 | s=3: 16.9 46.0 68.7
+eta_phi2 N=0  0.81% at 13.8 | s=1: 0.0 | s=2: 32.7 62.8 | s=3: 34.9 95.6 137.5 (1 left out)
+eta_phi2 N=1  0.95% at 13.9 | s=1: 0.0 | s=2: 34.7 68.5 | s=3: 45.0 116.1 165.4
+eta_phi2 N=2  1.21% at 14.2 | s=1: 3.2 | s=2: 22.8 52.3 | s=3: 73.3 156.0 211.5
+eta_phi2 N=3  1.95% at 15.0 | s=1: 23.4 | s=2: 0.0 8.4 | s=3: 110.8 205.5 270.8
+eta_phi2 N=4  3.30% at 15.6 | s=1: 43.3 | s=2: 0.0 0.0 | s=3: 149.0 237.0 305.9
+eta N=0       13.33% at 16.3 | s=1: 0.0 | s=2: 263.6 281.7 (1 left out) | s=3: 494.5 161.7 16.4 (1 left out)
+eta N=1       17.47% at 16.3 | s=1: 0.0 | s=2: 352.8 362.4 | s=3: 637.5 238.2 74.3
+eta N=2       23.10% at 16.3 | s=1: 12.8 | s=2: 445.4 435.5 | s=3: 788.3 310.4 132.5 (1 left out)
+eta N=3       30.29% at 16.4 | s=1: 46.4 | s=2: 538.2 500.3 | s=3: 977.6 423.7 232.5
+eta N=4       38.90% at 16.4 | s=1: 83.3 | s=2: 640.8 571.8 | s=3: 1141.9 502.0 304.3
+d = 1: widest; exact inside up to k; largest relative miss up to k = 80 (at k)
+beta N=1      0.41% at 15.1 | inside to 27 | miss 3.8e-05 (32)
+eta_phi2 N=1  0.41% at 15.1 | inside to 27 | miss 2.9e-05 (33)
+eta N=1       0.76% at 14.9 | inside to 80 | miss 0.0e+00 (11)
+beta N=2      0.47% at 15.2 | inside to 28 | miss 3.6e-05 (33)
+eta_phi2 N=2  0.46% at 15.1 | inside to 29 | miss 2.6e-05 (34)
+eta N=2       0.83% at 15.1 | inside to 80 | miss 0.0e+00 (11)
+beta N=3      0.54% at 15.2 | inside to 30 | miss 2.4e-05 (36)
+eta_phi2 N=3  0.53% at 15.2 | inside to 31 | miss 1.6e-05 (38)
+eta N=3       0.88% at 15.2 | inside to 59 | miss 2.6e-07 (71)
+beta N=4      0.61% at 15.3 | inside to 32 | miss 1.7e-05 (38)
+eta_phi2 N=4  0.59% at 15.3 | inside to 34 | miss 9.9e-06 (41)
+eta N=4       0.92% at 15.3 | inside to 55 | miss 4.8e-07 (67)
+
+d = 1: continuation/exact - 1 at k = 12 .. 60 for m = 2 .. 6 (least, largest; above the exact ratios up to k)
+beta N=1      m=2 -5.7e-05 +2.9e-03 (25) | m=3 -8.5e-04 +3.7e-04 (15) | m=4 -1.7e-03 -3.8e-05 (0) | m=5 -1.9e-03 -4.4e-05 (0) | m=6 -1.8e-03 -4.1e-05 (0)
+eta_phi2 N=1  m=2 -4.4e-05 +2.9e-03 (26) | m=3 -7.6e-04 +4.1e-04 (15) | m=4 -1.6e-03 -3.6e-05 (0) | m=5 -1.8e-03 -4.2e-05 (0) | m=6 -1.7e-03 -3.9e-05 (0)
+eta N=1       m=2 -1.2e-05 +5.1e-03 (32) | m=3 -7.1e-04 +1.3e-03 (17) | m=4 -1.9e-03 +3.0e-06 (12) | m=5 -2.6e-03 -6.4e-05 (0) | m=6 -2.7e-03 -6.9e-05 (0)
+beta N=2      m=2 -3.6e-05 +3.6e-03 (28) | m=3 -8.0e-04 +6.0e-04 (16) | m=4 -1.7e-03 -4.5e-05 (0) | m=5 -2.1e-03 -5.5e-05 (0) | m=6 -2.1e-03 -5.3e-05 (0)
+eta_phi2 N=2  m=2 -2.6e-05 +3.5e-03 (29) | m=3 -6.9e-04 +6.8e-04 (16) | m=4 -1.6e-03 -4.0e-05 (0) | m=5 -2.0e-03 -5.1e-05 (0) | m=6 -2.0e-03 -5.1e-05 (0)
+eta N=2       m=2 -4.1e-06 +6.1e-03 (38) | m=3 -6.2e-04 +1.8e-03 (19) | m=4 -1.9e-03 +7.5e-05 (13) | m=5 -2.7e-03 -7.4e-05 (0) | m=6 -3.0e-03 -8.3e-05 (0)
+beta N=3      m=2 -2.4e-05 +4.2e-03 (30) | m=3 -7.6e-04 +8.8e-04 (17) | m=4 -1.8e-03 -2.7e-05 (0) | m=5 -2.3e-03 -6.5e-05 (0) | m=6 -2.3e-03 -6.6e-05 (0)
+eta_phi2 N=3  m=2 -1.6e-05 +4.1e-03 (31) | m=3 -6.4e-04 +9.7e-04 (17) | m=4 -1.6e-03 -4.6e-06 (0) | m=5 -2.1e-03 -5.9e-05 (0) | m=6 -2.2e-03 -6.2e-05 (0)
+eta N=3       m=2 -1.4e-06 +6.9e-03 (46) | m=3 -5.5e-04 +2.3e-03 (20) | m=4 -1.9e-03 +1.8e-04 (14) | m=5 -2.8e-03 -8.4e-05 (0) | m=6 -3.1e-03 -9.5e-05 (0)
+beta N=4      m=2 -1.7e-05 +4.8e-03 (32) | m=3 -7.4e-04 +1.1e-03 (18) | m=4 -1.9e-03 +1.2e-06 (12) | m=5 -2.4e-03 -7.5e-05 (0) | m=6 -2.5e-03 -7.8e-05 (0)
+eta_phi2 N=4  m=2 -9.9e-06 +4.7e-03 (34) | m=3 -6.1e-04 +1.2e-03 (18) | m=4 -1.7e-03 +2.7e-05 (12) | m=5 -2.2e-03 -6.8e-05 (0) | m=6 -2.4e-03 -7.2e-05 (0)
+eta N=4       m=2 -3.5e-07 +7.6e-03 (55) | m=3 -5.1e-04 +2.6e-03 (21) | m=4 -1.8e-03 +3.2e-04 (14) | m=5 -2.8e-03 -6.1e-05 (0) | m=6 -3.2e-03 -1.1e-04 (0)

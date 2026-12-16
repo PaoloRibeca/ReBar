@@ -59,18 +59,19 @@ LEDGER = os.environ.get("REBAR_LEDGER") or os.path.join(ROOT, "ledger")     # RE
 LISTS = os.path.join(ROOT, "integrators", "tropical", "data", "lists")
 TOOLS = os.path.join(ROOT, "integrators", "tropical", "tools")
 RG_KINDS = ("b", "h", "c")       # the Callan-Symanzik sums B_L, H_L, C_L of beta, eta, eta_phi2 (coefficients.py)
-EOS_KINDS = ("s", "o", "x")      # the zero-momentum 6-, 8- and 10-point functions: sextic, octic, ten-point ("x" as the
+MULTI_KINDS = ("s", "o", "x")      # the zero-momentum 6-, 8- and 10-point functions: sextic, octic, ten-point ("x" as the
                                  # roman numeral; "d" would clash with the p^2-derivative kinds int2d, bare2d), the
-                                 # sums G6_L, G8_L, G10_L of r_6, r_8, r_10 (r2k.py, doc/EOS-CONVENTIONS.md)
-KINDS = RG_KINDS + EOS_KINDS
+                                 # sums G6_L, G8_L, G10_L
+KINDS = RG_KINDS + MULTI_KINDS
 LEGS = {"b": 4, "h": 2, "c": 2, "s": 6, "o": 8, "x": 10}
 LISTS_OF = {"b": "gamma4", "h": "gamma2", "c": "gamma2", "s": "gamma6", "o": "gamma8", "x": "gamma10"}
-KNOWN_VERSIONS = ("0.3.0", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.5.0")
+KNOWN_VERSIONS = ("0.3.0", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.5.0", "0.6.0")
 # kernel build signatures of the limit variants (the signature covers RB_MAXE, RB_MAXLOOP, RB_MAXATOMS and the kernel):
 #   e16 (16 lines, 768 atoms); e18 (18 lines) with 2048, 4096 and 8192 atoms; e20 (20 lines, 16384 atoms)
 import re as _re
 # The names of the integrator, by the versions that record them: a run record keeps the name of the program that wrote
-# it, and the canonical name is the present one.  0.5.0 is the kernel of 0.4.3 under the present name.
+# it, and the canonical name is the present one.  0.5.0 is the kernel of 0.4.3 under the present name, 0.6.0 that of
+# 0.5.0.
 #   rbar_cpu, rbar_gpu                                            0.3.0 to 0.4.3 (the runs before 2026-10-27)
 #   rebar_cpu, rebar_gpu                                          0.4.3 (from 2026-10-27)
 #   rebar-integrate.tropical-cpu, rebar-integrate.tropical-gpu    from 0.5.0
@@ -97,12 +98,10 @@ def canonical_program(program):
 
 
 KNOWN_SIGNATURES = ("ca352d68edca3efe", "f1d51e636e9875c9", "f56a68de64161b7e", "2c95533b955221d6", "81c3bb8b3e25914c",
-                    "5e9f2457c3162208",   # rebar_cpu 0.4.3 e16, build 0.4.3-5142 2026-11-07 of branch eos: the CPU validation
-                    "86b3dd17e05c917a")   # build of the equation-of-state package, and its e18 variant rebar_cpu-e18 (the
-# acceptance test doc/EOS-ACCEPTANCE.md and integrators/tropical/eos/validation ran on them).  A run from another build is refused by
-# rebar-merge.py rule 4 with the entry to add here (the H200 e16 and e18 builds of the equation-of-state run: their signatures
-# are in every job's version.txt and run JSON; register them once the job's start-up self-tests have passed, see
-# integrators/tropical/eos/README SEND BACK)
+                    "5e9f2457c3162208",   # rebar_cpu 0.4.3 e16, build 0.4.3-5142 2026-11-07: the CPU validation build
+                    "86b3dd17e05c917a")   # of the runs of the kinds s, o, x, and its e18 variant rebar_cpu-e18
+# A run from another build is refused by rebar-merge.py rule 4 with the entry to add here (the signatures of a build are
+# in every job's version.txt and run JSON; register them once the job's start-up self-tests have passed)
 PRODUCTION = {"omega_scale": 0.7, "omega_shift2": 2, "precision": "fp64", "streams": "salted-v1"}
 FIRST_FRESH_SEED = 100000                       # fresh seeds are above every seed used so far, and above this
 # Orders the ledger knows, with their policy: target relative error, or None; "closed" = validation order, never chosen
@@ -110,9 +109,7 @@ FIRST_FRESH_SEED = 100000                       # fresh seeds are above every se
 # references exist).
 POLICY = {"b7": 5e-6, "b8": 1e-5, "b9": None, "h7": 2e-5, "h8": 5e-5, "h9": 1e-4, "h10": None,
           "c7": 2e-5, "c8": 5e-5, "c9": 1e-4, "c10": None}
-# The equation-of-state orders: 1e-5 relative on every order sum.  s1, s2, o1, o2
-# and x1 are exact (exact_low); s3, s4 and o3 are known from Sokolov et al. 1999 as polynomials in N to ~1e-8, so
-# those orders are validation orders (closed); at N = 1 Guida and Zinn-Justin 1997 give every order to five loops.
+# The orders of the kinds s, o, x, which no result of this release uses.
 POLICY.update({"s%d" % L: 1e-5 for L in range(5, 9)})
 POLICY.update({"o%d" % L: 1e-5 for L in range(4, 8)})
 POLICY.update({"x%d" % L: 1e-5 for L in range(2, 7)})
@@ -158,7 +155,7 @@ def expected_classes(kind, L):
     vanish for b and h by rule and for c after the algebraic pruning; for the six-point function every one-vertex-
     reducible graph vanishes, for the eight- and ten-point functions only those with a legless block or a two-leg
     end block, see vanishing_1vr) and, for h, not generalized tadpoles (both legs on one vertex).  Needs the list's
-    1VR flag column (lists from eight loops up, and the EOS lists); None without it."""
+    1VR flag column (lists from eight loops up, and the lists of the kinds s, o, x); None without it."""
     lp = list_path(kind, L)
     if not lp or (L <= 7 and kind in RG_KINDS):
         return None
@@ -458,8 +455,7 @@ _REFS = {}
 
 def references(N=1):
     """{(kind, L): (value, err, source)} at this N: exact values for L <= 2, refs.py (Phi4tools via the CS relations)
-    for b, h, c; for the six-, eight- and ten-point sums the series of Sokolov et al. 1999 (every N) and of Guida and
-    Zinn-Justin 1997 (N = 1), converted in r2k.py (doc/EOS-CONVENTIONS.md)."""
+    for b, h, c."""
     if N in _REFS:
         return _REFS[N]
     sys.path.insert(0, TOOLS)
@@ -470,13 +466,6 @@ def references(N=1):
     for key, kind in (("B", "b"), ("H", "h"), ("C", "c")):
         for L, (v, e) in r[key].items():
             out[(kind, int(L))] = (v, e, "Phi4tools (refs.py)")
-    sys.path.insert(0, HERE)          # series/r2k.py: this directory is not on sys.path when a check loads this
-    try:                              # module by its path under python3 -I (checks/common.py)
-        import r2k
-        out.update(r2k.literature(N))
-    except ImportError:               # a copy of the tree without the equation-of-state work
-        pass
-    sys.path.pop(0)
     for (kind, L), v in exact_low(N).items():
         out[(kind, L)] = (v, 0.0, "exact")
     _REFS[N] = out
@@ -487,8 +476,7 @@ def exact_low(N):
     """The exactly known order sums: B1, B2, H2, C1, C2 (integrators/tropical/README.md) and, for the zero-momentum six-, eight-
     and ten-point functions, the one-loop polygon (S_G = E!/(2^(E/2) E) = 15, 315, 11340: the dihedral group of the
     polygon times the swaps of the leg pairs, the integral of d^3k/pi^2 (k^2+1)^(-E/2)
-    and the O(N) trace (N + 3^(E/2) - 1)/3^(E/2)) and the two-loop sums of Sokolov et al. 1999 (rational / pi in
-    their g_4 = pi u / 3, exact; doc/EOS-CONVENTIONS.md)."""
+    and the O(N) trace (N + 3^(E/2) - 1)/3^(E/2)) and the two-loop sums (exact)."""
     return {("b", 1): (N + 8) / 12.0, ("b", 2): (5 * N + 22) / 54.0, ("h", 2): (N + 2) / 243.0,
             ("c", 1): (N + 2) / 12.0, ("c", 2): (N + 2) / 36.0,
             ("s", 1): 5 * (N + 26) / 36.0, ("s", 2): 5 * (17 * N + 226) / 324.0,
@@ -717,7 +705,7 @@ def ensure_orders(orders):
 # by Chan, Golub and LeVeque, higher central moments by Pebay's update, extremes, sums, the number of runs), one row
 # per list position from position PPPPPPP on, empty where there is no class (yet).  Nickel, salt, prefactor and 1VR
 # flag follow from the list and the order and are recomputed, not stored.  The runs themselves are archived as
-# received (<ledger>/../ledger-archive/<order>/<id>.json.xz) and replay to the same state bit for bit.
+# received (<ledger>/../ledger-archive/<order>/<id>.json.xz) and replay to the same registers bit for bit.
 FORMAT1, FORMAT3 = "rebar-ledger-1", "rebar-ledger-3"
 ROWS = 131072                  # list positions per weights / stats file (about 18 MB of stats at B10)
 RB_EPS = 2.2e-16               # the integrator's unit of round-off: roundoff_* = RB_EPS * sum|terms| / sd

@@ -21,7 +21,7 @@
     propagated linearly (each input sum varied by its error, in quadrature).  The ninth order of route B is a
     near-cancellation: its lower-order inputs are amplified by factors of several hundred, so route B checks
     route A at 1e-4 to 1e-3, not better.
-    The equation of state (doc/EOS-CONVENTIONS.md): the ratios r_2k = Gamma^(2k)(0) [Gamma^(2)(0)]^(k-2) /
+    The six-, eight- and ten-point functions: the ratios r_2k = Gamma^(2k)(0) [Gamma^(2)(0)]^(k-2) /
     [Gamma^(4)(0)]^(k-1), k = 3, 4, 5, are independent of the field normalization and of the mass, so route B
     takes the bare zero-momentum functions of the intermediate scheme (kinds int6, int8, int10 of the
     integrator: sunsets subtracted at zero momentum, tadpoles zero, no other subtraction) with the per-order sums
@@ -45,8 +45,8 @@
       --tex        write the paper's Table tab:routes and the route-B numbers of its text (N = 1) to FILE
     Without --validate, route B (Phi4tools' sums, replaced by the given runs) is compared with route A from the ledger,
     after each run's sum against Phi4tools' where they have it; with int6/int8/int10 runs (and the exact one- and
-    two-loop sums) the route-B G6_L, G8_L, G10_L are compared with the references (exact, Sokolov et al., Guida and
-    Zinn-Justin: rebar_ledger.references) and with the ledger's s, o, x orders where they exist.
+    two-loop sums) the route-B G6_L, G8_L, G10_L are compared with the references
+    (rebar_ledger.references) and with the ledger's s, o, x orders where they exist.
     Python >= 3.6, standard library only.
 
     This program was designed and developed by the author(s),
@@ -82,8 +82,8 @@ import rebar_ledger as RL  # noqa: E402
 SUMS = os.path.join(RL.ROOT, "results", "checks", "phi4tools", "routeb-sums.json")
 FUNCS = ("beta", "eta", "eta_phi2", "nu")
 # The 2k-point kinds of route B: integrator kind -> (sum name, k, ledger kind of route A)
-EOS = {"int6": ("P6", 3, "s"), "int8": ("P8", 4, "o"), "int10": ("P10", 5, "x")}
-EOS_KINDS = ("s", "o", "x")
+MULTI = {"int6": ("P6", 3, "s"), "int8": ("P8", 4, "o"), "int10": ("P10", 5, "x")}
+MULTI_KINDS = ("s", "o", "x")
 
 
 class S:
@@ -177,7 +177,7 @@ def eos_sums(N, P, K):
     v_of = (G / (D.pw(1.5) * A.pw(0.5))).revert()
     Gt = S([6.0]) * S(G.c[1:] + [0.0])      # 6 G / v
     out = {}
-    for name, k, kind in EOS.values():
+    for name, k, kind in MULTI.values():
         js = [j for j in range(k, K + 1) if (name, j) in P]
         if not js:
             continue
@@ -216,7 +216,7 @@ def exact_eos_sums(N):
     from fractions import Fraction
     out = {}
     for (kind, L), p in eos_lowref.polys(subtract=False).items():
-        name, k = next((n, kk) for n, kk, kd in EOS.values() if kd == kind)
+        name, k = next((n, kk) for n, kk, kd in MULTI.values() if kd == kind)
         out[(name, L + k - 1)] = (float(eos_lowref.value(p, Fraction(N))), 0.0)
     return out
 
@@ -270,8 +270,8 @@ def run_sum(kind, L, path, N):
         k = L; f = 2.0 ** k; name = "P2"
     elif kind == "int2d":
         k = L; f = -(2.0 ** k); name = "P2d"
-    elif kind in EOS:
-        name, kk, _ = EOS[kind]; k = L + kk - 1; f = 1.0
+    elif kind in MULTI:
+        name, kk, _ = MULTI[kind]; k = L + kk - 1; f = 1.0
     else:
         raise SystemExit("route B takes int4, int2, int2d, int6, int8 or int10 runs, not " + kind)
     return {(name, k): (f * x, abs(f) * e)}
@@ -387,7 +387,7 @@ def ledger_eos_sums(N):
             kind, L = RL.parse_order(o)
         except ValueError:
             continue
-        if kind not in EOS_KINDS or not entry.get("contributions"):
+        if kind not in MULTI_KINDS or not entry.get("contributions"):
             continue
         pooled, _, problems = RL.pool_order(RL.LEDGER, o, entry)
         if pooled and not problems:
@@ -405,7 +405,7 @@ def eos_report(N, P, K):
     refs = RL.references(N); led = ledger_eos_sums(N)
     print("N = %g: route B of the 6-, 8-, 10-point sums (exact one- and two-loop inputs, Phi4tools' Gamma2, Gamma4 "
           "sums and the runs)" % N)
-    for key in sorted(c, key=lambda x: (EOS_KINDS.index(x[0]), x[1])):
+    for key in sorted(c, key=lambda x: (MULTI_KINDS.index(x[0]), x[1])):
         v, e = c[key]
         line = "  %s%d  route B %+.10e +- %.1e" % (key[0], key[1], v, e)
         if key in refs:
@@ -454,7 +454,7 @@ def main(argv):
             got = eos_sums(N, {key: v for key, (v, e) in P.items()}, 8)
             ex = RL.exact_low(N)
             print("N = %g: route B from the exact bare sums against the exact G6, G8, G10 at one and two loops" % N)
-            for key in sorted(got, key=lambda x: (EOS_KINDS.index(x[0]), x[1])):
+            for key in sorted(got, key=lambda x: (MULTI_KINDS.index(x[0]), x[1])):
                 if key not in ex:
                     continue
                 rel = abs(got[key] - ex[key]) / abs(ex[key]); worst_eos = max(worst_eos, rel)
@@ -475,7 +475,7 @@ def main(argv):
             else:
                 print("N = %g: %s_%d run %+.10e +- %.1e (relative %.1e)" % (N, key[0], key[1], v, e, e / abs(v)))
         P.update(R)
-        if any(name in [x[0] for x in EOS.values()] for name, _ in R):
+        if any(name in [x[0] for x in MULTI.values()] for name, _ in R):
             eos_report(N, dict(P), K)
         P = {key: v for key, v in P.items() if key[0] in ("P2", "P2d", "P4")}
         Kb = min(K, max(k for _, k in P))

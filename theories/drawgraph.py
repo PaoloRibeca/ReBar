@@ -4,7 +4,8 @@
 # Draws any graph of a term list from its neutral identifier, as MetaPost on the FeynCAD macros, in the symbols that
 # the rules file of the theory associates with its colours (the "glyphs" table of theories/<theory>.json), without
 # hand-placed coordinates; also writes the macro table of those symbols (glyphs.mp) that the hand-drawn glyphs of
-# Table I of the large-order paper read, so that the paper's figures and tables take every symbol from one place.
+# table of the elements of the graphs read (instanton/elements.py), so that the figures and tables take every
+# symbol from one place.
 #
 # This program was designed and developed by the author(s),
 # with the assistance of the following AI tool(s):
@@ -34,7 +35,7 @@ usage: drawgraph.py [--rules FILE] [--out FILE] [--layout circle|spring] [--as-g
     IDENTIFIER      a neutral identifier, [V=...;E=...;D=...]; one page (beginfig) per identifier, numbered from 1,
                     so that the paper's Makefile converts the file like its other figure sources (one EPS per page,
                     merged into one PDF)
-    --rules FILE    the rules file whose glyphs table gives the symbols (default theories/phi4-zm.json)
+    --rules FILE    the rules file whose glyphs table gives the symbols (default theories/instanton-ON.json)
     --out FILE      the MetaPost file (default: standard output)
     --layout        circle (default): the vertices on a circle, in the order of the identifier, as a polygon with a
                     horizontal bottom side, symmetric about the vertical axis, vertex 0 at its lower left and the
@@ -80,7 +81,7 @@ sys.path.insert(0, HERE)
 import rules as RU  # noqa: E402
 import identifier as ID  # noqa: E402
 
-RULES = os.path.join(ROOT, "theories", "phi4-zm.json")
+RULES = os.path.join(ROOT, "theories", "instanton-ON.json")
 DIGITS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 PREAMBLE = """prologues := 3;
 outputtemplate := "%j-%c.eps";
@@ -283,8 +284,7 @@ def page(k, g, rules, names=None, marks=None, layout="circle", radius=None, as_g
     TeX strings, one per vertex; or False for no names.  marks: {vertex: TeX} written after the name (in brackets
     beside a name, bare without names).  as_given keeps the labelling of g, and with it the order of the points
     on the polygon, which is then the caller's; otherwise g is re-canonicalised and drawn in the labelling of its
-    identifier.  discs: the vertices drawn on a grey disc (the points that a substitution integrates out, Table
-    tab:subst of the large-order paper).  outside: the line colours whose label is written outside the polygon,
+    identifier.  discs: the vertices drawn on a grey disc (the points that a substitution integrates out).  outside: the line colours whose label is written outside the polygon,
     anchored beyond the line on the side away from the centre (a link such as X2, the factor (x - y)^2, between two
     points that the caller has placed next to each other on the polygon: its label then lies clear of the lines)."""
     if not as_given:

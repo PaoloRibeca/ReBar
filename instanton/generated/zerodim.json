@@ -1,0 +1,418 @@
+{
+ "_comment": "d1 of beta and eta_phi2 in d = 0 (exact rationals), per N, per rotation gauge (1/kappa^2; 0 = delta), per route; written by instanton/zerodim.py",
+ "N": {
+  "0": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/2",
+     "eta_phi2": "-2"
+    }
+   }
+  },
+  "1": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "-21/16",
+     "eta_phi2": "-33/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-21/16",
+     "eta_phi2": "-33/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-21/16",
+     "eta_phi2": "-33/16"
+    }
+   }
+  },
+  "2": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "-3/4",
+     "eta_phi2": "-7/4"
+    }
+   }
+  },
+  "3": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "-1/16",
+     "eta_phi2": "-21/16"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "-13/16",
+     "eta_phi2": "-33/16"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/16",
+     "eta_phi2": "-17/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "5/48",
+     "eta_phi2": "-55/48"
+    }
+   }
+  },
+  "4": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "3/4",
+     "eta_phi2": "-3/4"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "-3/2",
+     "eta_phi2": "-3"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "closed, MPR c.t.": {
+     "beta": "3/2",
+     "eta_phi2": "0"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "5/4",
+     "eta_phi2": "-1/4"
+    }
+   }
+  },
+  "5": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "27/16",
+     "eta_phi2": "-1/16"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "-45/16",
+     "eta_phi2": "-73/16"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "closed, MPR c.t.": {
+     "beta": "51/16",
+     "eta_phi2": "23/16"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "43/16",
+     "eta_phi2": "15/16"
+    }
+   }
+  },
+  "6": {
+   "0": {
+    "engine, no c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    }
+   },
+   "1": {
+    "engine, no c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "11/4",
+     "eta_phi2": "3/4"
+    }
+   },
+   "4": {
+    "engine, no c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "-19/4",
+     "eta_phi2": "-27/4"
+    }
+   },
+   "1/3": {
+    "engine, no c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "closed, MPR c.t.": {
+     "beta": "21/4",
+     "eta_phi2": "13/4"
+    },
+    "engine, MPR c.t., no coset Jacobian": {
+     "beta": "53/12",
+     "eta_phi2": "29/12"
+    }
+   }
+  }
+ },
+ "all_exact": true
+}

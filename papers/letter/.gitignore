@@ -1,0 +1,13 @@
+# LaTeX build products (the PDF of the figures is built with `make`, not committed)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*Notes.bib
+# MetaPost by-products of the figure (figures/*.pdf are built by make)
+/figures/*.eps
+/figures/*.mpx
+/figures/mpxerr.*
+# the styles of Fig. 1, written where the large-order paper is not part of the tree
+/build/

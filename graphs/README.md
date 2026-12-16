@@ -1,4 +1,4 @@
-# graphs — generation and checking of the φ⁴ graphs
+# Generation and checking of the φ⁴ graphs
 
 The first step of the series production: the lists of one-particle-irreducible (1PI) φ⁴ graphs contributing to
 $\Gamma^{(2)}$ and $\Gamma^{(4)}$ at each loop order, produced by `topologies`, the generator of the Feynman graphs with a

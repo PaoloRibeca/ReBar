@@ -1,10 +1,10 @@
-# results — coefficient snapshots and the reference data of the checks
+# Coefficient snapshots and the reference data of the checks
 
 What ReBar's computing campaigns produced, other than the per-class statistics. Those are in the
 [ledger](../ledger/README.md): every run folded class by class into `ledger/<order>/stats-*.tsv`, with a record of the
 run in `ledger/orders.json`, and every run's JSON kept as received in the run archive (`ledger-archive/`, outside git)
-([`../doc/LEDGER.md`](../doc/LEDGER.md)). Everything
-here is provisional, as the numbers of the paper are (see the status in [`../README.md`](../README.md)).
+([`../doc/LEDGER.md`](../doc/LEDGER.md)). The snapshots
+are dated; the current numbers are those of `series/generated/`.
 
     results/
       coefficients/<ledger date>/      a snapshot of what `make -C series` derives from the ledger
@@ -40,11 +40,12 @@ the run file of every contribution is in the ledger's run archive, and what the 
 | `2026-10-22-cpu-build11` | 22 October 2026, `rebar_cpu info` on one Xeon 9242 node | the class builds of samples of the eleven-loop $\Gamma^{(2)}$ list (int2, int2d, e22) and of the ten-loop $\Gamma^{(4)}$ list (int4, e20): the build cost of route B at the eleventh order | not in the ledger (no samples) |
 | `2026-10-22-cpu-growtime` | 22 October 2026, the vertex-insertion generator (`grow`, now `topologies`) on one Xeon 9242 node | the lists of seven to ten loops regenerated and timed on one core; the $\Gamma^{(2)}$ lists to twelve loops and the $\Gamma^{(4)}$ list at eleven on 96 threads, with their sum rules | not in the ledger (no integrals) |
 | `2026-11-14-cpu-unum-gsums` | 14 November 2026, the package `rebar-unum-gsums-2026-11-13b` (the engine of `groups/src`, single-threaded processes under a memory cap) on a CPU cluster, 191 core-hours | the $U(n)\times U(m)$ weights of every class of b1–b10, h2–h10, c1–c10, $n$ and $m$ symbolic, summed per order; no class failed | not in the ledger (the sums: [`checks/groups/gsums/UnxUm/`](checks/README.md)) |
+| the packages `rebar-onm-checked-2026-11-26` and `rebar-onm-gsums-2026-11-26` | 26 and 27 November 2026, the engine of `groups/src` in single-threaded processes under a memory cap (4 GB; 12 GB for the 13 chunks run again) on a CPU cluster, about 43 core-hours per model | the b10 of $O(n)\times O(2)$ and $O(n)\times O(3)$ (1 377 678 classes, 563 chunks; b9 again), and their general sums of b9 and b10; no class failed | not in the ledger (the sums: [`checks/groups/orders/`](checks/README.md); [`../groups/README.md`](../groups/README.md)) |
 
 ## `coefficients/`: snapshots of the derived series
 
 `make -C series` regenerates, from the ledger, the route-B runs of [`checks/`](checks/README.md) and
-`integrators/tropical/tools/refs.py`, the files of `series/generated/` and `paper/generated/`
+`integrators/tropical/tools/refs.py`, the files of `series/generated/` and `papers/ten-loop/generated/`
 ([`../series/README.md`](../series/README.md)). A snapshot copies them under the date of the ledger they come from, so
 that the numbers of a version of the paper can be found again after the ledger has moved on:
 

@@ -1,4 +1,4 @@
-# rebar — zero-momentum R̄ (CS-route) integrands for 3-D O(N) φ⁴, single source for CPU and GPU
+# Zero-momentum R̄ (CS-route) integrands for 3-D O(N) φ⁴, single source for CPU and GPU
 
 `rebar` is the integrator of ReBar: the Callan–Symanzik route to the RG functions of the 3-D $O(N)$ $\phi^4$ model in the
 massive zero-momentum scheme (Parisi; Nickel–Meiron–Baker; PARIS; Phi4tools), with every graph integrated
@@ -8,7 +8,7 @@ as one BPHZ-subtracted ($\bar R$) parametric integrand by tropical (Hepp-sector)
 
 $d = 3$, unit renormalised mass $m_M = 1$, zero external momenta, Nickel integral normalisation (one $d^3k/\pi^2$ per loop).
 $u = g/8\pi = 6\bar g/(N+8)$ ($\bar g$ = Phi4tools $\tilde u$). The thesis's "Nickel's normalization" (thesis §2.1.3.3, p. 30) is instead
-the coupling, $\hat g = (N+8)g/48\pi = \bar g$; `int4`, `int2d` and the thesis/PARIS integrals have $m_I = 1$ (thesis §2.3, p. 34).
+the coupling, $\hat g = (N+8)g/48\pi = \bar g$; `int4`, `int2d` and the thesis's integrals have $m_I = 1$ (thesis §2.3, p. 34).
 With the CS equation:
 
 $$

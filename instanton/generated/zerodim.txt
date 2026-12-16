@@ -1,0 +1,121 @@
+d = 0, O(N): d1 of beta and eta_phi2 (exact rationals), collective coordinates for the N-1 rotations
+N = 0   exact (3N^2-24)/16 = -3/2, (3N^2-4N-32)/16 = -2
+   delta gauge
+      engine, no c.t.                            -3/2       -2   X -2, w2 0, w4 -4; Gamma(k+5/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/2       -2   X -7, w2 -3, w4 -5; Gamma(k+5/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/2       -2
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                            -3/2       -2   X -2, w2 0, w4 -4; Gamma(k+5/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/2       -2   X -7, w2 -3, w4 -5; Gamma(k+5/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/2       -2
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                            -3/2       -2   X -2, w2 0, w4 -4; Gamma(k+5/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/2       -2   X -7, w2 -3, w4 -5; Gamma(k+5/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/2       -2
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                            -3/2       -2   X -2, w2 0, w4 -4; Gamma(k+5/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/2       -2   X -7, w2 -3, w4 -5; Gamma(k+5/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/2       -2
+N = 1   exact (3N^2-24)/16 = -21/16, (3N^2-4N-32)/16 = -33/16
+   delta gauge
+      engine, no c.t.                          -21/16   -33/16   X -3/2, w2 -3/2, w4 -15/2; Gamma(k+3); reduced form equal: yes
+      engine, MPR c.t.                         -21/16   -33/16   X -27/4, w2 -15/4, w4 -27/4; Gamma(k+3); reduced form equal: yes
+      closed, MPR c.t.                         -21/16   -33/16
+N = 2   exact (3N^2-24)/16 = -3/4, (3N^2-4N-32)/16 = -7/4
+   delta gauge
+      engine, no c.t.                            -3/4     -7/4   X -2, w2 -4, w4 -12; Gamma(k+7/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/4     -7/4   X -6, w2 -4, w4 -8; Gamma(k+7/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/4     -7/4
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                            -3/4     -7/4   X -2, w2 -4, w4 -12; Gamma(k+7/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/4     -7/4   X -6, w2 -4, w4 -8; Gamma(k+7/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/4     -7/4
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                            -3/4     -7/4   X -2, w2 -4, w4 -12; Gamma(k+7/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/4     -7/4   X -6, w2 -4, w4 -8; Gamma(k+7/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/4     -7/4
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                            -3/4     -7/4   X -2, w2 -4, w4 -12; Gamma(k+7/2); reduced form equal: yes
+      engine, MPR c.t.                           -3/4     -7/4   X -6, w2 -4, w4 -8; Gamma(k+7/2); reduced form equal: yes
+      closed, MPR c.t.                           -3/4     -7/4
+N = 3   exact (3N^2-24)/16 = 3/16, (3N^2-4N-32)/16 = -17/16
+   delta gauge
+      engine, no c.t.                            3/16   -17/16   X -7/2, w2 -15/2, w4 -35/2; Gamma(k+4); reduced form equal: yes
+      engine, MPR c.t.                           3/16   -17/16   X -19/4, w2 -15/4, w4 -35/4; Gamma(k+4); reduced form equal: yes
+      closed, MPR c.t.                           3/16   -17/16
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                            3/16   -17/16   X -7/2, w2 -15/2, w4 -35/2; Gamma(k+4); reduced form equal: yes
+      engine, MPR c.t.                           3/16   -17/16   X -19/4, w2 -15/4, w4 -35/4; Gamma(k+4); reduced form equal: yes
+      closed, MPR c.t.                           3/16   -17/16
+      engine, MPR c.t., no coset Jacobian       -1/16   -21/16   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                            3/16   -17/16   X -7/2, w2 -15/2, w4 -35/2; Gamma(k+4); reduced form equal: yes
+      engine, MPR c.t.                           3/16   -17/16   X -19/4, w2 -15/4, w4 -35/4; Gamma(k+4); reduced form equal: yes
+      closed, MPR c.t.                           3/16   -17/16
+      engine, MPR c.t., no coset Jacobian      -13/16   -33/16   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                            3/16   -17/16   X -7/2, w2 -15/2, w4 -35/2; Gamma(k+4); reduced form equal: yes
+      engine, MPR c.t.                           3/16   -17/16   X -19/4, w2 -15/4, w4 -35/4; Gamma(k+4); reduced form equal: yes
+      closed, MPR c.t.                           3/16   -17/16
+      engine, MPR c.t., no coset Jacobian        5/48   -55/48   = exact - (N-1)(N-2)/(8 kappa^2): yes
+N = 4   exact (3N^2-24)/16 = 3/2, (3N^2-4N-32)/16 = 0
+   delta gauge
+      engine, no c.t.                             3/2        0   X -6, w2 -12, w4 -24; Gamma(k+9/2); reduced form equal: yes
+      engine, MPR c.t.                            3/2        0   X -3, w2 -3, w4 -9; Gamma(k+9/2); reduced form equal: yes
+      closed, MPR c.t.                            3/2        0
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                             3/2        0   X -6, w2 -12, w4 -24; Gamma(k+9/2); reduced form equal: yes
+      engine, MPR c.t.                            3/2        0   X -3, w2 -3, w4 -9; Gamma(k+9/2); reduced form equal: yes
+      closed, MPR c.t.                            3/2        0
+      engine, MPR c.t., no coset Jacobian         3/4     -3/4   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                             3/2        0   X -6, w2 -12, w4 -24; Gamma(k+9/2); reduced form equal: yes
+      engine, MPR c.t.                            3/2        0   X -3, w2 -3, w4 -9; Gamma(k+9/2); reduced form equal: yes
+      closed, MPR c.t.                            3/2        0
+      engine, MPR c.t., no coset Jacobian        -3/2       -3   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                             3/2        0   X -6, w2 -12, w4 -24; Gamma(k+9/2); reduced form equal: yes
+      engine, MPR c.t.                            3/2        0   X -3, w2 -3, w4 -9; Gamma(k+9/2); reduced form equal: yes
+      closed, MPR c.t.                            3/2        0
+      engine, MPR c.t., no coset Jacobian         5/4     -1/4   = exact - (N-1)(N-2)/(8 kappa^2): yes
+N = 5   exact (3N^2-24)/16 = 51/16, (3N^2-4N-32)/16 = 23/16
+   delta gauge
+      engine, no c.t.                           51/16    23/16   X -19/2, w2 -35/2, w4 -63/2; Gamma(k+5); reduced form equal: yes
+      engine, MPR c.t.                          51/16    23/16   X -3/4, w2 -7/4, w4 -35/4; Gamma(k+5); reduced form equal: yes
+      closed, MPR c.t.                          51/16    23/16
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                           51/16    23/16   X -19/2, w2 -35/2, w4 -63/2; Gamma(k+5); reduced form equal: yes
+      engine, MPR c.t.                          51/16    23/16   X -3/4, w2 -7/4, w4 -35/4; Gamma(k+5); reduced form equal: yes
+      closed, MPR c.t.                          51/16    23/16
+      engine, MPR c.t., no coset Jacobian       27/16    -1/16   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                           51/16    23/16   X -19/2, w2 -35/2, w4 -63/2; Gamma(k+5); reduced form equal: yes
+      engine, MPR c.t.                          51/16    23/16   X -3/4, w2 -7/4, w4 -35/4; Gamma(k+5); reduced form equal: yes
+      closed, MPR c.t.                          51/16    23/16
+      engine, MPR c.t., no coset Jacobian      -45/16   -73/16   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                           51/16    23/16   X -19/2, w2 -35/2, w4 -63/2; Gamma(k+5); reduced form equal: yes
+      engine, MPR c.t.                          51/16    23/16   X -3/4, w2 -7/4, w4 -35/4; Gamma(k+5); reduced form equal: yes
+      closed, MPR c.t.                          51/16    23/16
+      engine, MPR c.t., no coset Jacobian       43/16    15/16   = exact - (N-1)(N-2)/(8 kappa^2): yes
+N = 6   exact (3N^2-24)/16 = 21/4, (3N^2-4N-32)/16 = 13/4
+   delta gauge
+      engine, no c.t.                            21/4     13/4   X -14, w2 -24, w4 -40; Gamma(k+11/2); reduced form equal: yes
+      engine, MPR c.t.                           21/4     13/4   X 2, w2 0, w4 -8; Gamma(k+11/2); reduced form equal: yes
+      closed, MPR c.t.                           21/4     13/4
+   Gaussian gauge, 1/kappa^2 = 1
+      engine, no c.t.                            21/4     13/4   X -14, w2 -24, w4 -40; Gamma(k+11/2); reduced form equal: yes
+      engine, MPR c.t.                           21/4     13/4   X 2, w2 0, w4 -8; Gamma(k+11/2); reduced form equal: yes
+      closed, MPR c.t.                           21/4     13/4
+      engine, MPR c.t., no coset Jacobian        11/4      3/4   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 4
+      engine, no c.t.                            21/4     13/4   X -14, w2 -24, w4 -40; Gamma(k+11/2); reduced form equal: yes
+      engine, MPR c.t.                           21/4     13/4   X 2, w2 0, w4 -8; Gamma(k+11/2); reduced form equal: yes
+      closed, MPR c.t.                           21/4     13/4
+      engine, MPR c.t., no coset Jacobian       -19/4    -27/4   = exact - (N-1)(N-2)/(8 kappa^2): yes
+   Gaussian gauge, 1/kappa^2 = 1/3
+      engine, no c.t.                            21/4     13/4   X -14, w2 -24, w4 -40; Gamma(k+11/2); reduced form equal: yes
+      engine, MPR c.t.                           21/4     13/4   X 2, w2 0, w4 -8; Gamma(k+11/2); reduced form equal: yes
+      closed, MPR c.t.                           21/4     13/4
+      engine, MPR c.t., no coset Jacobian       53/12    29/12   = exact - (N-1)(N-2)/(8 kappa^2): yes
+ALL EXACT

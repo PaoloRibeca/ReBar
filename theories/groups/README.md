@@ -1,4 +1,4 @@
-# theories/groups — the index structure of a theory as data
+# The index structure of a theory as data
 
 A group file describes how the internal indices of a theory flow through its graphs, so that
 `theories/strands.py` can compute the group factor of any graph of the theory: every field index is a tuple

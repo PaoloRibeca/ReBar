@@ -1,0 +1,474 @@
+\documentclass[aps,prl,reprint,superscriptaddress,longbibliography,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs}
+\usepackage{xcolor}
+
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\ub}{\bar u}
+% The numbers of the text: generated/values.tex, written by instanton/letter.py (check L38).
+\input{generated/values}
+\newcommand{\DL}{\boldsymbol{\Delta}_{\mathrm L}}
+\newcommand{\DT}{\boldsymbol{\Delta}_{\mathrm T}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+
+\title{From Instanton Fluctuations to High-Order Perturbation Theory in Three Dimensions}
+
+\author{Paolo~Ribeca}
+\thanks{These authors contributed equally to this work.}
+\affiliation{Biomathematics and Statistics Scotland, Edinburgh, United Kingdom}
+\affiliation{UK Health Security Agency, London, United Kingdom}
+
+\author{Ludovico~T.~Giorgini}
+\thanks{These authors contributed equally to this work.}
+\affiliation{Department of Mathematics, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+
+\author{Ulrich~D.~Jentschura}
+\affiliation{Department of Physics, Missouri University of Science and Technology, Rolla, Missouri 65409, USA}
+\author{Enrico~M.~Malatesta}
+\affiliation{Department of Computing Sciences, Bocconi University, 20136 Milan, Italy}
+\affiliation{Bocconi Institute for Data Science and Analytics (BIDSA), Bocconi University, 20136 Milan, Italy}
+
+\author{Tommaso~Rizzo}
+\affiliation{Institute of Complex Systems (ISC), CNR, Rome unit, 00185 Rome, Italy}
+\affiliation{Dipartimento di Fisica, Sapienza Universit\`a di Roma, 00185 Rome, Italy}
+
+\author{Giorgio~Parisi}
+\affiliation{International Research Center of Complexity Sciences, Hangzhou International Innovation Institute, Beihang University, Hangzhou 311115, China}
+\affiliation{Dipartimento di Fisica, Sapienza Universit\`a di Roma, 00185 Rome, Italy}
+\affiliation{Istituto Nazionale di Fisica Nucleare, Sezione di Roma I, 00185 Rome, Italy}
+\affiliation{Institute of Nanotechnology (NANOTEC), CNR, Rome unit, 00185 Rome, Italy}
+
+\author{Jean~\mbox{Zinn-Justin}}
+\affiliation{IRFU/CEA, Paris-Saclay, 91191 Gif-sur-Yvette Cedex, France}
+
+\date{\today}
+
+\begin{abstract}
+We report the first four corrections to the large-order behavior of the $\beta$ function and the anomalous
+dimensions $\eta$ and $\eta_{\phi^2}$ of the three-dimensional $N$-vector model, from a five-loop expansion around the
+instanton. With them, the ten-loop coefficient of $\beta$ is reproduced to within $\ltWithinPct\%$ for $N=0$ to $3$,
+while the first alone misses it by more than $\ltFirstMissPct\%$. Using the known perturbative orders, we predict
+the eleven-loop coefficient of the $\beta$ function with a relative uncertainty of $\ltPredRelLow$ to
+$\ltPredRelHigh$. We find that the coefficients approach their leading asymptotic form nonmonotonically, their ratio
+to it growing up to orders \ltMaxKLow\ to \ltMaxKHigh, depending on $N$.
+\end{abstract}
+\maketitle
+
+\textit{Introduction}---Perturbative series in quantum field theory diverge: their coefficients grow factorially with the
+order~\cite{BenderWu1969,BenderWu1973,Lipatov1977,Brezin1977}. The growth is governed by an instanton, a saddle
+point of the action at negative coupling~\cite{Lipatov1977,Brezin1977,Brezin1977II,Parisi1977}, which fixes the
+leading large-order behavior of the coefficients. This information underlies the resummations that turn the series
+of the three-dimensional $N$-vector model into critical
+exponents~\cite{BrezinParisi1978,LeGuillou1977,LeGuillou1980,Guida1998}. Corrections to the leading behavior
+require the fluctuations around the instanton beyond the Gaussian approximation. These corrections are known to high orders for
+anharmonic oscillators~\cite{BenderWu1973,ZJ2004,JZJ2009,JZJ2011}. In field theory the first one, a two-loop
+effect, is known for the $\beta$ function of the massless $O(N)$ theory~\cite{Kubyshin1983}, for the vacuum energy in
+two and three dimensions~\cite{Malatesta2017}, revisited in Ref.~\cite{RibecaLong}, and for the correlation functions of the one-dimensional model, the
+$O(N)$ anharmonic oscillator~\cite{Giorgini2020,Giorgini2022}; see also
+Refs.~\cite{Suslov2000,LobaskinSuslov2004,KomarovaNalimov2001}.
+
+How fast the asymptotic regime is reached can be asked of any $\phi^4$ field theory, and answered where two things
+are available: long perturbative series, and the corrections to their leading large-order behavior. We consider the
+three-dimensional $N$-vector model~\cite{Stanley1968}, which describes the Ising, $XY$ and Heisenberg
+universality classes for $N=1$, 2, 3 and polymers for $N\to0$~\cite{deGennes1972}. Its renormalization-group (RG) functions in the massive zero-momentum
+scheme~\cite{Parisi1973a,Parisi1973b}, first computed to high order by Nickel and collaborators~\cite{Baker1976,Baker1978} and extended
+since~\cite{GuidaRibeca2006,Phi4tools}, are now known to ten loops~\cite{RibecaTenLoop}: to the power 11 of the
+coupling for $\beta$ and to the power 10 for the two anomalous dimensions. Series of the same length exist for other $\phi^4$
+models~\cite{RibecaTenLoop}, to which the expansion around the instanton used here can be applied.
+
+In this Letter we report the first four corrections to the large-order behavior of these functions, for $N=0$ to
+$3$, computed by expanding around the instanton to five loops~\cite{RibecaLong}. With them the asymptotic formula reproduces the highest known
+coefficient of $\beta$ to within $\ltWithinPct\%$ of its leading estimate, whereas the first correction alone misses it by more
+than $\ltFirstMissPct\%$. Joining the known coefficients to the asymptotic form then shows that the known orders are not yet
+asymptotic: the ratio of the coefficients of $\beta$ to their leading estimate is predicted to keep growing up to
+orders \ltMaxKLow\ to \ltMaxKHigh, depending on $N$, before it approaches its limit; a first version of this continuation appeared
+in Ref.~\cite{RibecaTenLoop}. The derivation, the numerical methods and the checks of each stage will be given in a
+longer paper~\cite{RibecaLong}; the programs and the data are
+public~\cite{ReBarRepo}.
+
+\textit{Model and RG functions}---We consider the three-dimensional $N$-component $\phi^4$ field theory with action
+\begin{equation}
+S[\boldsymbol\phi]=\int\dd^3 x\,
+\left[\frac12(\vec\nabla\boldsymbol\phi)^2+
+\frac{m_0^2}{2}\boldsymbol\phi^2+
+\frac{g_0}{4!}(\boldsymbol\phi^2)^2\right],\label{eq:action}
+\end{equation}
+where $m_0$ and $g_0$ denote the bare mass and coupling, respectively.
+We follow the conventions adopted in the perturbative
+calculations of Refs.~\cite{Baker1978,GuidaRibeca2006,RibecaTenLoop}:
+bold lowercase symbols denote vectors in the $N$-dimensional internal
+space, while arrows indicate spatial vectors.
+We employ the massive zero-momentum renormalization
+scheme~\cite{Parisi1980}, in which the renormalized mass $m$,
+the field renormalization, and the renormalized coupling $g_R$
+are fixed by normalization conditions on the two- and four-point
+vertex functions at zero momentum (see End Matter). With $\ub=(N+8)g_R/(48\pi)$, the RG functions are
+%
+\begin{equation}
+\beta(\ub)=m\frac{\partial \ub}{\partial m}\bigg|_{g_0}=-\ub+\ub^2+\cdots,\label{eq:coupling}
+\end{equation}
+%
+and the anomalous dimensions $\eta(\ub)$ of the field and $\eta_{\phi^2}(\ub)$ of the $\phi^2$ insertion; at the
+zero $\ub_\star$ of $\beta$ they give the critical exponents:
+\begin{equation}
+\begin{gathered}
+\omega=\beta'(\ub_\star), \qquad \eta=\eta(\ub_\star), \\
+\nu^{-1}=2-\eta(\ub_\star)+\eta_{\phi^2}(\ub_\star).
+\end{gathered}
+\end{equation}
+
+\textit{Large orders and the instanton}---Each RG function is computed as a power series,
+$f(\ub)=\sum_kf_k\ub^k$ for $f=\beta$, $\eta$ and $\eta_{\phi^2}$. The order $k$ counts powers of the coupling:
+$k=11$ for $\beta$ and $k=10$ for the anomalous dimensions both correspond to ten loops. Because of a dispersion
+relation (End Matter), the coefficients $f_k$ at large $k$ are determined by the imaginary part of $f$ at small negative
+values of the coupling. There the quartic potential is unstable~\cite{Dyson1952}, and the imaginary part is dominated by the instanton, a space-dependent saddle point of the action~\cite{Lipatov1977,Brezin1977,Brezin1977II,Parisi1977, zinn2021quantum}. In units of the mass, and with
+$s=-g_0/6>0$, the saddle point is $\boldsymbol\phi_{\rm cl}=\boldsymbol n\,\Phi/\sqrt{s}$, with $\boldsymbol n^2=1$, where $\Phi$ is the positive, radially symmetric solution of~\cite{Giorgini2024}
+%
+\begin{equation}
+\begin{gathered}
+-\vec\nabla^2\Phi+\Phi-\Phi^3=0,\\
+A=s S[\boldsymbol\phi_{\rm cl}]=\frac14\int\dd^3 x\,\Phi^4=\ltAction .
+\end{gathered}\label{eq:instanton}
+\end{equation}
+%
+Expanding around this saddle point, the imaginary part of each RG function is $\ee^{-A/s}$ times a power of $s$ and a series in $s$, generated by the fluctuations around the instanton. This expansion is in the bare coupling, and it is expressed in the renormalized one through their perturbative relation, $\ub=-(N+8)s/(8\pi)+O(s^2)$, whose first term turns the exponential into $\ee^{-1/(a|\ub|)}$, with $a=8\pi/[(N+8)A]$; its higher terms, which also sit in the exponent, shift every correction by amounts comparable to those of the fluctuation integrals~\cite{RibecaLong}. Through the dispersion relation, each further power of the coupling gives one further power of $1/k$, and the coefficients behave at large $k$ as
+%
+\begin{equation}
+f_k\simeq f_k^{\rm lead}\left[1+\frac{d_1}{k}+\frac{d_2}{k^2}+\frac{d_3}{k^3}+\frac{d_4}{k^4}+\cdots\right],
+\label{eq:ratio}
+\end{equation}
+%
+with the leading estimate $f_k^{\rm lead}=c_f(-a)^k\Gamma(k+b_f+1)$. Here $b_\beta=b_{\eta_{\phi^2}}=3+N/2$ and
+$b_\eta=2+N/2$, and the amplitudes $c_f$ contain the determinants of the Gaussian
+fluctuations~\cite{BrezinParisi1978,RibecaLong} (End Matter). The correction $d_j$ comes from the term of relative
+order $s^j$, which requires $j+1$ loops around the instanton: $d_1$ is a two-loop quantity and $d_4$ a five-loop
+one. The number of loops around the instanton is thus distinct from the perturbative order $k$. We drop the label
+$f$ of $b$ and of the $d_j$ where no confusion arises, and denote by $r_k=f_k/f_k^{\rm lead}$ the ratio of a
+coefficient to its leading estimate.
+
+\textit{Fluctuations around the instanton}---Writing
+$\boldsymbol\phi=\boldsymbol n[\Phi/\sqrt{s}+\ell]+\boldsymbol\tau$, with
+$\boldsymbol n\cdot\boldsymbol\tau=0$, the longitudinal and transverse fluctuations $\ell$ and $\boldsymbol\tau$
+have the operators $\M_{\rm L}=-\vec\nabla^2+1-3\Phi^2$ and $\M_{\rm T}=-\vec\nabla^2+1-\Phi^2$. Their zero modes,
+$\partial_\mu\Phi$ for $\M_{\rm L}$ and $\Phi$ for $\M_{\rm T}$, are the translations and the rotations of the
+instanton: its position and its orientation $\boldsymbol n$ are therefore collective coordinates, and the
+Jacobian of the change of variables is expanded together with the action. The inverses of $\M_{\rm L}$ and
+$\M_{\rm T}$ outside the zero modes are the propagators $\DL$ and $\DT$; $\M_{\rm L}$ also has one negative mode,
+the unstable direction that makes the contribution of the instanton imaginary.
+
+The fluctuations interact through a quartic vertex and the cubic
+vertex $\mathcal V_3=\int\dd^3 x\,\Phi\ell(\ell^2+\boldsymbol\tau^2)$, which carries a factor $\sqrt s$. At two
+loops the cubic vertex contributes to the vacuum part of the expansion (Fig.~\ref{fig:diagrams})
+%
+\begin{equation}
+ \frac12\langle\mathcal V_3^2\rangle_0
+ =\frac12 I_{\rm tad}+3I_{\rm LLL}+(N-1)I_{\rm LTT},\label{eq:diagrams}
+\end{equation}
+%
+where $\langle\cdots\rangle_0$ is the average over the Gaussian fluctuations,
+%
+\begin{align}
+ I_{\rm LLL}&= \int\dd^3 x\,\dd^3 y \; \Phi(\vec x)
+ [\DL(\vec x,\vec y)]^3\Phi(\vec y),\nonumber\\
+ I_{\rm LTT}&= \int\dd^3 x\,\dd^3 y \; \Phi(\vec x)\DL(\vec x,\vec y)
+ [\DT(\vec x,\vec y)]^2\Phi(\vec y),
+ \label{eq:wick-integrals}
+\end{align}
+%
+and in $I_{\rm tad}$ the three lines are replaced by $\mathcal T(\vec x)\DL(\vec x,\vec y)\mathcal T(\vec y)$,
+with $\mathcal T(\vec x)=3\DL(\vec x,\vec x)+(N-1)\DT(\vec x,\vec x)$ the propagators from a point to itself.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{figures/contractions.pdf}
+\caption{The three Wick contractions of $\langle\mathcal V_3^2\rangle_0/2$,
+ Eq.~\eqref{eq:diagrams}. Solid and dashed lines are $\DL$ and $\DT$; filled points, at $\vec x$ and $\vec y$,
+ carry $\Phi$; a gray loop is $\mathcal T$, the propagators from a point to itself.}
+ \label{fig:diagrams}
+\end{figure}
+
+The higher orders involve the same vertices, the expanded Jacobian and the insertions of the external fields; in
+Ref.~\cite{RibecaLong} their terms are generated automatically from the Feynman rules, and a second time,
+independently, by Wick contraction. Ultraviolet
+divergences are removed by the mass counterterms of the super-renormalizable theory. The four-point function gives
+$\beta$, the momentum derivative of the two-point function gives $\eta$, and the mass insertion gives
+$\eta_{\phi^2}$. Their discontinuities are expressed in the renormalized mass and coupling and combined into the RG functions.
+
+In three dimensions the integrals that reduce to radial ones are computed by quadrature in partial waves, and the
+others by tropical Monte Carlo sampling~\cite{Borinsky2023} on GPUs: $d_4$ has $\ltCountFourInt$ integrals, which
+reduce to $\ltCountFourRadial$ radial integrals and $\ltCountFourSampled$ multi-point integrals, most of which
+are sampled in their original form. The four corrections took about 170 GPU-hours on NVIDIA H200 devices and 240 CPU
+core-hours, and their checks 3 additional hours on the GPU and 180 on the CPU. The End Matter lists the remaining vertices and the checks of the calculation.
+
+\begin{table}[t]
+\caption{\label{table1}
+The four corrections of Eq.~\eqref{eq:ratio} for the three RG functions. The uncertainties of $d_2$, $d_3$ and
+$d_4$ are numerical; $d_1$ is known to more digits than shown. The values are those of Ref.~\cite{RibecaLong},
+which also gives $N=4$ and a second renormalization scheme.}
+\begin{ruledtabular}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccrrrr}
+$f$&$N$&$d_1$&$d_2$&$d_3$&$d_4$\\
+\input{generated/tableone}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/ratios.pdf}
+\caption{Ratios $r_k=f_k/f_k^{\rm lead}$ of the perturbative coefficients to their leading large-order estimates,
+against $1/k$; the asymptotic limit is the point $(0,1)$.
+(a) $\beta$ at $N=1$: the symbols are the known coefficients; the dotted line is the first correction alone,
+$1+d_1/k$, the dash-dotted curve the four corrections alone, $1+\sum_{j=1}^4d_j/k^j$, and the dashed curve the
+continuation, with a star at its maximum.
+(b) $\beta$, (c) $\eta_{\phi^2}$ and (d) $\eta$, for $N=0$ to $3$: the known coefficients, from $k=4$ [from $k=6$ in
+(d)], the continuations (dashed; stars at their maxima in (b) and (c)) and their bands, drawn from the last three
+known coefficients on: the most each continuation moves when the last one or two known coefficients are withheld
+(End Matter). The bands are not confidence intervals. The uncertainties of the known coefficients
+are smaller than the symbols.}
+\label{fig:ratios}
+\end{figure*}
+
+\textit{Results}---Figure~\ref{fig:ratios} shows the ratios $r_k$ of the known coefficients against $1/k$. Up to
+six loops ($k=7$ for $\beta$), the order available since the work of Nickel and
+collaborators~\cite{Baker1976,Baker1978}, the ratios of $\beta$ decrease steadily for every $N$
+[Fig.~\ref{fig:ratios}(b)], and for $N\geq1$ they appeared to be approaching their limit from above: for $N=1$,
+$r_7$ is only $\ltRSevenPct\%$ above 1 [Fig.~\ref{fig:ratios}(a)]. The ten-loop series~\cite{RibecaTenLoop} reverses
+this trend. The decrease stops between $k=7$ and $k=10$, depending on $N$, and for $N=1$ and 2 the ratios then move
+away from 1: for $N=1$, $r_k$ grows from $\ltREight$ at $k=8$ to $\ltKnownBetaNone$ at $k=11$. The known coefficients
+have not yet reached the asymptotic regime.
+
+The corrections of Table~\ref{table1} show why the asymptotic regime is reached so late. For $\beta$ the first correction is positive and
+the second negative for every $N$, and neither is small: at $k=11$, in units of the leading estimate, as all the
+differences quoted below, $d_1/k$ ranges from $\ltDOneKLow$ to $\ltDOneKHigh$ and $d_2/k^2$ from $\ltDTwoKLow$ to
+$\ltDTwoKHigh$. The two cancel at $k_0=|d_2|/d_1$, which lies among the known orders for $N\geq1$ ($k_0=\ltKZeroNone$, $\ltKZeroNtwo$ and $\ltKZeroNthree$ for $N=1$, 2 and 3) and just beyond the last one for $N=0$ ($k_0=\ltKZeroNzero$). Near $k_0$ a coefficient can therefore lie close to its
+leading estimate although its corrections are large: for $N=0$, $r_{11}$ differs from 1 by only $\ltLeadLow\%$, where
+the first two terms are $\ltDOneKNzero$ and $\ltDTwoKNzero$. Beyond $k_0$ the second term decreases faster than the
+first, and their sum rises to a maximum, $d_1^2/(4|d_2|)$ at $k=2k_0$, before it decreases toward zero: the
+coefficients move further away from their leading estimate before they approach it.
+
+The third and fourth corrections decide how far this picture can be trusted. For $\beta$ at $N=1$ their terms at
+$k=11$ are $\ltTermThree$ and $\ltTermFour$, and the picture stands; at $N=3$ they are $\ltTermThreeNthree$ and
+$\ltTermFourNthree$, and the first two corrections alone miss the known coefficient by $\ltTwoMissMax\%$. With all four corrections the expansion reproduces $r_{11}$ to within $\ltWithinPct\%$ for every $N$, whereas the first correction alone misses it by more than $\ltFirstMissPct\%$ [Fig.~\ref{fig:ratios}(a)]. Beyond the known orders, the four-correction expansion reaches a maximum of $\ltMaxFourLow$ to $\ltMaxFourHigh$ for $N=0$ to $3$.
+
+To join this information to the known coefficients, we continue $r_k$ beyond the last known order by keeping the four
+corrections and adding $p$ further powers of $1/k$, fixed so that the continuation passes through the last $p$ known
+ratios (End Matter). We take the $p$ at which the prediction of the next coefficient settles, $p=\ltLongM$ for
+$\beta$ [dashed curves in Figs.~\ref{fig:ratios}(a) and~\ref{fig:ratios}(b)]: the maxima are
+$\ltMaxRNzero$, $\ltMaxRNone$, $\ltMaxRNtwo$ and $\ltMaxRNthree$ at $k\simeq\ltMaxKNzero$, $\ltMaxKNone$, $\ltMaxKNtwo$
+and $\ltMaxKNthree$, close to those of the corrections alone. The band of a continuation is the most it moves when it
+is built without the last one or two known coefficients; for $\beta$ it is nowhere wider than $\ltWidePct\%$ of the
+ratio. For $N=1$ the continuation gives the next, eleven-loop coefficient, $f_{12}=\ltCoefTwelveNone$ for $\beta$; its
+uncertainty is the band at that order, not the statistical error of a direct calculation, and an eleven-loop
+computation would test it. At that order continuations built without the corrections give nearly the same
+value, since it is fixed mainly by the known coefficients. Farther out they do not: at $k=\ltFarK$, for $N=1$, the continuation gives $r_{\ltFarK}\simeq\ltWithCorrFar$, changing by at most
+$\ltWithCorrPct\%$ when from one to seven further powers of $1/k$ are added after the four corrections. Without the
+corrections, fitting only the first two, three or four powers of $1/k$ to the known ratios gives $\ltNoCorrLow$,
+$\ltNoCorrMid$ and $\ltNoCorrHigh$.
+
+For $\eta_{\phi^2}$ the first correction is again positive and the second negative, but they cancel later, at
+$k_0\simeq\ltKZeroEtaphiNzero$, $\ltKZeroEtaphiNone$, $\ltKZeroEtaphiNtwo$ and $\ltKZeroEtaphiNthree$ for $N=0$ to $3$:
+the known coefficients all lie before $k_0$, and for $N=0$, 1 and 2 their ratios are still below 1 at $k=10$. The
+maxima of the continuations are later and lower than for $\beta$, from $\ltMaxREtaphiNzero$ at
+$k\simeq\ltMaxKEtaphiNzero$ for $N=0$ to $\ltMaxREtaphiNthree$ at $k\simeq\ltMaxKEtaphiNthree$ for $N=3$
+[Fig.~\ref{fig:ratios}(c)], and the bands stay within $\ltWideEtaphiPct\%$ of the ratio. For the anomalous dimensions
+the third and fourth terms are not small, up to $\ltHighTermMax$ at $k=10$, and the four corrections fall
+$\ltEtaphiLow$ to $\ltEtaphiHigh\%$ below the known ratios for $\eta_{\phi^2}$ and $\ltEtaLow$ to $\ltEtaHigh\%$ for
+$\eta$. For $\eta$ the picture is less clear: its first two corrections have the same sign for $N=0$ and 1, its known ratios are irregular up to $k\simeq7$ and still alternate about a smooth trend beyond, and its continuations
+do not settle as terms are added; we take $p=3$ and fix the continuation by the means of consecutive known ratios,
+which removes the alternation (End Matter). Its bands are widest near the last known orders, $\ltWideEtaLow$ to $\ltWideEtaHigh\%$ of the ratio
+[Fig.~\ref{fig:ratios}(d)]: whether $\eta$ approaches its leading estimate directly or overshoots it first remains
+open.
+
+\textit{Conclusions}---The large-order behavior of the RG functions of the three-dimensional $N$-vector model is now
+known with four corrections, and the perturbative series to ten loops. Together they show that ten loops are still
+below the orders at which the coefficients approach their asymptotic form, and explain why a coefficient can lie close to its leading estimate while its
+corrections are large: large contributions can cancel before they become small. They predict how the approach takes
+place, and the next coefficient of $\beta$ with an estimated relative uncertainty of $\ltPredRelLow$ to $\ltPredRelHigh$, depending on $N$. For resummations these results replace
+assumptions about the unknown coefficients with computed constraints: the
+constants $a$, $b$ and $c$ and the four corrections are conditions that any continuation of the series has to
+satisfy. Limitations remain: four corrections do not establish the convergence properties of the expansion
+around the instanton, and for the anomalous dimension
+$\eta$ the known orders are still outside the asymptotic regime, so that the approach to it remains poorly constrained.
+The same expansion can be applied to $\phi^4$ theories with other symmetry groups, whose series are known to the same
+order~\cite{RibecaTenLoop}.
+
+\section*{Acknowledgments}
+
+P.R. sincerely thanks his institutions for the generous permission to use their computational infrastructure for this
+project. This work was supported by the National Science Foundation through Grant PHY-2513220 (U.D.J.).
+
+\section*{Data Availability}
+
+The data that support the findings of this article are publicly available~\cite{ReBarRepo}.
+
+\section*{AI Use Disclosure}
+
+Under the authors' direction, Claude (Anthropic; models Opus~5 to Fable~5.2) assisted with literature review and
+summarization, the derivations, the writing of the programs of Ref.~\cite{ReBarRepo}, which compute the results
+and draw the figures, and the numerical analysis. Its output is verified by reproducing results with independent
+computational strategies, by comparison with exact results, and by the checks of
+Refs.~\cite{RibecaLong,ReBarRepo}, which regenerate the numbers of this Letter from the stored results of the
+computations. Claude (Anthropic; Fable~5.2) and ChatGPT (OpenAI; GPT-6 Astra Pro) were used, under the authors'
+direction, to draft this Letter. The authors are responsible for all its content and results.
+
+\bibliography{references}
+
+\onecolumngrid% (balances the two columns of the references)
+
+\clearpage
+\twocolumngrid
+\raggedbottom
+\section*{End Matter}
+
+\textit{Renormalization conditions}---To specify 
+the scheme completely, let $\Gamma_2=\Gamma^{(2)}(0)$ and
+$\Gamma_4 = \Gamma^{(4)}(0)$ be the bare one-particle-irreducible two- and four-point vertex functions at zero momentum. Moreover consider the bare two-point vertex function with one $\boldsymbol \phi^2/2$ insertion at zero momentum
+\begin{equation}
+\Gamma_{21}=\left.\frac{\partial\Gamma_2}{\partial m_0^2}\right|_{g_0} \,.
+\end{equation}
+The renormalization conditions are
+\begin{equation}
+\begin{gathered}
+Z^{-1}=\left.\frac{\partial\Gamma^{(2)}(\vec p)}
+{\partial\vec p^{\,2}}\right|_{\vec p=0}\,, \qquad m^2=Z\Gamma_2,\\
+g_R=\frac{Z^2\Gamma_4}{m}\,, \qquad
+Z_2Z\Gamma_{21}=1.
+\end{gathered}
+\label{eq:renormalization}
+\end{equation}
+Thus the bare and renormalized fields obey
+$\boldsymbol\phi=Z^{1/2}\boldsymbol\phi_R$. Since $Z$ and $Z_2Z$ depend on $m$ and $g_0$ only through $\ub$, the anomalous dimensions are the functions of $\ub$
+\begin{equation}
+\begin{split}
+\eta(\ub)&=m\,\frac{\partial\ln Z}{\partial m}\bigg|_{g_0}
+=\beta(\ub)\,\frac{\dd\ln Z}{\dd\ub},\\
+\eta_{\phi^2}(\ub)&=m\,\frac{\partial\ln(Z_2Z)}{\partial m}\bigg|_{g_0}
+=\beta(\ub)\,\frac{\dd\ln(Z_2Z)}{\dd\ub}.
+\end{split}
+\end{equation}
+These definitions give the exponent relations stated in the main text and
+fix the normalization of every coefficient in Table~\ref{table1}.
+
+\textit{Negative-coupling cut and large-order behavior}---For negative coupling,
+the quartic potential is unstable. Continued to the complex plane, each of the
+RG functions $f(\bar u)$, i.e. $\beta$, $\eta$ and $\eta_{\phi^2}$, has a cut
+along the negative real axis, with discontinuity
+$\operatorname{Disc}f(-v)=f(-v+\ii0)-f(-v-\ii0)
+=2\ii\operatorname{Im}f(-v+\ii0)$ for $v>0$.
+For $k$ above any subtraction order, a dispersion relation gives
+\begin{equation}
+f_k=\frac{(-1)^{k+1}}{\pi}
+\int_0^\infty\frac{\dd v}{v^{k+1}}
+\operatorname{Im}f(-v+\ii0).
+\label{eq:dispersion}
+\end{equation}
+At large $k$, the integral selects small $v$, where the instanton dominates~\cite{zinn2021quantum}.
+In terms of the amplitude $c_f$ and the exponent $b_f$ of Eq.~\eqref{eq:ratio},
+its contribution is
+\begin{equation}
+\begin{aligned}
+\operatorname{Im}f(-v+\ii0)&\sim
+-\pi c_f(av)^{-b_f-1}\ee^{-1/(av)}\\
+&\quad\times\left[1+\sum_{j=1}^{4}D_j(av)^j+O(v^5)\right].
+\end{aligned}
+\label{eq:discontinuity}
+\end{equation}
+Substituting into Eq.~\eqref{eq:dispersion} and changing the variable to $t=1/(av)$ produces
+$\Gamma(k+b_f+1-j)$ for the term with $j$ extra powers of $v$; each power of $v$ in the discontinuity gives one power of $1/k$ in Eq.~\eqref{eq:ratio}. The expansion around the instanton gives $\operatorname{Im}f$ as a function of the bare coupling $g_0$. The bare coupling is known perturbatively in terms of the renormalized one, from the renormalization conditions~\eqref{eq:renormalization}, and this relation must be inserted in Eq.~\eqref{eq:discontinuity} before the $d_j$ in Eq.~\eqref{eq:ratio} are identified~\cite{RibecaLong}.
+
+\textit{Leading terms and the corrections $d_j$}---In the conventions of Eqs.~\eqref{eq:action}
+and~\eqref{eq:coupling}, the leading terms of Eq.~\eqref{eq:ratio} are
+\begin{subequations}\label{eq:explicit-leading}
+\begin{align}
+\beta_k^{\rm lead}&=c_\beta(-a)^k\Gamma(k+4+N/2),\\
+(\eta_{\phi^2})_k^{\rm lead}
+&=c_{\eta_{\phi^2}}(-a)^k\Gamma(k+4+N/2),\\
+\eta_k^{\rm lead}&=c_\eta(-a)^k\Gamma(k+3+N/2).
+\end{align}
+\end{subequations}
+Table~\ref{table:leading} lists the constant $a$ and the amplitudes $c_f$. They are positive, so that the factor $(-a)^k$ gives the alternating sign of the coefficients.
+
+\begin{table}[!ht]
+\caption{\label{table:leading}The large-order scale $a=8\pi/[(N+8)A]$ and the leading amplitudes $c_f$ of
+Eq.~\eqref{eq:explicit-leading}.}
+\begin{ruledtabular}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrr}
+$N$&$a$&$c_\beta$&$c_{\eta_{\phi^2}}$&$c_\eta$\\
+\input{generated/tabletwo}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+The $d_j$ follow from the coefficients $D_j$ of the imaginary part. The term with $D_j$ in
+Eq.~\eqref{eq:discontinuity} gives $c_f(-a)^kD_j\Gamma(k+b_f+1-j)$, and relative to the leading term it is
+$D_j\Gamma(k+b+1-j)/\Gamma(k+b+1)=D_j/[(k+b)(k+b-1)\cdots(k+b+1-j)]$. Expanding these ratios in $1/k$ and
+collecting the powers of $1/k$ gives
+\begin{equation}
+\begin{aligned}
+d_1&=D_1,\qquad d_2=D_2-bD_1,\\
+d_3&=D_3-(2b-1)D_2+b^2D_1,\\
+d_4&=D_4-3(b-1)D_3+(3b^2-3b+1)D_2-b^3D_1.
+\end{aligned}
+\label{eq:d-from-D}
+\end{equation}
+
+\textit{Interaction vertices}---The ordinary 
+interaction terms in the fluctuation action are
+$-\sqrt{s}\mathcal V_3-s\mathcal V_4/4$, with $\mathcal V_3=\int\dd^3 x\,\Phi\,\ell(\ell^2+\boldsymbol\tau^2)$ and
+$\mathcal V_4=\int\dd^3 x\,(\ell^2+\boldsymbol\tau^2)^2$.
+There are also the mass-counterterm contribution
+$\tfrac12\delta m^2\int\dd^3 x\,\boldsymbol\phi^2$ and
+$-\ln(J/J_0)$ from the collective-coordinate Jacobian, normalized to its
+leading value $J_0$. Expanding these terms generates further vertices.
+In three dimensions only the tadpole and zero-momentum sunset subgraphs
+require ultraviolet mass subtractions. Their coefficients and all Jacobian
+kernels are given in Ref.~\cite{RibecaLong}.
+
+\textit{Continuation beyond the known orders}---To join the known coefficients to the asymptotic form, a
+continuation keeps the normalization and the four calculated corrections fixed and adds $p$ further inverse
+powers of the order $k$,
+%
+\begin{equation}
+r_k^{(p)}=1+\sum_{j=1}^{4}\frac{d_j}{k^j}+\sum_{j=5}^{4+p}\frac{e_j}{k^j}.
+\label{eq:continuation}
+\end{equation}
+%
+Only the $p$ coefficients $e_j$ are fitted, by requiring that the continuation reproduces the last $p$ known
+ratios. If $k_{\max}$ is the last known order, the $p$ linear matching equations are
+%
+\begin{equation}
+\sum_{j=5}^{4+p}\frac{e_j}{k_i^j}=r_{k_i}-1-\sum_{j=1}^{4}\frac{d_j}{k_i^j},
+\label{eq:matching}
+\end{equation}
+%
+with $k_i=k_{\max}-p+i$, $i=1,\ldots,p$.
+
+For $\beta$ and $\eta_{\phi^2}$ the estimate of the next coefficient settles as $p$ grows; we choose the first
+$p$ at which its last change is smaller than twice the error propagated from the known coefficients
+($p=\ltLongM$ for $\beta$ at every $N$; $p={}$\ltEtaphiM\ for $\eta_{\phi^2}$ at $N=0$ to $3$). For $\eta$ the estimates do not settle. Since its known ratios oscillate about a smooth trend, we take $p=3$ and replace Eq.~\eqref{eq:matching} by the matching of the means of consecutive ratios, $[r^{(p)}_k+r^{(p)}_{k+1}]/2=(r_k+r_{k+1})/2$, for the last $p$ pairs of known orders.
+
+The band of a continuation measures its stability against the removal of known coefficients: it is the
+continuation plus or minus the largest change it undergoes when it is built without the last known coefficient,
+or without the last two, with the same $p$ or with as many terms as the remaining orders allow. It is drawn from
+the order $k_{\max}-2$ on. The bands of $\beta$ and $\eta_{\phi^2}$ are nowhere wider than $\ltWidePct\%$ and
+$\ltWideEtaphiPct\%$ of the ratio; those of $\eta$ reach $\ltWideEtaLow$ to $\ltWideEtaHigh\%$ for $N=0$ to $3$, near
+the last known orders. The bands are not confidence intervals; the continuations were also tested on the exact
+coefficients of the one-dimensional oscillator~\cite{RibecaLong}. For $\beta$ the next coefficient is
+$r_{12}=\ltRTwelveNzero$, $\ltRTwelveNone$, $\ltRTwelveNtwo$ and $\ltRTwelveNthree$ for $N=0$ to $3$, with the band at that order as its uncertainty.
+
+\textit{Checks}---The assembly of the expansion and its conversion to the RG functions reproduce the exact
+corrections where they are known: in zero dimensions exactly, as rational numbers, and for the one-dimensional
+model, from its perturbative series, to about $10^{-15}$~\cite{RibecaLong}. The first correction was also computed
+independently, with a spectral representation of the propagators on an exponential radial
+grid~\cite{SalomonsonOster1989a,SalomonsonOster1989b}: the two calculations agree to $4\times10^{-9}$ or better for
+all three functions, and the determinants of the amplitudes $c_f$, obtained by two independent implementations,
+agree to 12 digits. The third correction was sampled twice and takes the same value, within its errors, in four
+gauges of the translational collective coordinates, that is, with four alternative constraints that separate the
+position of the instanton from its fluctuations; the fourth was computed once in full, with independent samples of
+part of its multi-point integrals.
+
+\end{document}

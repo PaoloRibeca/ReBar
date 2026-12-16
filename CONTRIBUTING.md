@@ -18,7 +18,7 @@ The most useful contribution is GPU or CPU time. The flow is described in full i
    of the ledger. The ledger keeps, per class, the statistics merged over all the runs (`stats-*.tsv`, with the exact
    weights in `weights-*.tsv`), and a manifest entry per run in `orders.json`; the runs themselves go, as received,
    into the archive (`ledger-archive/`, outside git and not distributed with the repository), from which `rebar-merge.py --replay`
-   rebuilds the ledger bit for bit. Send the run file to the maintainer, or open a pull request with the ledger files
+   rebuilds the ledger (the registers bit for bit). Send the run file to the maintainer, or open a pull request with the ledger files
    the merge changed and the run file attached or linked. Do not edit the ledger's files by hand: the merge writes
    them. In the description, say what the machine was (GPU model and count) and how long the run took.
 4. **Merge.** The maintainer runs `series/rebar-merge.py` on it. The merge checks:
@@ -49,7 +49,9 @@ with a published coefficient is also a problem worth reporting. Give both number
   the statement on AI assistance, and the GPL notice.
 - **C++.** C++17, warning-free at `-Wall -Wextra` with g++ 7.5 to 16. The integrand and sampler stay single-source for
   CPU and CUDA (`integrators/tropical/include/rbar/`).
-- **Python.** Python ≥ 3.6, standard library only. Shell tools are written in bash.
+- **Python.** Python ≥ 3.6, standard library only (exceptions: the testbeds of `instanton/freeenergy/`, which need
+  NumPy; check L35, which needs NumPy and SciPy; the live part of check I1, which needs mpmath). Shell tools are
+  written in bash.
 - **Language.** Names, comments and messages are in English.
 - **Numbers.** A change that alters numbers must say so. The golden comparisons (`results/checks/golden-cpu/`) and
   `make -C graphs check` must still pass.

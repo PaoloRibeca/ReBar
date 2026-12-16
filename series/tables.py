@@ -98,7 +98,7 @@ def is_prov(e):
 
 
 def latest_run_date(orders, kinds=RL.RG_KINDS):
-    """the date of the latest run of the orders of these kinds (the RG sums: the eos kinds s, o, x are another paper's)"""
+    """the date of the latest run of the orders of these kinds (the RG sums, not the kinds s, o, x)"""
     utc = [c["utc"] for e in orders["orders"].values() if e.get("kind") in kinds
            for c in e.get("contributions", []) if c.get("utc")]
     if not utc:
@@ -283,7 +283,7 @@ def text_macros(orders, coef):
         L += ["\\newcommand{\\%s}{%s}" % (n, ABSENT) for n in ("valNchisqmin", "valNchisqmax", "valNzmax")]
     # every run merged into the ledger against the pool of the runs before it (rebar-merge.py records the per-class
     # chi^2 and the deviation of the order sum on the common classes): a test of the error bars that needs no reference
-    # and grows with every run (the RG kinds only: the runs of the kinds s, o, x belong to the equation-of-state paper)
+    # and grows with every run (the RG kinds only, not the kinds s, o, x)
     tested = [(o, c["check_detail"]) for o, e in orders["orders"].items() if e.get("kind") in RL.RG_KINDS
               for c in e.get("contributions", []) if (c.get("check_detail") or {}).get("dof")]
     if tested:

@@ -8,7 +8,7 @@ Conventions (see README.md):  u = g/(8 pi), ubar (= Phi4tools u~) = (N+8) u / 6.
   1/nu = (2-eta)(1-c)  <=>  c = 1 - 1/(nu (2-eta))
   btilde = sum_L (-1)^(L+1) B_L u^(L+1),  h = sum_L (-1)^L H_L u^L,  c = sum_L (-1)^(L+1) C_L u^L.
 Uncertainties: the quoted Phi4tools errors are propagated linearly (first order) by finite differences.
-The six-, eight- and ten-point sums G6_L, G8_L, G10_L (kinds s, o, x; doc/EOS-CONVENTIONS.md) at one and two loops
+The six-, eight- and ten-point sums G6_L, G8_L, G10_L (kinds s, o, x) at one and two loops
 are exact, computed analytically from the graph lists by eos_lowref.py (same directory): entries [value, 0].
 Usage: refs.py [N ...]  -> JSON on stdout."""
 import json, os, sys
@@ -134,7 +134,7 @@ if __name__ == "__main__":
         r = refs(N)
         # exact low orders as a self-check
         exact = {"B1": (N + 8) / 12, "B2": (5 * N + 22) / 54, "H2": (N + 2) / 243, "C1": (N + 2) / 12, "C2": (N + 2) / 36,
-                 # the one-loop polygons and Sokolov et al.'s two-loop polynomials (doc/EOS-CONVENTIONS.md)
+                 # the one-loop polygons and the two-loop polynomials
                  "G6 1": 5 * (N + 26) / 36, "G6 2": 5 * (17 * N + 226) / 324, "G8 1": 35 * (N + 80) / 72,
                  "G8 2": 35 * (81 * N * N + 7114 * N + 134960) / 34992, "G10 1": 175 * (N + 242) / 48}
         for k, x in exact.items():

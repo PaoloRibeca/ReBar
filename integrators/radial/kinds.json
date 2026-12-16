@@ -1,0 +1,42 @@
+{
+ "format": "rebar-integrator 1",
+ "name": "radial",
+ "theory": "instanton-ON",
+ "transformation": "the leaf rule of the expansion around the instanton (stated by the global leaf plan, written with the term lists of instanton/higher, not by a file of transformations/)",
+ "statement": "What this integrator evaluates: the radial integrals of the expansion around the instanton of the O(N) model in d = 3. A leaf (a point y whose lines all go to one neighbour x, |x| = r) gives the radial function f_g(r) = int d^3y w_g(y) prod_k K_k,g(x, y) [(x - y)^2]^nr2 [x_hat . y_hat]^ndot, tabulated per gauge on a grid of r (a leaf table, the T<k> weight factor of integrators/mpf); an integral whose points reduce to one is I_g = 4 pi int r^2 dr w_g(r), computed whole. By deterministic Gauss-Legendre quadrature on panels split at the switches of the kernels and of Phi, with the kernels of the device program of integrators/mpf; leaves of leaves first (children before their parents).",
+ "programs": {
+  "rebar-integrate.radial": "leafbuild in the packages: --tab TABLE --plan PLAN [--out FILE] [--det FILE] [options], or a sharded build (--ids, --have, --part); alone, it lists the options"
+ },
+ "accepts": {
+  "plan": "lines 'T ...' and 'D ...' ('#' a comment)",
+  "T": "T id kappa weight selfloops lines nr2 ndot children: table id (0, 1, 2 ... in order), its decay rate kappa (the table holds F_g = f_g e^(kappa r)), the weight of the leaf, its self-loops ('-' or H, HT, ','-separated), its lines to the neighbour (','-separated), the powers of (x - y)^2 and of x_hat . y_hat, its own integrated leaves ('-' or the ids of earlier tables, ','-separated)",
+  "D": "D id weight selfloops: a one-point integral, its weight with T<k> factors of the tables above it",
+  "weights": ["1", "Phi, Phi<k> (Phi^k)", "x2 (r^2)", "xdPhi (r Phi'(r))", "rPhi (r Phi)", "r (r: the tables of l = 1, with a dot to the neighbour)", "T<k> (D lines; the children of a T line are its last field)", "G0r (tests: e^-r / (4 pi r))", "products with '*'"],
+  "lines": ["L, LT", "HL, HLT (L - G, L_T - G: the leaves of the subG0 terms, telescoped)", "Y<abc> (a, b, c in L, T: (G + H_a)(G + H_b)(G + H_c) - G^3)", "R (alone: the free sunset with its counterterm, R = G^3 - k0 delta, applied as (R f)(x) = int d^3y G(|x - y|)^3 [f(y) - f(x)])", "G (tests: the free propagator of unit mass)", "at most two single lines, one Y line or one R line to the neighbour (rho^2 prod K finite at the coincidence; not checked)"]
+ },
+ "tables": {
+  "kernel": "--tab: the table of the propagators L, L_T of the d = 3 instanton, as for integrators/mpf (make -C instanton/tropical table, build/s3-h025.bin, SHA-256 b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694, the table of every run); an input shared with integrators/mpf",
+  "leaf": "--out (or --part, a shard): the leaf tables of the plan (RBLEAF3, integrators/mpf/src/leaf.h), the --leaf input of integrators/mpf",
+  "det": "--det: the one-point integrals of the D lines, 'id I_dd I_gd'"
+ },
+ "gauges": {
+  "dd": "delta-delta: L_perp, H_perp; L_T perp",
+  "gd": "gaussian-delta: L_orth, H_orth; L_T perp"
+ },
+ "options": {
+  "--h H, --c C, --rend R": "the grid: step h in s(r) = c (sqrt(1 + 2 r / c) - 1) (default 0.025 / 3), its scale c (default 1), the last node at r >= R (default 40)",
+  "--q Q": "the Gauss-Legendre order per panel (default 12; the runs: 24); the one-point integrals use 2 Q",
+  "--blk B": "3: cubics on blocks of 3 steps inside the kernel table's cells (default); 0: around each cell",
+  "--ids, --have, --part, --dets, --tag, --times": "the sharded build of a CPU cluster, level by level of the plan's tree",
+  "--threads T, --probe FILE, --at R,.. --at-ids LIST --at-out FILE": "OpenMP threads over the nodes; values of every table at a few radii; tables evaluated by direct quadrature"
+ },
+ "refuses": [
+  "a kernel table that is not one of d = 3",
+  "a plan line that is neither T nor D, or with missing fields; table ids out of order; an empty plan; a D line twice",
+  "an unknown weight factor, self-loop or line; a T<k> in the weight of a T line; a child after its parent; a D line before its tables",
+  "--blk 3 when the kernel table's step is not a multiple of 3 h or its c is not --c; a grid on which the kernel table's edge is not a node",
+  "part files (--have) of another grid, order or tag",
+  "a table or a one-point integral with values that are not finite (nothing is written)"
+ ],
+ "implemented": ["integrators/radial/src/leafbuild.cpp", "integrators/mpf/src/d3dev.h (the kernels)", "integrators/mpf/src/leaf.h (the leaf tables)", "integrators/mpf/src/kern.hpp (the kernel table)", "checks/L24_mpf_sampler.py"]
+}

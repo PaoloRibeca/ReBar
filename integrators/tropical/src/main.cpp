@@ -302,8 +302,8 @@ struct ClassRun {
   }
 };
 // The sign of the order sum in the series: btilde = Sum (-1)^(L+1) B_L u^(L+1), h = Sum (-1)^L H_L
-// u^L, c = Sum (-1)^(L+1) C_L u^L; r_2k = Sum (-1)^(L+k) G_2k,L u^L (doc/EOS-CONVENTIONS.md: s, o,
-// x with k = 3, 4, 5)
+// u^L, c = Sum (-1)^(L+1) C_L u^L; r_2k = Sum (-1)^(L+k) G_2k,L u^L (s, o, x with
+// k = 3, 4, 5)
 static int series_sign(Kind k, int L) {
   if (k == Kind::B || k == Kind::C) return (L + 1) % 2 ? -1 : 1; // (-1)^(L+1)
   if (k == Kind::H) return L % 2 ? -1 : 1; // (-1)^L

@@ -8,8 +8,9 @@ Attribution 4.0 International licence (CC BY 4.0): you may share and adapt them 
 appropriate credit, link to the licence and indicate any changes. The full legal text is at
 <https://creativecommons.org/licenses/by/4.0/legalcode>.
 
-The papers (the sources under `papers/`, except the generated tables, the REVTeX files of `papers/tex/` and the
-FeynCAD macros of `papers/feyncad/`, which keep the GNU General Public License of their header, version 2 or later) are
+The papers (the sources under `papers/`, except the generated tables, which are data; the REVTeX and `longtable`
+files of `papers/tex/`, under the LPPL 1.3c; and the FeynCAD macros of `papers/feyncad/`, under the GNU GPL v2 or
+later, as their header says) are
 released under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence (CC BY-NC-ND
 4.0), the licence of their preprints: you may share them with attribution, but not adapt them or use them
 commercially. The full legal text is at

@@ -1,4 +1,4 @@
-# series — from the ledger to the RG functions
+# From the ledger to the RG functions
 
 The tools that keep the [ledger](../ledger/README.md) (the pooled per-class Monte Carlo statistics) and derive from it
 the per-order sums $B_L$, $H_L$, $C_L$, the coefficients of $\beta$, $\eta$, $\eta_{\phi^2}$ and $\nu$, the checks and the paper's
@@ -22,7 +22,7 @@ driver.
 | `largeorder.py` | the large-order test: every coefficient against its leading large-order estimate, the subleading fit and the prediction of each new coefficient from the lower orders (`largeorder.tex`, `largeorder-fit.tex`), with the constants of `data/instanton-d3.json`; the same estimate in $d=0$ and 1 against the exact series of `data/exact-d0-d1.json` (their extrapolation and the same fit) |
 | `data/instanton-d3.json` | the constants of the leading large-order estimate in $d=3$ (the action, $I_1$, $I_6$, $H_3$ and the renormalized one-loop determinants, with all their certified digits, 146 to 148 and 117; provenance in the file), our own recomputation (in ball arithmetic; `instanton/` of the large-order paper computes them again, to 30 and 12 digits, and check L5 compares; S3 checks their use), the only place they are typed; decimal strings, so that more digits need no change of code |
 | `data/exact-d0-d1.json` | the exact series of $\beta$ of the zero-dimensional $O(N)$ model ($N=0$–4, 100 orders) and of the anharmonic oscillator ($d=1$, $N=1$, 250 orders), to 30 significant digits, with the closed-form constants of the leading estimate in $d=0$ and 1 (provenance in the file: the series are computed in the large-order paper) |
-| `costfig.py` | the measured costs: Table tab:cost, this work's row of the effort table, Figs. 1 and 2 and the cost numbers of the text (`costhist.tex`) |
+| `costfig.py` | the measured costs: Table VI, this work's row of the effort table, Figs. 1 and 2 and the cost numbers of the text (`costhist.tex`) |
 | `routeb.py` | route B: the RG functions from the intermediate-scheme vertex functions through the $Z$ factors, against Phi4tools and route A (`routes.tex`) |
 | `polynomials.py` | the numerator polynomials $p_{X,k}(N)$ by exact algebra on polynomials in $N$, their full covariance from the per-class integrals, and the large-$N$ test (`newpoly.tex`, `generated/polynomials.json`, `.tsv`) |
 | `resum.py` | the resummation: Borel–Leroy transform with conformal mapping, the scan of its parameters, the statistical errors by resampling, the benchmarks with their sources (`exponents.tex`) |

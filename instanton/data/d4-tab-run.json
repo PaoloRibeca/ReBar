@@ -1,0 +1,86 @@
+{
+ "about": "the kernel-table run of d4 (rbar-d4trop-gpu-table-2026-11-05, sha256 478e14c2...; leaf bundles of rbar-d4leaf-tab-cpu-2026-11-05) on H200 GPUs, merged by its tab-merge.sh; written by the script slim.py of the runs (not in the repository)",
+ "variants": {
+  "h025": {
+   "bundle": "764f2a539dcfd80afd1740116c0b40118f90250d2b0c65a287965255bb14d979",
+   "kernel": "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694"
+  },
+  "h0125": {
+   "bundle": "8542100e2d180818fc4e314ac25bad0e41e073b5821a95d4b4a7038ce50498ec",
+   "kernel": "023d0d7e6a9a6d39f760178904764949fcf07c0f1bcd35f10e3662045786c599"
+  },
+  "h00625": {
+   "bundle": "44cd44100f6bae599e3003fa58dd8995250d80c32b8927a12f6357a35b587c26",
+   "kernel": "1ca2062f9528c9dc242e12bf8af2d93fa52c29d9d490b2906deb74cece6a788a"
+  },
+  "a129": {
+   "bundle": "14ec7bcad16a5567d1ec09ec825d407aad882bbf080f07a63babbe328c656475",
+   "kernel": "eaee65929fe3016091bd02e3b569418b5dafea261d423237486691b9c7d8e3f5"
+  }
+ },
+ "units": 63143,
+ "replicas": 8,
+ "samples_per_variant": 117800000000.0,
+ "selftest_pass": [
+  63670,
+  63670,
+  63670,
+  63670
+ ],
+ "groups": {
+  "other|dd": {
+   "ratio": 0.05785989503337309,
+   "err": 1.7777979650796627e-06,
+   "n": 41531,
+   "p": 4.111292483772498,
+   "flag": false,
+   "angular": -0.0002574795486732858
+  },
+  "other|gd": {
+   "ratio": 0.057534449670224426,
+   "err": 1.7074274303028032e-06,
+   "n": 41221,
+   "p": 4.119430138309402,
+   "flag": false,
+   "angular": -0.00035104564370789804
+  },
+  "r2/x2|dd": {
+   "ratio": 0.06247209264074179,
+   "err": 2.6069260258493935e-06,
+   "n": 13153,
+   "p": 4.000644332804622,
+   "flag": false,
+   "angular": 2.4554056803226618e-05
+  },
+  "r2/x2|gd": {
+   "ratio": 0.06366767288713239,
+   "err": 2.5952966683874635e-06,
+   "n": 13151,
+   "p": 3.973295156439569,
+   "flag": false,
+   "angular": 1.778160673603471e-05
+  }
+ },
+ "flagged_classes": [
+  "c3-HT-meas",
+  "c3-plainT-meas",
+  "c3-r2dot-meas",
+  "c4-HT-meas",
+  "c5-sub-cali",
+  "c6-YR-meas",
+  "c6-r2dotT-cali",
+  "c6-r2dotT-meas",
+  "c6-sub-cali",
+  "c6-sub-meas",
+  "c7-r2dot-cali",
+  "c7-r2dotT-cali",
+  "c8-r2dot-cali"
+ ],
+ "rho": {
+  "n": 63143,
+  "median": 7.149838628033389e-05,
+  "q90": 0.00013429491472925862,
+  "q99": 0.0002215624009403791,
+  "max": 0.014548783771987192
+ }
+}

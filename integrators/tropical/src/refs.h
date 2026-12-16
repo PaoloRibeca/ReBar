@@ -13,9 +13,7 @@
         analytically from the graph lists by tools/eos_lowref.py (the
         bubble subtractions at zero momentum, the one-loop integrals and
         the three-dimensional sunset with three masses; rows written by
-        `eos_lowref.py --cpp`); they equal Sokolov et al.'s two-loop
-        polynomials and Guida-Zinn-Justin's N = 1 values (doc/
-        EOS-CONVENTIONS.md).
+        `eos_lowref.py --cpp`).
 
     This program was designed and developed by the author(s),
     with the assistance of the following AI tool(s):

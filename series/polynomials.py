@@ -954,7 +954,7 @@ def large_n_json(T):
 
 
 def latest_run(kinds=RL.RG_KINDS):
-    """the latest run of the orders of the RG kinds (the kinds s, o, x of the equation of state do not enter here)"""
+    """the latest run of the orders of the RG kinds (the kinds s, o, x do not enter here)"""
     orders = RL.load_orders(RL.LEDGER)
     utc = [c["utc"] for e in orders["orders"].values() if e.get("kind") in kinds
            for c in e.get("contributions", []) if c.get("utc")]

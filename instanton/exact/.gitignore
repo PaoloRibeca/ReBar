@@ -1,0 +1,3 @@
+# build products and intermediate outputs (make, make quick, make data)
+/bin/
+/build/

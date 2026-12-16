@@ -2,7 +2,7 @@
 # rules.py -- (c) 2026 Paolo Ribeca, <paolo.ribeca@gmail.com>
 #
 # The reader of a rules file (README.md): the schema checked key by key, the rationals and the polynomials in N
-# converted, so that every consumer (the generators, the Table I generator, the identifier, the drawing tool)
+# converted, so that every consumer (the generators, instanton/elements.py, the identifier, the drawing tool)
 # reads the Feynman rules of a theory through one function and a typo cannot silently drop a factor.
 #
 # This program was designed and developed by the author(s),
@@ -41,7 +41,7 @@ from fractions import Fraction
 FORMAT = "rebar-rules 1"
 ID = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.]*$")
 
-# the keys allowed in every section ("todo" everywhere: an open point for the author, text)
+# the keys allowed in every section ("todo" everywhere: a note, text)
 TOP = ("format", "theory", "title", "reference", "symbols", "expansion", "fields", "points", "lines", "elements",
        "sources", "constants", "formulas", "symmetry_factor", "group", "decorations", "identifier", "glyphs",
        "implementations", "notes", "todo", "companion", "functions")

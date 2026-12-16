@@ -249,7 +249,7 @@ def main(argv):
             pc = sec / ncl
             L.append("\\expandafter\\def\\csname buildpc@%s\\endcsname{%s}" % (order, "%d" % round(pc) if pc >= 10 else "%.2g" % pc))
     # Table tab:cost (body rows), Table tab:effort (this work's rows) and the numbers the text quotes, all measured
-    meas = {o: order_measured(ledger, o, orders[o]) for o in orders if o[0] in RL.RG_KINDS}   # not the eos kinds s, o, x
+    meas = {o: order_measured(ledger, o, orders[o]) for o in orders if o[0] in RL.RG_KINDS}   # not the kinds s, o, x
     meas = {o: m for o, m in meas.items() if m}
     rows = []
     for kind, K in KINDS:

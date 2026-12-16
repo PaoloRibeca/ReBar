@@ -32,7 +32,7 @@ Every check prints its numbers and ends with exactly one verdict line, written b
     SKIP <id>: needs <what>  exit status 2 (the parts that could run were run; their numbers are printed)
 Binaries run with OMP_NUM_THREADS=2 (override with REBAR_THREADS); Python work is split over REBAR_JOBS processes
 (default 2)."""
-import glob, hashlib, importlib.util, multiprocessing, os, re, subprocess, sys
+import array, glob, hashlib, importlib.util, math, multiprocessing, os, re, struct, subprocess, sys
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -101,6 +101,128 @@ def sha256(path):
         for b in iter(lambda: fh.read(1 << 20), b""):
             h.update(b)
     return h.hexdigest()
+
+
+def json_close(a, b, rtol, atol):
+    """Two JSON trees (as loaded): the same keys, lengths, strings and flags, and every number x of a within
+    rtol max(|x|, |y|) + atol of the number y of b in its place.  Returns (ok, numbers, differing, used, largest):
+    used is the largest |x - y| / (rtol max(|x|, |y|) + atol), largest the largest |x - y|; a difference of
+    structure makes used infinite."""
+    stats = [0, 0, 0.0, 0.0]
+
+    def walk(x, y):
+        if isinstance(x, dict) and isinstance(y, dict):
+            if set(x) != set(y):
+                stats[2] = float("inf")
+            for k in x:
+                if k in y:
+                    walk(x[k], y[k])
+        elif isinstance(x, list) and isinstance(y, list):
+            if len(x) != len(y):
+                stats[2] = float("inf")
+            for u, v in zip(x, y):
+                walk(u, v)
+        elif isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(x, bool) and \
+                not isinstance(y, bool):
+            stats[0] += 1
+            if x != y:
+                stats[1] += 1
+                d = abs(x - y)
+                stats[2] = max(stats[2], d / (rtol * max(abs(x), abs(y)) + atol))
+                stats[3] = max(stats[3], d)
+        elif x != y:
+            stats[2] = float("inf")
+    walk(a, b)
+    return stats[2] <= 1.0, stats[0], stats[1], stats[2], stats[3]
+
+
+# The propagator table of the GPU runs of d3 and d4 (instanton/tropical/build/s3-h025.bin as the runs had it, SHA-256
+# TABLE_SHA256), by its fingerprint: the 6 integers of its header and the number of radial nodes, the 8 doubles of
+# its header, and for each of its parts (f, fp: the radial functions Phi, Phi'; tl, tt: the remainders of L and L_T
+# on the grid) its largest absolute value, then the sum and the sum of absolute values (math.fsum) of each block of
+# TABLE_CHUNK entries.  Another libm moves entries of the rebuilt table by their last bits (glibc 2.43 against the
+# runs' machine: 31043 of the 2036385 entries of tl and 1302 of tt, by at most 1.05e-16 and 7.2e-17 of the part's
+# largest value; f and fp identical), so the table is compared within TABLE_TOL of the part's largest value per entry.
+TABLE_SHA256 = "b6d86d4b00ae9b69a9de5e5f7286fa6b8e08aa0ae8afb79974124619cac34694"
+TABLE_CHUNK = 65536
+TABLE_TOL = 1e-15
+TABLE_RUNS = {
+    "ints": [3, 177, 65, 160, 1, 1, 15361],
+    "head": [0.025, 0.015625, 18.897251302546213, 18.89725130254613, 0.001953125, 2.7128083609408447, 1.0, 4.0],
+    "f": [4.337387679976996, 1618.6248101167391, 1618.6248101167391],
+    "fp": [5.017452404217604, -2220.7383004297553, 2220.7383004297553],
+    "tl": [2.117126723876174, -20194.67499849874, 20194.67499849874, -16583.89790933957, 16583.89790933957,
+           -10798.204179323668, 10798.289493059832, -6695.054408859475, 6708.511972552472, -4964.777878770403,
+           5016.545936275221, -3366.628967105864, 3430.4093872082954, -2060.8176393613207, 2129.6712377660456,
+           -1802.8764996855696, 1860.6749524699685, -1279.931155714822, 1320.8416057348072, -769.6398320738224,
+           796.5027524985238, -657.4994984638224, 678.8158087902185, -444.8192759431018, 458.8178412664899,
+           -275.29920082190176, 283.329957970306, -184.33635106425868, 190.64067397736227, -131.02152521408584,
+           134.96647075093628, -80.84611165357528, 83.01260208459234, -43.90399243294999, 45.44496081597292,
+           -32.38065503686669, 33.325293787817586, -18.926467312269732, 19.453236280035213, -9.466261885780003,
+           9.759251937807237, -6.6994309536846925, 6.8906753618620975, -3.6807141117684794, 3.7841350208070423,
+           -1.7677154025888984, 1.8176057512861932, -1.1219015359400264, 1.1544896192124743, -0.5980083746649771,
+           0.6147088732919417, -0.2951071413173159, 0.3025541302136676, -0.13745073449995004, 0.14208905055929041,
+           -0.08119492166271475, 0.08344395041781198, -0.03832033559366065, 0.03932933438900663, -0.015839001611856866,
+           0.01632661340949604, -0.009211282203897468, 0.009464645661999003, -1.3199272736138729e-08,
+           3.586456899799904e-08],
+    "tt": [0.3854311368684806, -4761.546933382519, 4761.546933382519, -3997.3344572339056, 3997.3344572339056,
+           -2745.8153480607934, 2745.8153480607934, -2005.0615552151507, 2005.0615552151507, -1673.5069585170643,
+           1673.5069585170643, -1284.9038455999992, 1284.9038455999992, -889.5027405971052, 889.5027405971052,
+           -816.821423423311, 816.821423423311, -609.08506640251, 609.08506640251, -383.23563995574324,
+           383.23563995574324, -334.52461671506916, 334.52461671506916, -231.5612616687766, 231.5612616687766,
+           -145.02091416529012, 145.02091416529012, -100.53567527519665, 100.53567527519665, -71.4215509468596,
+           71.4215509468596, -44.218431994625334, 44.218431994625334, -24.78521041523628, 24.78521041523628,
+           -18.145451304058497, 18.145451304058497, -10.650905425464206, 10.650905425464206, -5.407493407077687,
+           5.407493407077687, -3.8229377118912984, 3.8229377118912984, -2.1089785371751772, 2.1089785371751772,
+           -1.0186258658258787, 1.0186258658258787, -0.649546243430092, 0.649546243430092, -0.3467465172991816,
+           0.3467465172991816, -0.17053169790231054, 0.17053169790231054, -0.08141750705130217, 0.08141750705130217,
+           -0.04747891007078709, 0.04747891007078709, -0.02238793719101418, 0.02238793719101418, -0.009380876056167636,
+           0.009380876056167636, -0.005420465998982163, 0.005420465998982163, -5.5875432417061005e-08,
+           5.5875432417061005e-08],
+}
+
+
+def table_parts(path):
+    """The propagator table of instanton/tropical (the layout of src/kern.hpp's load()): (the 6 integers of its header
+    and the number of radial nodes, the 8 doubles of its header, {part: array of doubles}), or None if malformed"""
+    with open(path, "rb") as fh:
+        b = fh.read()
+    if len(b) < 92:
+        return None
+    ints = list(struct.unpack_from("<6i", b, 0))
+    head = list(struct.unpack_from("<8d", b, 24))
+    n = struct.unpack_from("<i", b, 88)[0]
+    a = array.array("d")
+    a.frombytes(b[92:92 + (len(b) - 92) // 8 * 8])
+    m = ints[1] * ints[1] * ints[2]
+    if len(b) != 92 + 8 * (2 * n + 2 * m):
+        return None
+    return ints + [n], head, {"f": a[:n], "fp": a[n:2 * n], "tl": a[2 * n:2 * n + m], "tt": a[2 * n + m:]}
+
+
+def table_check(path):
+    """The table at path against the runs' (TABLE_RUNS): (ok, bitwise, largest).  ok: the integers of the header
+    equal, its doubles within 1e-15 relative, and in every part the sum and the sum of absolute values of every block
+    within TABLE_TOL of the part's largest value times the entries of the block (an error of a single entry above
+    TABLE_CHUNK TABLE_TOL = 6.6e-11 of the largest value is seen); largest: the largest difference of a block sum
+    per entry, relative to the part's largest value; bitwise: the SHA-256 is TABLE_SHA256."""
+    bitwise = sha256(path) == TABLE_SHA256
+    t = table_parts(path)
+    if t is None:
+        return False, bitwise, float("inf")
+    ints, head, parts = t
+    ok = ints == TABLE_RUNS["ints"] and all(abs(x - y) <= 1e-15 * abs(y) for x, y in zip(head, TABLE_RUNS["head"]))
+    worst = 0.0
+    for k, v in parts.items():
+        ref = TABLE_RUNS[k]
+        if len(ref) != 1 + 2 * ((len(v) + TABLE_CHUNK - 1) // TABLE_CHUNK):
+            return False, bitwise, float("inf")
+        for j in range(0, len(v), TABLE_CHUNK):
+            blk = v[j:j + TABLE_CHUNK]
+            i = 1 + 2 * (j // TABLE_CHUNK)
+            for x, y in ((math.fsum(blk), ref[i]), (math.fsum(abs(u) for u in blk), ref[i + 1])):
+                worst = max(worst, abs(x - y) / (len(blk) * ref[0]))
+    return ok and worst <= TABLE_TOL, bitwise, worst
 
 
 def cpu_binary():

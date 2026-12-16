@@ -1,0 +1,170 @@
+{
+ "format": "rebar-rules-reduced 1",
+ "theory": "instanton-ON",
+ "title": "The derived colours of the reduced and regrouped term lists of the O(N) instanton expansion",
+ "description": "The vocabulary that the identifiers of the reduced lists (instanton/higher/reduce.py: the identities of the propagators) and of the regrouped lists (regroup3.py: the tadpoles and zero-momentum sunsets cancelled against the counterterms) add to the Feynman rules of instanton-ON.json: not rules of the theory but results of the identities and of the regrouping, defined here in terms of the rules' objects.  rules.load() merges this file into the rules when it is present, so that the identifier's validation and the drawing tool see one vocabulary; the companion's entries carry \"reduced\": true.",
+ "points": {
+  "xPhi": {
+   "weight": "x_\\mu\\Phi",
+   "description": "reduced lists: x_mu Phi, one slot (the leaf rule L_T d_mu Phi = -x_mu Phi/2)",
+   "indexed": 1,
+   "reduced": true
+  },
+  "xxdPhi": {
+   "weight": "x_\\mu\\partial_\\nu\\Phi",
+   "description": "reduced lists: x_mu d_nu Phi, two slots, symmetric (the leaf rule L d_mu d_nu Phi = -x_mu d_nu Phi/2)",
+   "indexed": 2,
+   "reduced": true
+  },
+  "xdPhi": {
+   "weight": "x\\cdot\\nabla\\Phi",
+   "description": "reduced lists: x.grad Phi (xxdPhi with its slots contracted together, kept as an atom by reduce.py)",
+   "indexed": 0,
+   "reduced": true
+  },
+  "LapPhi": {
+   "weight": "\\Delta\\Phi",
+   "description": "the Wick keys only: written in the identifier as ddPhi with a mu self-loop",
+   "indexed": 0,
+   "reduced": true
+  },
+  "gradPhi2": {
+   "weight": "(\\nabla\\Phi)^2",
+   "description": "reduced lists: (grad Phi)^2",
+   "indexed": 0,
+   "reduced": true
+  },
+  "Phi2": {
+   "weight": "\\Phi^2",
+   "description": "reduced lists: Phi^k, k = 2, 3, ...",
+   "indexed": 0,
+   "reduced": true,
+   "family": "Phi<k>",
+   "label_template": "\\Phi^{<k>}"
+  },
+  "Phi3": {
+   "weight": "\\Phi^3",
+   "description": "reduced lists",
+   "indexed": 0,
+   "reduced": true,
+   "family": "Phi<k>"
+  },
+  "Phi4": {
+   "weight": "\\Phi^4",
+   "description": "reduced lists",
+   "indexed": 0,
+   "reduced": true,
+   "family": "Phi<k>"
+  },
+  "M": {
+   "weight": "M_{abc}",
+   "description": "regrouped lists: the one-point factor M:a:b:c of regroup3.py (Omega_d int r^(d-1) dr Phi^a r^b Phi'^c), written M.a.b.c in the identifier",
+   "indexed": 0,
+   "reduced": true,
+   "family": "M.<a>.<b>.<c>",
+   "label_template": "M.<a>.<b>.<c>: Phi^a r^b Phi'^c, written with the exponents 1 omitted and the zero factors dropped (M.2.0.0 Phi^2, M.1.1.1 Phi x.grad Phi)",
+   "definition": "M:a:b:c of regroup3.py: the radial moment Omega_d int r^(d-1) dr Phi^a r^b Phi'^c of a point whose lines all close on itself (one-point factor); as a point of a graph, the weight Phi^a r^b Phi'^c"
+  }
+ },
+ "lines": {
+  "at": {
+   "kind": "link",
+   "field": null,
+   "weight": "1",
+   "description": "reduced lists: joins an indexed atom, written as a satellite vertex, to the point it sits at, when the point carries two or more indexed atoms (the mu links then say which atom they enter: IDENTIFIER.md 4.1); a thin double link like the other links",
+   "style": "double",
+   "reduced": true
+  },
+  "R": {
+   "kind": "composite",
+   "field": null,
+   "weight": "R(x-y)",
+   "description": "regrouped lists: the subtracted sunset G0^3 - K(0) delta",
+   "reduced": true,
+   "expansion": [
+    "G0",
+    "G0",
+    "G0"
+   ],
+   "definition": "G0(x-y)^3 - K(0) delta(x-y): the sunset of G0 lines minus its value at zero momentum (the counterterm c2)"
+  },
+  "Y": {
+   "kind": "composite",
+   "field": null,
+   "weight": "Y",
+   "description": "regrouped lists: prod K - G0^3 for three propagators between two points; the identifier writes Y.<type>.<type>.<type> (Y:L.L.LT in regroup3.py)",
+   "reduced": true,
+   "family": "Y.<types>",
+   "expansion": "<types>",
+   "definition": "prod_i K_i(x,y) - G0(x-y)^3 for three propagators K_i in {L, T} between two points: the subtracted sunset"
+  },
+  "W": {
+   "kind": "composite",
+   "field": null,
+   "weight": "W",
+   "description": "regrouped lists: prod K - G0^4 - G0^3 sum H for four propagators; W.<types>",
+   "reduced": true,
+   "family": "W.<types>",
+   "expansion": "<types>",
+   "definition": "prod_i K_i(x,y) - G0^4 - G0^3 sum_i H_i for four propagators between two points"
+  }
+ },
+ "glyphs": {
+  "points": {
+   "xPhi": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "xxdPhi": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "xdPhi": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "LapPhi": {
+    "feyncad": "decoration.shape=square,decoration.size=2.8thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "gradPhi2": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "Phi2": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "Phi3": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "Phi4": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "weight"
+   },
+   "M": {
+    "feyncad": "decoration.shape=circle,decoration.size=2.4thin,decoration.border=0.8thin,decoration.fill=0,decoration.angle=0,foreground=black,background=white",
+    "label": "colour"
+   }
+  },
+  "lines": {
+   "at": {
+    "feyncad": "dbl_plain,width=0.6thin,foreground=black,rubout=1"
+   },
+   "R": {
+    "feyncad": "plain,width=1thin,foreground=0.55white,rubout=1",
+    "label": "R"
+   },
+   "Y": {
+    "feyncad": "plain,width=1thin,foreground=0.55white,rubout=1",
+    "label": "colour"
+   },
+   "W": {
+    "feyncad": "plain,width=1thin,foreground=0.55white,rubout=1",
+    "label": "colour"
+   }
+  },
+  "conventions": "A composite line (R, Y.<types>, W.<types>) is drawn as its expansion: the lines of its types side by side between the two points (G0 dotted for R), the subtraction understood; a family point (Phi<k>, M.<a>.<b>.<c>) as the glyph of the weight-1 point with its weight beside it, from label_template."
+ }
+}

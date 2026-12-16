@@ -10,12 +10,9 @@ seed, settings, backend and devices with their self-tests, per class nickel, S, 
 n, mean_w, sd_w, kurtosis, max|w|/|mean|, round-off, nbad, timing, the order sum; v0.4 adds the checkpoint (the exact
 accumulators). Checkpoints and time-boxed runs whose plan did not finish are valid contributions. Kinds: `b`
 (four-point with one insertion -> B_L), `h` (two-point, one insertion, p^2 derivative -> H_L), `c` (two-point, two
-insertions -> C_L); normalisations as in `integrators/tropical/README.md`. For the equation of state (`doc/EOS-CONVENTIONS.md`,
-`series/r2k.py`) three more kinds: `s` (sextic: the six-point function at zero momentum -> G6_L, the coefficients of
-r_6), `o` (octic: eight-point -> G8_L, r_8) and `x` (ten-point, "x" as the roman numeral, "d" being taken by the
-p^2-derivative kinds -> G10_L, r_10); orders `s7`, `o5`, `x3`, ... as for the others, lists `gamma6_L<L>.txt`,
-`gamma8_L<L>.txt`, `gamma10_L<L>.txt`, prefactor exponent pw = L/2 + 1, L/2 + 2, L/2 + 3, no insertion. The
-integrator must write these letters as the run's `kind` (the per-class salt is FNV-1a of `kind|L|nickel`).
+insertions -> C_L); normalisations as in `integrators/tropical/README.md`. The format also admits
+the kinds `s`, `o` and `x`, which no result of this release uses. The integrator must write these letters as the run's
+`kind` (the per-class salt is FNV-1a of `kind|L|nickel`).
 The id is `<date>-<devices>-<order>-<label>-seed<seed>`.
 
 ## Two tiers
@@ -26,8 +23,10 @@ entry per run. Their size depends on the number of classes, not on the number of
 changes digits, not lines. Outside git, the *archive*: every merged run file as received, byte for byte,
 xz-compressed (`ledger-archive/<order>/<id>.json.xz` next to the ledger, not distributed with the repository), with its
 SHA-256 in the manifest. The ledger is a function of the archive: `rebar-merge.py --replay` rebuilds it from the
-archived runs and checks it bit for bit, so that whatever the registers do not hold (per-run class values, build
-times, accumulators, the checkpoints to `--resume` a seed) can always be recomputed. Nothing in the tools deletes
+archived runs and checks it, the registers bit for bit and the statistics of `orders.json`, which are derived from
+them, within 1e-9 relative (another Python or libm moves their last digits), so that whatever the registers do not
+hold (per-run class values, build times, accumulators, the checkpoints to `--resume` a seed) can always be
+recomputed. Nothing in the tools deletes
 an archived run.
 
 ## Layout (format 3)
@@ -218,7 +217,7 @@ as links to the present programs. `series/rebar_ledger.py` holds the table (`PRO
    one-vertex-reducible graph of the six-point function vanishes; of the eight- and ten-point functions those with a
    legless block or a two-leg end block, while the 4+4 and 4+6 splits are products of dotted lower-point graphs and
    are kept (`rebar_ledger.vanishing_1vr`, from the Nickel index, the same rule and blocks as the integrator's
-   `is_1vr_vanishing`; `series/tests.py` checks the class counts of s2-s5, o3-o5, x2-x5 against `rebar-integrate.tropical-cpu survey`).
+   `is_1vr_vanishing`).
 3. The seed is not in `seeds.json` for that (kind, L), in any state (same seed = same samples = not independent), unless
    it is reserved for this very id by `rebar-refine.sh`.
 4. The kernel build signature is known good, and on GPUs every device that produced samples passed its start-up
@@ -248,51 +247,35 @@ its manifest entry.
 
 ## Heavy tails
 
-The weights are heavy-tailed: the kurtosis kappa = n m4/m2^2 of a class is 1e2-1e5 (the ten-loop orders, the
-equation-of-state orders alike). The per-class error of the ten-loop and equation-of-state orders is sd/sqrt(n)
-from the run's own samples; in the instanton ledger (`instanton/ledger`) it is the scatter of replicas. Both are
-checked by the scatter between seeds, class by class: the merge tests of rule 6 (each run against the pool of the
-runs before it, independent tests whose chi^2 add up, check N5) give, for the orders with several seeds, chi^2/dof
-b7 1.022, b8 0.991, h7 0.937, h8 0.948, c7 0.991, b6 0.991, c6 0.992 (the October ledger, 386 tests, smallest
-p 7e-4), and between contributions of the instanton ledger chi^2/dof 1.046 and 1.033 (the two runs aimed at
-d4(eta), check L19): the heavy-tail excess of the errors is a few per cent at most where the runs are long, which
-is why the published errors are not inflated (the between-seed scatter already checks them, and the inflation of
+The weights are heavy-tailed: the kurtosis kappa = n m4/m2^2 of a class is 1e2-1e5. The per-class error of the
+ten-loop orders is sd/sqrt(n) from the run's own samples; in the instanton ledger (`instanton/ledger`) it is the
+scatter of replicas. Both are checked by the scatter between seeds, class by class: the merge tests of rule 6 (each
+run against the pool of the runs before it, independent tests whose chi^2 add up, check N5) give, for the orders with
+several seeds, chi^2/dof b7 1.022, b8 0.991, h7 0.937, h8 0.948, c7 0.991, b6 0.991, c6 0.992 (the October ledger, 386
+tests, smallest p 7e-4), and between contributions of the instanton ledger chi^2/dof 1.046 and 1.033 (the two runs
+aimed at d4(eta), check L19): the heavy-tail excess of the errors is a few per cent at most where the runs are long,
+which is why the published errors are not inflated (the between-seed scatter already checks them, and the inflation of
 rule 6 would be 1e-5 of them at ten loops).
 
-A pilot is different. Its classes sit at the sample floor (`--pilot 16384`), where the error of a class with
-kappa ~ 2000 is uncertain by 18% and underestimated on average, and a class whose rare large weights were never
-sampled has a mean low by 5-20 times and a kurtosis as wrong as its error (the o6 pilot of 2026-11-08: 13583 of
-15466 classes at the floor, kurtosis q90 2200, max 3.6e4; the o6 production run against it with the plain
-statistic: chi^2/dof 1.061 over 15466 classes, p 8.4e-8, refused; with the inflated statistic chi^2/dof 1.050,
-p 9e-6; s7 against its pilot: largest |z| 9.5 from classes such as 0.00000041(70) in the pilot against
-0.00000824(41) in production). The inflation cannot repair the second kind of error: a weight never sampled leaves
-no trace in the class's own statistics. Three measures were considered:
+A pilot is different. Its classes sit at the sample floor (`--pilot 16384`), where the error of a class with kappa ~
+2000 is uncertain by 18% and underestimated on average, and a class whose rare large weights were never sampled has a
+mean low by 5-20 times and a kurtosis as wrong as its error. The inflation cannot repair the second kind of error: a
+weight never sampled leaves no trace in the class's own statistics. Three measures were considered:
 
 1. Rule 6 compares with the errors inflated by their own uncertainty (above). It is right whenever the error is a
    measurement, and it protects long runs against each other as before.
 2. A *pooling threshold*, a class pooled only if its samples support its error estimate (n >= 50 max(kappa, 3)),
-   was tried and dropped (2026-11-08): it leaves out classes that no other run supplies. In a rehearsal of the
-   equation-of-state rebuild with it, nine of the twelve production orders (all but o4, x2, x3) lost 0.2-14% of
-   their classes (s5 1 of 410, o6 644 of 15466, o7 21151 of 155375, s8 25462 of 217191, x5 169 of 5505) and
-   stayed incomplete, and `series/r2k.py`, which sums complete orders only, stopped the series at four loops.
-   Every sampled class of a run is pooled, as always.
+   was tried and dropped (2026-11-08): it leaves out classes that no other run supplies, so that orders
+   stay incomplete. Every sampled class of a run is pooled, as always.
 3. A pilot is left out of an order that has production runs: its classes are a diagnostic rather than a
    contribution (the production run supersedes every one of them, with 1e2-1e3 times the samples), and it
-   stays in the archive as the record. An order whose only run is its pilot (s3, s4, o3, from the low-order
-   pilot, whose classes have 1.2e7 to 1.6e10 samples, every one of them supporting its error) is folded from
-   it.
-The equation-of-state orders are folded with measures 1 and 3; the merge tests of their production
-shards are then between production runs only.
+   stays in the archive as the record. An order whose only run is its pilot, with enough samples in
+   every class to support its error, is folded from it.
 
-The equation-of-state orders merged before these measures (pilots pooled with over-confident per-class errors) were taken out of the ledger and rebuilt by ordinary merges: `rebar-merge.py --drop s3 s4 s5 s6 s7 s8 o3 o4
-o5 o6 o7 x2 x3 x4 x5` removes an order's register files, its manifest and statistics (the entry keeps its policy
-keys, as a planned order) and its seeds, and never touches the archive, which keeps the superseded runs as the
-record; `integrators/tropical/eos/tools/eos-rebuild.sh` then merges, order by order, the production shards, or the pilot of an order
-without production runs (an extension by `--resume` supersedes the first time box of the same seed and is merged under the label
-`ext`), each step one `rebar-merge.py` call, and runs `series/r2k.py`; the ledger's orders were rebuilt with
-`DROP=1` (measures 1 and 3 above). The next package should raise the pilot's
-floor to >= 1e5 samples per class, so that the pilot's classes support their errors up to kappa ~ 2000
-(`integrators/tropical/eos/tools/eosplan.py`).
+An order can be taken out of the ledger and built again by ordinary merges: `rebar-merge.py --drop ORDER ...` removes
+its register files, its manifest and statistics (the entry keeps its policy keys, as a planned order) and its seeds,
+and never touches the archive, which keeps the superseded runs as the record. A pilot's floor should be >= 1e5 samples
+per class, so that the pilot's classes support their errors up to kappa ~ 2000.
 
 ## Orders, status and targets
 
@@ -325,21 +308,23 @@ merged locally and sent as a pull request together with the run file.
     series/rebar-merge.py --check [ORDER ...]       the invariants: every file's SHA-256 as recorded; per order the sum
                                                     of n over the classes = the samples folded by its runs, the sum of k
                                                     (from the coverage entries) = the classes they folded; the statistics
-                                                    of orders.json = those recomputed from the stats; weights for every
-                                                    class with stats
+                                                    of orders.json = those recomputed from the stats, within 1e-9
+                                                    relative; weights for every class with stats
     series/rebar-merge.py --rebuild [ORDER ...]     recompute orders.json's statistics from the stats (the derived tables)
     series/rebar-merge.py --replay [--archive DIR]  rebuild the whole ledger from the archived runs, in manifest order,
-                                                    and compare every stats and weights file and orders.json, byte for byte
+                                                    and compare every stats and weights file byte for byte, and
+                                                    orders.json with its statistics within 1e-9 relative
                                                     (the merge tests recomputed with the current statistic: those recorded
                                                     by an earlier form of it may differ in their numbers, reported, never
                                                     in their verdict)
     series/rebar-merge.py --drop ORDER ...          remove orders from the ledger (register files, manifest, statistics,
                                                     seeds; never the archive), to rebuild them by merges ("Heavy tails")
 
-Replaying the archive reproduces the ledger bit for bit, and `--check` passes on it (check N5). The build hours of an
-order count each class once, from the first run that sampled it; the time per sample of a class (tau_ref) is the
-n-weighted mean over the runs on the reference device, so it moves when runs of different speed pool (the 0.4.0 runs
-take about 20% less device time per sample than the 0.3.0 ones).
+Replaying the archive reproduces the registers bit for bit, on any machine, and the statistics of the orders within
+1e-9 relative (to the last digit with the Python and libm that wrote them), and `--check` passes on it (check N5).
+The build hours of an order count each class once, from the first run that sampled it; the time per sample of a
+class (tau_ref) is the n-weighted mean over the runs on the reference device, so it moves when runs of different
+speed pool (the 0.4.0 runs take about 20% less device time per sample than the 0.3.0 ones).
 
 ## Derived tables (`series/`)
 
@@ -352,7 +337,4 @@ functions and N share inputs and are correlated; `series/polynomials.py` gives t
 of the numerator polynomials, propagated from the per-class integrals. Then the large-order test and the
 hook to the sum rules of `graphs/tools`, and the paper's fragments (`papers/ten-loop/generated/`). These are regenerated by
 `make -C series`; `make -C series check` tests the algebra (Phi4tools round trip), the reproduction of the published
-eight-loop numbers, the pooling and the merge rules. From the orders of the kinds s, o, x, `series/r2k.py` (`make -C
-series r2k`) derives the sums G6_L(N), G8_L(N), G10_L(N) with their covariance, the series of g_6, g_8, g_10 and of
-r_6, r_8, r_10 in u and ū, and their resummed values at the fixed point ū* of the eleven-loop beta function for
-N = 0..5, 8, 16, 32, against the literature (`doc/EOS-CONVENTIONS.md`).
+eight-loop numbers, the pooling and the merge rules.

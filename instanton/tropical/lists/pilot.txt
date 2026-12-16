@@ -1,0 +1,20 @@
+# pilot.txt -- the list of the first GPU run of the sampler (2026-11-01, program d3pilot, not in the repository; its
+# outputs for the integrals of d2: ../../data/d2-multipoint-gpu-d3.txt.xz): id class total-samples(all replicas) key
+# the 11 multi-point integrals of X2 (d2; ../../higher/qmc.cpp in d = 3, known in d = 1), 1.2e10 samples each; the hardest
+# d3 cores by the CPU variances of ../tools/priors/vars.json (tetrahedron 228, ring 227 -- also integrals of X2 --, wheel 501,
+# prism 601, K_{3,3} 602, the 5832-coefficient graph 603), 4e10 samples each.  Total 3.48e11 samples: 58 min at 1e8 samples/s.
+251 tri 1.2e10 3|1;Phi;Phi|0-1L,0-1L,0-2L,0-2L,1-2L||0
+284 tri 1.2e10 3|1;Phi;Phi|0-1L,0-1L,0-2LT,0-2LT,1-2L||0
+332 tri 1.2e10 3|1;Phi;Phi|0-1L,0-1LT,0-2L,0-2LT,1-2LT||0
+335 tri 1.2e10 3|1;Phi;Phi|0-1LT,0-1LT,0-2LT,0-2LT,1-2L||0
+242 ring 1.2e10 4|Phi;Phi;Phi;Phi|0-1L,0-1L,0-2L,1-3L,2-3LT,2-3LT||0
+318 ring 1.2e10 4|Phi;Phi;Phi;Phi|0-1L,0-1LT,0-2LT,1-3LT,2-3L,2-3LT||0
+319 ring 1.2e10 4|Phi;Phi;Phi;Phi|0-1L,0-2LT,0-2LT,1-3LT,1-3LT,2-3L||0
+270 tetra 1.2e10 4|Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-2LT,1-3LT,2-3LT||0
+320 tetra 1.2e10 4|Phi;Phi;Phi;Phi|0-1L,0-2LT,0-3LT,1-2LT,1-3LT,2-3L||0
+227 ring-L2LL2L 4e10 4|Phi;Phi;Phi;Phi|0-1L,0-1L,0-2L,1-3L,2-3L,2-3L||0
+228 tetra-allL 4e10 4|Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-2L,1-3L,2-3L||0
+501 wheel 4e10 5|1;Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,0-4L,1-2L,1-3L,2-4L,3-4L||0
+601 prism 4e10 6|Phi;Phi;Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-2L,1-4L,2-5L,3-4L,3-5L,4-5L||0
+602 K33 4e10 6|Phi;Phi;Phi;Phi;Phi;Phi|0-1L,0-2L,0-3L,1-4L,1-5L,2-4L,2-5L,3-4L,3-5L||0
+603 c5832 4e10 6|Phi;Phi;Phi;Phi;Phi;Phi|0-1L,0-1L,0-2L,1-3L,2-4L,2-5L,3-4L,3-5L,4-5L||0

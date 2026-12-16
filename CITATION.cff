@@ -2,8 +2,9 @@
 # The code is under the GPL v3 or later; the data and the text are under CC BY 4.0 (README.md, "Credits and licence").
 cff-version: 1.2.0
 message: >-
-  If you use ReBar, its graph lists or its numbers, please cite the paper (preferred-citation) and this repository
-  (below).
+  If you use ReBar, its graph lists or its numbers, please cite the paper that presents the results you use (the
+  ten-loop paper, preferred-citation, for the method and the series; the Letter, in references, for the corrections
+  to the large-order behaviour) and this repository (below).
 type: software
 title: >-
   ReBar: renormalisation-group functions of the three-dimensional O(N) phi^4 model from R-bar-subtracted Feynman
@@ -13,14 +14,16 @@ abstract: >-
   phi^4 model (massive zero-momentum scheme) to tenth order in the coupling (eleventh for beta). Every coefficient is a sum of
   zero-momentum R-bar-subtracted parametric Feynman integrals, sampled graph by graph with tropical Monte Carlo on
   GPUs; the graphs come from a generator derived from the one written in 2003 for the seven-loop computation.
-  Per-graph statistics are pooled in a ledger to which anyone can contribute computing time.
+  Per-graph statistics are pooled in a ledger to which anyone can contribute computing time. The repository also
+  holds the expansion around the instanton that gives the first four corrections to the large-order behaviour of the
+  same series, and the papers built on these results (papers/README.md).
 authors:
   - family-names: Ribeca
     given-names: Paolo
     email: paolo.ribeca@gmail.com
 repository-code: "https://github.com/PaoloRibeca/ReBar"
-version: 0.5.0
-date-released: "2026-11-27"
+version: 0.6.0
+date-released: "2026-12-15"
 doi: 10.5281/zenodo.23750241
 license: GPL-3.0-or-later
 keywords:
@@ -46,3 +49,27 @@ preferred-citation:
     - type: other
       value: "arXiv:2610.39307"
   url: "https://arxiv.org/abs/2610.39307"
+references:
+  - type: article
+    status: preprint
+    authors:
+      - family-names: Ribeca
+        given-names: Paolo
+      - family-names: Giorgini
+        given-names: Ludovico T.
+      - family-names: Jentschura
+        given-names: Ulrich D.
+      - family-names: Malatesta
+        given-names: Enrico M.
+      - family-names: Rizzo
+        given-names: Tommaso
+      - family-names: Parisi
+        given-names: Giorgio
+      - family-names: Zinn-Justin
+        given-names: Jean
+    title: From Instanton Fluctuations to High-Order Perturbation Theory in Three Dimensions
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.22268"
+    url: "https://arxiv.org/abs/2612.22268"
